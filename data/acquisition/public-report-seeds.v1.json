@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "policy": "reviewed_official_seeds_only_one_candidate_per_explicit_fetch_no_auto_import",
+  "sources": [
+    {
+      "source_id": "in-wrpc-2025-south-gujarat-disturbance",
+      "url": "https://www.wrpc.gov.in/allfile/090720251506456396final%20report%20on%20grid%20disturbance%20occured%20in%20south%20Gujarat%20on%2012.03.25.pdf",
+      "title": "Report of the Group to Enquire the Grid Disturbance Occurred in South Gujarat System on 12.03.2025",
+      "published_date": null,
+      "material_type": "accident_investigation",
+      "screening_status": "candidate_unreviewed",
+      "allowed_hosts": ["www.wrpc.gov.in"],
+      "download_enabled": true,
+      "notes": "正文封面日期为2025年6月。事故链起始于400 kV线路接地故障，包含保护和录波分析。"
+    },
+    {
+      "source_id": "au-aer-2007-january-grid-events",
+      "url": "https://www.aer.gov.au/system/files/AER%20Investigation%20report%20-%20events%20of%2016%20January%202007%20-%20September%202007.pdf",
+      "title": "AER Investigation Report: Events of 16 January 2007",
+      "published_date": null,
+      "material_type": "accident_investigation",
+      "screening_status": "candidate_unreviewed",
+      "allowed_hosts": ["www.aer.gov.au"],
+      "download_enabled": true,
+      "notes": "澳大利亚能源监管机构对山火相关输电停运的调查，保留为跨区域事件候选。"
+    },
+    {
+      "source_id": "cn-nea-2024-liangshan-line-wildfire",
+      "url": "https://www.nea.gov.cn/2024-04/29/c_1212357879.htm",
+      "title": "阎秀文：重点做好三方面工作防范火灾对电力等重要能源设施的危害",
+      "published_date": "2024-04-29",
+      "material_type": "safety_notice",
+      "screening_status": "candidate_unreviewed",
+      "allowed_hosts": ["www.nea.gov.cn"],
+      "download_enabled": true,
+      "notes": "监管发布会摘要，包含2024年2月5日凉山山火导致建月双线与宁雅一线停运。"
+    },
+    {
+      "source_id": "cn-nea-2026-fufeng-line-restart",
+      "url": "https://www.nea.gov.cn/20260317/d50e1bc784eb48b490b1d52aea4f4431/c.html",
+      "title": "华中能源监管局全力督导重庆南川山火涉电应急处置 坚决守护电网安全稳定运行",
+      "published_date": "2026-03-17",
+      "material_type": "safety_notice",
+      "screening_status": "candidate_unreviewed",
+      "allowed_hosts": ["www.nea.gov.cn"],
+      "download_enabled": true,
+      "notes": "监管报道简述复奉线极Ⅱ故障与恢复过程，证据字段以正文为准。"
+    }
+  ]
+}

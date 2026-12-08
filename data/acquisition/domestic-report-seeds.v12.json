@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "policy": "domestic_primary_sources_quarantine_no_automatic_admission",
+  "sources": [
+    {
+      "source_id": "cn-nmg-ground-clamp-corrosion-2018",
+      "url": "https://html.rhhz.net/nmgdljs/20180315.htm",
+      "title": "500 kV输电线路工作接地线挂设处导线断裂原因分析",
+      "published_date": null,
+      "material_type": "fault_report_candidate",
+      "screening_status": "candidate_unreviewed",
+      "allowed_hosts": ["html.rhhz.net"],
+      "download_enabled": true,
+      "notes": "国内原刊完整HTML候选；停电检修期间断线，不能补成保护跳闸；运行/仿真/试验分开，待事件去重和来源核对。"
+    },
+    {
+      "source_id": "cn-nmg-hanwen-ground-strands-2018",
+      "url": "https://html.rhhz.net/nmgdljs/20180416.htm",
+      "title": "220 kV输电线路架空地线断股原因分析",
+      "published_date": null,
+      "material_type": "fault_report_candidate",
+      "screening_status": "candidate_unreviewed",
+      "allowed_hosts": ["html.rhhz.net"],
+      "download_enabled": true,
+      "notes": "国内原刊完整HTML候选；多处断股可能为事件系列，不能按每个断点计新事故；材料试验与设计选型口径待核对。"
+    },
+    {
+      "source_id": "cn-zjdl-ground-link-fracture-2019",
+      "url": "https://zjdl.cbpt.cnki.net/portal/journal/portal//client/paper/preview?cache=false&filePath=history%2FEditor%2F2022%2F0428%2Fzjdl%2F6d3df306-0d7c-492f-a91b-b0603842544d.pdf",
+      "title": "220 kV地线连接金具断裂事故分析",
+      "published_date": null,
+      "material_type": "fault_report_candidate",
+      "screening_status": "candidate_unreviewed",
+      "allowed_hosts": ["zjdl.cbpt.cnki.net"],
+      "download_enabled": true,
+      "notes": "期刊公开PDF预览入口已检索确认；原刊2019年6期101—105页。匿名220kV某Ⅰ回，构架侧螺栓/终端塔U环分开，事件日期不能用刊年补齐；待去重和正文核验。"
+    }
+  ]
+}

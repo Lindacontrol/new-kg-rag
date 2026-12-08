@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "policy": "reserved_only_no_development_admission",
+  "sources": [
+    {
+      "source_id": "cn-zjdl-wind-deviation-2013",
+      "url": "https://zjdl.cbpt.cnki.net/portal/journal/portal//client/paper/preview?cache=false&filePath=history%2FEditor%2F2022%2F0621%2Fzjdl%2F285f5316-53f2-4eeb-a029-a38ebc2862fc.pdf",
+      "title": "一起典型的220 kV线路档中风偏跳闸故障分析",
+      "published_date": null,
+      "material_type": "fault_report_candidate",
+      "screening_status": "candidate_unreviewed",
+      "allowed_hosts": [
+        "zjdl.cbpt.cnki.net"
+      ],
+      "download_enabled": true,
+      "notes": "已预留独立候选；仅获取和独立资料质量核验，禁止进入开发知识、提示词优化或模型请求。"
+    },
+    {
+      "source_id": "cn-dgjs-xiangsu-wind-2025",
+      "url": "https://zazhi.chinaet.net/article/doi/10.19768/j.cnki.dgjs.2025.05.023",
+      "title": "220kVⅡ香苏线风偏跳闸的研究分析",
+      "published_date": null,
+      "material_type": "fault_report_candidate",
+      "screening_status": "candidate_unreviewed",
+      "allowed_hosts": [
+        "zazhi.chinaet.net"
+      ],
+      "download_enabled": true,
+      "notes": "已预留独立候选；仅获取和独立资料质量核验，禁止进入开发知识、提示词优化或模型请求。"
+    }
+  ]
+}
