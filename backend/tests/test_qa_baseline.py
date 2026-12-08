@@ -78,3 +78,39 @@ def test_hit_backend_answers_when_target_found(project_root):
     assert report.passed == EXPECTED_ANSWERABLE
     assert report.answer_missed == EXPECTED_INSUFFICIENT
     assert report.ok is False
+
+
+def test_cross_case_questions_bind_multiple_documents(project_root):
+    """跨案例对比题必须绑定到**全部**所需文档，不能只记主案例。"""
+
+    result = validate_dataset(project_root)
+    assert result["cross_case_examples"] > 0, "本回归集应包含跨案例对比题"
+
+    cross = [
+        example
+        for example in load_examples(project_root)
+        if len(example.target_document_ids) > 1
+    ]
+    assert cross, "跨案例对比题应有多个目标文档"
+    for example in cross:
+        assert len(set(example.target_document_ids)) == len(example.target_document_ids)
+
+
+def test_partial_hit_is_not_answerable(project_root):
+    """只命中目标文档的一部分 → 判为「材料不足」，不能算答上来。"""
+
+    examples = {example.query_id: example for example in load_examples(project_root)}
+    cross = next(
+        example for example in examples.values() if len(example.target_document_ids) > 1
+    )
+
+    class PartialHit:
+        def hits(self, example: QaExample) -> tuple[str, ...]:
+            if example.query_id != cross.query_id:
+                return example.target_document_ids
+            # 只给第一份材料——跨案例对比题此时答不出来。
+            return example.target_document_ids[:1]
+
+    report = run_qa_regression(project_root, PartialHit())
+    assert report.statuses[ANSWERABLE] == EXPECTED_TOTAL - 1
+    assert report.statuses[INSUFFICIENT] == 1

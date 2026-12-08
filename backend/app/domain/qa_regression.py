@@ -6,8 +6,8 @@ P5 接入真实检索后只需换掉 ``RetrievalBackend`` 实现即可复用。
 
 判定逻辑（与 P5 一致）：
 
-    outcome = answered                    当检索命中目标文档
-            = insufficient_information    当检索无命中
+    outcome = answered                    当检索命中**全部**目标文档
+            = insufficient_information    当缺任何一份（无命中或缺料）
 
 **无命中前置「资料不足」，不调用模型**——所以在 ``NoHitBackend`` 下
 312 题全部应当得到 ``insufficient_information``，其中：
@@ -15,6 +15,9 @@ P5 接入真实检索后只需换掉 ``RetrievalBackend`` 实现即可复用。
 - 88 题期望即为「材料不足」→ 判定**正确**；
 - 224 题期望「可回答」→ 判定为「知识库未发布，正确地拒绝作答」，
   不是失败。P5 发布知识代后，这些题会转为 ``answered`` 并被判为正确。
+
+要求「命中全部」而非「命中任一」，是因为跨案例对比题需要两份材料：
+只拿到一份照样答不出来，少一份就该如实说材料不足。
 
 因此本模块的回归结论分三档：**通过 / 正确拒答（待发布）/ 应答未答**。
 """
@@ -93,7 +96,10 @@ def run_qa_regression(
     for example in load_examples(root):
         report.total += 1
         hits = set(backend.hits(example))
-        outcome = ANSWERABLE if hits & set(example.target_document_ids) else INSUFFICIENT
+        required = set(example.target_document_ids)
+        # 判「答上来了」要求**命中全部目标文档**：跨案例对比题需要两份材料，
+        # 只命中一份照样答不出来。少一份就是「材料不足」，不是「答上来了」。
+        outcome = ANSWERABLE if required and required <= hits else INSUFFICIENT
         report.statuses[outcome] = report.statuses.get(outcome, 0) + 1
 
         acceptable = set(example.acceptable_statuses)

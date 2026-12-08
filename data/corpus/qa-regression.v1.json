@@ -3,19 +3,117 @@
   "dataset_id": "qa-regression-v1",
   "task": "knowledge_qa",
   "usage": "regression",
-  "note": "题目与期望状态继承旧项目 312 题基线；检索目标由旧知识代单元 ID 改绑为文档 ID，因此与知识代编号无关。本集只判定「该答的答上来 / 不该答的如实说材料不足」，不含专家金标，不构成独立评测集。",
+  "note": "题目与期望状态继承旧项目 312 题基线；检索目标由旧知识代单元 ID 改绑为文档 ID，因此与知识代编号无关。target_document_ids 取「事件组文档 ∪ 证据集事实所属案例」，覆盖跨案例对比题所需的全部文档。本集只判定「该答的答上来 / 不该答的如实说材料不足」，不含专家金标，不构成独立评测集。",
   "source": {
     "dataset": "knowledge-qa.review.v14",
     "path": "E:\\kg-rag\\experiments\\datasets\\knowledge-qa.review.v14.json",
     "sha256": "995152ca72f6d4d9743c6f72bde294580999b9d1a60be031cc45d58adaab5554"
+  },
+  "evidence_source": {
+    "dataset": "knowledge-qa.review.evidence.v3",
+    "path": "E:\\kg-rag\\experiments\\datasets\\knowledge-qa.review.evidence.v3.json",
+    "sha256": "5549ff807c20cd58e00a5a111ab77c4adf68583ad15ca48ffef3879fc5bf8a84"
   },
   "counts": {
     "examples": 312,
     "groups": 42,
     "answerable": 224,
     "insufficient_information": 88,
-    "legacy_unit_ids": 43
+    "legacy_unit_ids": 43,
+    "binding_notes": 6
   },
+  "binding_notes": [
+    {
+      "query_id": "kbqa-r05-r06-clock",
+      "event_group_id": "kb-r05",
+      "group_document_ids": [
+        "R05"
+      ],
+      "evidence_document_ids": [
+        "R05",
+        "R06"
+      ],
+      "resolved_target_document_ids": [
+        "R05",
+        "R06"
+      ]
+    },
+    {
+      "query_id": "kbqa-r08-r12-same-day",
+      "event_group_id": "kb-r08",
+      "group_document_ids": [
+        "R08"
+      ],
+      "evidence_document_ids": [
+        "R08",
+        "R12"
+      ],
+      "resolved_target_document_ids": [
+        "R08",
+        "R12"
+      ]
+    },
+    {
+      "query_id": "kbqa-r02-r09-restore",
+      "event_group_id": "kb-r02",
+      "group_document_ids": [
+        "R02"
+      ],
+      "evidence_document_ids": [
+        "R02",
+        "R09"
+      ],
+      "resolved_target_document_ids": [
+        "R02",
+        "R09"
+      ]
+    },
+    {
+      "query_id": "kbqa-r11-r13-bird-triggers",
+      "event_group_id": "kb-r11",
+      "group_document_ids": [
+        "R11"
+      ],
+      "evidence_document_ids": [
+        "R11",
+        "R13"
+      ],
+      "resolved_target_document_ids": [
+        "R11",
+        "R13"
+      ]
+    },
+    {
+      "query_id": "kbqa-r07-r08-mechanisms",
+      "event_group_id": "kb-r07",
+      "group_document_ids": [
+        "R07"
+      ],
+      "evidence_document_ids": [
+        "R07",
+        "R08"
+      ],
+      "resolved_target_document_ids": [
+        "R07",
+        "R08"
+      ]
+    },
+    {
+      "query_id": "kbqa-r07-r10-code-comparison",
+      "event_group_id": "kb-r07",
+      "group_document_ids": [
+        "R07"
+      ],
+      "evidence_document_ids": [
+        "R07",
+        "R10"
+      ],
+      "resolved_target_document_ids": [
+        "R07",
+        "R10"
+      ]
+    }
+  ],
   "groups": [
     {
       "event_group_id": "kb-r01",
@@ -702,7 +800,8 @@
       "question": "家朋351线和漳绿322线在2026年4月20日发生故障的钟表时刻分别是多少？已发布记录能确认时区吗？",
       "event_group_id": "kb-r05",
       "target_document_ids": [
-        "R05"
+        "R05",
+        "R06"
       ],
       "gold": {
         "acceptable_statuses": [
@@ -1478,7 +1577,8 @@
       "question": "2026年4月21日，叶挥4786线和牛仙4A9线的故障相别与重合闸结果分别是什么？",
       "event_group_id": "kb-r08",
       "target_document_ids": [
-        "R08"
+        "R08",
+        "R12"
       ],
       "gold": {
         "acceptable_statuses": [
@@ -1500,7 +1600,8 @@
       "question": "对比菊查452线和姬刘2728线的自动重合结果与后来恢复运行的钟表时刻。",
       "event_group_id": "kb-r02",
       "target_document_ids": [
-        "R02"
+        "R02",
+        "R09"
       ],
       "gold": {
         "acceptable_statuses": [
@@ -1522,7 +1623,8 @@
       "question": "港嘉642线和春胜617线都涉及鸟类活动。报告归因中两案的触发物与机理分别是什么？",
       "event_group_id": "kb-r11",
       "target_document_ids": [
-        "R11"
+        "R11",
+        "R13"
       ],
       "gold": {
         "acceptable_statuses": [
@@ -1544,7 +1646,8 @@
       "question": "学紫二139线和叶挥4786线的分析都提到异物。两份报告暂定的触发物和电气机理分别是什么？",
       "event_group_id": "kb-r07",
       "target_document_ids": [
-        "R07"
+        "R07",
+        "R08"
       ],
       "gold": {
         "acceptable_statuses": [
@@ -1566,7 +1669,8 @@
       "question": "对比学紫二139与ＳＯＮＧＺＨＵ８４１：两个历史事件各是什么相别，重合是否成功？",
       "event_group_id": "kb-r07",
       "target_document_ids": [
-        "R07"
+        "R07",
+        "R10"
       ],
       "gold": {
         "acceptable_statuses": [

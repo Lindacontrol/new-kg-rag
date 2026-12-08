@@ -11,10 +11,20 @@
 * ``question`` / ``gold.acceptable_statuses`` / ``event_group_id`` 原样保留
   —— 这是回归的判分依据：**224 题应当能回答（answered）**，
   **88 题应当如实回答「材料不足」（insufficient_information）**；
-* ``retrieval_gold`` 改绑为 ``target_document_ids``（由事件组 → 文档映射得出），
-  该绑定与知识代编号无关，**换知识代仍然成立**；
+* ``retrieval_gold`` 改绑为 ``target_document_ids``，该绑定与知识代编号无关，
+  **换知识代仍然成立**；
 * 旧 ``canonical`` 单元 ID 保留在 ``legacy_reference`` 字段中，
   供与旧项目交叉核对，**不作为本项目的判分依据**。
+
+**检索目标的绑定口径（关键）**
+
+``target_document_ids`` 取「**事件组文档 ∪ 证据集事实所属案例**」。
+
+只取事件组文档是不够的：事件组只记**主案例**，而跨案例对比题
+（例：「家朋351线和漳绿322线……分别是多少？」）需要**两份文档**才能答出。
+绑定漏掉一份，这道题在 P5 就永远判不过——不是模型答错，是**题面缺料**。
+这一点由旧项目的证据集（逐题人工核过的事实所属案例）独立印证，
+迁移脚本会把差异记入 ``binding_notes``。
 
 由此本回归集可以在 P5 问答阶段直接跑：
 「该答的答上来、不该答的老实说材料不足」——不需要专家金标。
@@ -90,6 +100,11 @@ def validate_dataset(root: Path) -> dict:
         problems.append("事件组 ID 存在重复")
 
     status_counter: dict[str, int] = {}
+    known_docs = {
+        doc_id
+        for group in data["groups"]
+        for doc_id in group["document_ids"]
+    }
     for item in examples:
         group = groups.get(item["event_group_id"])
         if group is None:
@@ -100,10 +115,11 @@ def validate_dataset(root: Path) -> dict:
         if not item["target_document_ids"]:
             problems.append(f"{item['query_id']} 没有绑定目标文档")
         for doc_id in item["target_document_ids"]:
-            if doc_id not in group["document_ids"]:
-                problems.append(
-                    f"{item['query_id']} 的目标文档 {doc_id} 不在事件组 {group['event_group_id']} 内"
-                )
+            # 目标文档**不要求**属于事件组：跨案例对比题需要事件组之外的文档
+            # （事件组只记主案例，见 migrate_qa_baseline.py 的绑定口径）。
+            # 但必须是数据集中出现过的已知文档，否则是笔误。
+            if doc_id not in known_docs:
+                problems.append(f"{item['query_id']} 的目标文档 {doc_id} 未见于任何事件组")
         statuses = item["gold"]["acceptable_statuses"]
         if not statuses:
             problems.append(f"{item['query_id']} 未声明可接受状态")
@@ -117,6 +133,11 @@ def validate_dataset(root: Path) -> dict:
         "examples": len(examples),
         "groups": len(groups),
         "status_counts": status_counter,
+        "cross_case_examples": sum(
+            1
+            for item in examples
+            if not set(item["target_document_ids"]) <= set(groups[item["event_group_id"]]["document_ids"])
+        ),
         "problems": problems,
         "ok": not problems,
     }
