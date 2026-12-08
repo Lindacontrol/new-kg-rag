@@ -1,0 +1,894 @@
+{
+  "version": "2.0",
+  "format": "project_graph_contract_v2",
+  "description": "电力运检领域知识图谱约束配置（分层结构）。核心层跨子域共用，子域扩展层各自注册资产类型、关系与观测特征。新增设备类别或子域以改本文件为主，不改核心代码。",
+  "contract_revision": "2.0",
+  "supersedes": "graph_schema.v1.1.json",
+  "notes": [
+    "v1.1 的全部语义词表（stage_ranges / fact_states / certainty_codes / statement_kinds / availability_bases / review_statuses / qualifier_keys / diagnostic_input_*）在 v2.0 原样保留，语义不变。",
+    "v1.1 的 12 节点类型 / 12 关系类型 / 22 特征全部迁入 transmission 扩展层，行为与取值域不变，13 份内部报告的抽取与评测口径不受影响。",
+    "asset_class_tree 定义资产父子类继承；新增一种设备只需在对应扩展层增加 asset_class 条目与字段定义。",
+    "统一 Event 取代原 FaultEvent：event_kind 区分故障、缺陷、异常、巡视发现、试验异常。",
+    "Defect / TestRecord / InspectionRecord / MaintenanceAction / ProcedureClause 为核心层一等实体，支撑缺陷诊断、检修决策、巡视指导与规程问答。"
+  ],
+
+  "layers": [
+    {
+      "layer_id": "core",
+      "name": "核心层",
+      "subdomain": "shared",
+      "required": true,
+      "description": "跨子域共用的事件、资产、观测、诱因、机理、缺陷、试验、巡视、检修动作与规程条款。"
+    },
+    {
+      "layer_id": "transmission",
+      "name": "输电扩展层",
+      "subdomain": "transmission",
+      "required": false,
+      "description": "线路、杆塔与输电特有观测。旧项目已验证的深水区，13 份内部真实报告支撑。"
+    },
+    {
+      "layer_id": "substation_primary",
+      "name": "变电一次扩展层",
+      "subdomain": "substation_primary",
+      "required": false,
+      "description": "变电站、间隔、母线与一次设备（主变、断路器、隔离开关、互感器、避雷器、电容器）。"
+    },
+    {
+      "layer_id": "substation_secondary",
+      "name": "变电二次与继电保护扩展层",
+      "subdomain": "substation_secondary",
+      "required": false,
+      "description": "保护装置、自动化系统、直流系统，含误动与拒动语义。"
+    },
+    {
+      "layer_id": "distribution",
+      "name": "配电扩展层",
+      "subdomain": "distribution",
+      "required": false,
+      "description": "配变、柱上变、开关柜、环网柜、低压线路。"
+    }
+  ],
+
+  "asset_class_tree": {
+    "Asset": {
+      "parent": null,
+      "layer": "core",
+      "label": "设备",
+      "children": ["TransmissionAsset", "SubstationPrimaryAsset", "SubstationSecondaryAsset", "DistributionAsset"]
+    },
+    "TransmissionAsset": {
+      "parent": "Asset",
+      "layer": "transmission",
+      "label": "输电设备",
+      "children": ["Line", "Tower", "TransmissionEquipment"]
+    },
+    "Line": {
+      "parent": "TransmissionAsset",
+      "layer": "transmission",
+      "label": "线路"
+    },
+    "Tower": {
+      "parent": "TransmissionAsset",
+      "layer": "transmission",
+      "label": "杆塔"
+    },
+    "TransmissionEquipment": {
+      "parent": "TransmissionAsset",
+      "layer": "transmission",
+      "label": "输电设备器材"
+    },
+    "SubstationPrimaryAsset": {
+      "parent": "Asset",
+      "layer": "substation_primary",
+      "label": "变电一次设备",
+      "children": ["Station", "Busbar", "Bay", "Transformer", "Breaker", "Disconnector", "CurrentTransformer", "PotentialTransformer", "Arrester", "CapacitorBank"]
+    },
+    "Station": {
+      "parent": "SubstationPrimaryAsset",
+      "layer": "substation_primary",
+      "label": "变电站"
+    },
+    "Busbar": {
+      "parent": "SubstationPrimaryAsset",
+      "layer": "substation_primary",
+      "label": "母线"
+    },
+    "Bay": {
+      "parent": "SubstationPrimaryAsset",
+      "layer": "substation_primary",
+      "label": "间隔"
+    },
+    "Transformer": {
+      "parent": "SubstationPrimaryAsset",
+      "layer": "substation_primary",
+      "label": "变压器"
+    },
+    "Breaker": {
+      "parent": "SubstationPrimaryAsset",
+      "layer": "substation_primary",
+      "label": "断路器"
+    },
+    "Disconnector": {
+      "parent": "SubstationPrimaryAsset",
+      "layer": "substation_primary",
+      "label": "隔离开关"
+    },
+    "CurrentTransformer": {
+      "parent": "SubstationPrimaryAsset",
+      "layer": "substation_primary",
+      "label": "电流互感器"
+    },
+    "PotentialTransformer": {
+      "parent": "SubstationPrimaryAsset",
+      "layer": "substation_primary",
+      "label": "电压互感器"
+    },
+    "Arrester": {
+      "parent": "SubstationPrimaryAsset",
+      "layer": "substation_primary",
+      "label": "避雷器"
+    },
+    "CapacitorBank": {
+      "parent": "SubstationPrimaryAsset",
+      "layer": "substation_primary",
+      "label": "电容器组"
+    },
+    "SubstationSecondaryAsset": {
+      "parent": "Asset",
+      "layer": "substation_secondary",
+      "label": "变电二次设备",
+      "children": ["ProtectionRelay", "AutomationDevice", "DCSystem"]
+    },
+    "ProtectionRelay": {
+      "parent": "SubstationSecondaryAsset",
+      "layer": "substation_secondary",
+      "label": "继电保护装置"
+    },
+    "AutomationDevice": {
+      "parent": "SubstationSecondaryAsset",
+      "layer": "substation_secondary",
+      "label": "自动化装置"
+    },
+    "DCSystem": {
+      "parent": "SubstationSecondaryAsset",
+      "layer": "substation_secondary",
+      "label": "监控系统"
+    },
+    "DistributionAsset": {
+      "parent": "Asset",
+      "layer": "distribution",
+      "label": "配电设备",
+      "children": ["DistributionTransformer", "PoleTransformer", "Switchgear", "RingMainUnit", "LowVoltageLine"]
+    },
+    "DistributionTransformer": {
+      "parent": "DistributionAsset",
+      "layer": "distribution",
+      "label": "配电变压器"
+    },
+    "PoleTransformer": {
+      "parent": "DistributionAsset",
+      "layer": "distribution",
+      "label": "柱上变压器"
+    },
+    "Switchgear": {
+      "parent": "DistributionAsset",
+      "layer": "distribution",
+      "label": "开关柜"
+    },
+    "RingMainUnit": {
+      "parent": "DistributionAsset",
+      "layer": "distribution",
+      "label": "环网柜"
+    },
+    "LowVoltageLine": {
+      "parent": "DistributionAsset",
+      "layer": "distribution",
+      "label": "低压线路"
+    }
+  },
+
+  "stage_ranges": {
+    "S0": [0, 9],
+    "S1": [10, 29],
+    "S2": [30, 39],
+    "S3": [40, 99]
+  },
+  "statement_kinds": [
+    "asset_context",
+    "reported_observation",
+    "reported_conclusion",
+    "reported_action",
+    "normalized_annotation"
+  ],
+  "fact_states": ["present", "absent", "unknown", "conflict", "not_observed"],
+  "certainty_codes": ["asserted", "tentative", "unresolved"],
+  "availability_bases": [
+    "recorded_timeline",
+    "reconstructed_proxy",
+    "conservative_assignment",
+    "asset_background"
+  ],
+  "review_statuses": ["pending_review", "checked_against_extracted_text", "expert_reviewed"],
+
+  "event_kinds": {
+    "fault": { "label": "故障", "description": "事件性失效，含保护动作、时间、相别等。" },
+    "defect": { "label": "缺陷", "description": "状态性劣化，可带缺陷等级。" },
+    "anomaly": { "label": "异常", "description": "未构成失效但偏离正常状态的现象。" },
+    "inspection_finding": { "label": "巡视发现", "description": "巡视过程中发现的现象或缺陷。" },
+    "test_anomaly": { "label": "试验异常", "description": "试验结果超出判定标准。" }
+  },
+
+  "source_kinds": {
+    "internal_case": { "label": "内部真实案例", "evidence_level": 1 },
+    "public_case": { "label": "公开通报案例", "evidence_level": 2 },
+    "procedure": { "label": "规程导则条文", "evidence_level": 3 },
+    "vendor": { "label": "厂商技术通报", "evidence_level": 4 },
+    "general": { "label": "通用机理知识", "evidence_level": 5 }
+  },
+  "evidence_levels": {
+    "1": "内部真实案例",
+    "2": "公开通报案例",
+    "3": "规程导则条文",
+    "4": "厂商技术通报",
+    "5": "通用机理知识"
+  },
+  "evidence_rules": [
+    "source_kind=procedure 的单元不得表述为历史案例统计。",
+    "仅有 evidence_level 5（通用机理）依据时，结论表述为机理层面分析，不得表述为案例支持。",
+    "证据等级仅用于内部措辞判定与评测，不在用户界面显示等级标签。",
+    "证据的 asset_class 与当前诊断对象不匹配时，该证据不得参与候选排序，并标记为不适用证据。"
+  ],
+
+  "defect_levels": {
+    "general": "一般缺陷",
+    "serious": "严重缺陷",
+    "critical": "危急缺陷"
+  },
+  "defect_level_rule": "缺陷等级必须绑定依据（缺陷库归类或规程条款）；依据不足时不给等级，只列需补充项。",
+
+  "test_verdicts": ["qualified", "unqualified", "attention"],
+  "inspection_scenarios": ["routine", "special", "seasonal", "supervisory"],
+  "maintenance_action_types": ["continue_operation", "live_detection", "outage_test", "overhaul", "replacement", "emergency"],
+
+  "core": {
+    "node_types": {
+      "Event": {
+        "scope": "event",
+        "asset_class": null,
+        "required": ["event_id", "asset_id", "event_kind", "event_date"],
+        "fields": {
+          "event_id": "string",
+          "asset_id": "string",
+          "event_kind": "event_kind",
+          "event_date": "nullable_date"
+        }
+      },
+      "Asset": {
+        "scope": "asset",
+        "asset_class": "Asset",
+        "required": ["asset_id", "asset_class", "name"],
+        "fields": {
+          "asset_id": "string",
+          "asset_class": "asset_class",
+          "name": "string",
+          "aliases": "list",
+          "voltage_kv": "nullable_positive_number"
+        }
+      },
+      "Observation": {
+        "scope": "event",
+        "required": ["event_id", "feature_code", "value", "unit", "qualifiers", "alternatives"],
+        "fields": {
+          "event_id": "string",
+          "feature_code": "feature_code",
+          "value": "json",
+          "unit": "nullable_string",
+          "qualifiers": "object",
+          "alternatives": "list"
+        }
+      },
+      "Environment": {
+        "scope": "event",
+        "required": ["event_id", "feature_code", "value", "unit", "qualifiers", "alternatives"],
+        "fields": {
+          "event_id": "string",
+          "feature_code": "feature_code",
+          "value": "json",
+          "unit": "nullable_string",
+          "qualifiers": "object",
+          "alternatives": "list"
+        }
+      },
+      "Cause": {
+        "scope": "concept",
+        "catalog": "primary_cause",
+        "required": ["code"],
+        "fields": { "code": "string" }
+      },
+      "TriggerObject": {
+        "scope": "concept",
+        "catalog": "trigger_object",
+        "required": ["code"],
+        "fields": { "code": "string" }
+      },
+      "Mechanism": {
+        "scope": "concept",
+        "catalog": "mechanism",
+        "required": ["code"],
+        "fields": { "code": "string" }
+      },
+      "FaultType": {
+        "scope": "concept",
+        "catalog": "electrical_type",
+        "required": ["code"],
+        "fields": { "code": "string" }
+      },
+      "Measure": {
+        "scope": "event",
+        "required": ["event_id", "action_state"],
+        "fields": { "event_id": "string", "action_state": "string" }
+      },
+      "Defect": {
+        "scope": "asset",
+        "required": ["defect_id", "asset_id", "defect_type"],
+        "fields": {
+          "defect_id": "string",
+          "asset_id": "string",
+          "defect_type": "string",
+          "defect_level": "nullable_defect_level",
+          "discovery_method": "nullable_string",
+          "discovered_at": "nullable_date",
+          "basis": "nullable_string"
+        }
+      },
+      "TestRecord": {
+        "scope": "asset",
+        "required": ["test_id", "asset_id", "test_item"],
+        "fields": {
+          "test_id": "string",
+          "asset_id": "string",
+          "test_item": "string",
+          "value": "nullable_json",
+          "unit": "nullable_string",
+          "acceptance_criteria": "nullable_string",
+          "verdict": "nullable_test_verdict",
+          "tested_at": "nullable_date"
+        }
+      },
+      "InspectionRecord": {
+        "scope": "asset",
+        "required": ["inspection_id", "asset_id", "inspection_item"],
+        "fields": {
+          "inspection_id": "string",
+          "asset_id": "string",
+          "inspection_item": "string",
+          "scenario": "nullable_inspection_scenario",
+          "result": "nullable_string",
+          "criterion": "nullable_string",
+          "inspected_at": "nullable_date"
+        }
+      },
+      "MaintenanceAction": {
+        "scope": "asset",
+        "required": ["action_id", "asset_id", "action_type"],
+        "fields": {
+          "action_id": "string",
+          "asset_id": "string",
+          "action_type": "maintenance_action_type",
+          "basis": "nullable_string",
+          "executed_at": "nullable_date",
+          "outcome": "nullable_string"
+        }
+      },
+      "ProcedureClause": {
+        "scope": "document",
+        "required": ["clause_id", "procedure_id", "clause_no"],
+        "fields": {
+          "clause_id": "string",
+          "procedure_id": "string",
+          "clause_no": "string",
+          "section_path": "nullable_string",
+          "applicable_asset_class": "nullable_string",
+          "points": "list",
+          "source_kind": "source_kind"
+        }
+      },
+      "DeviceName": {
+        "scope": "event",
+        "required": ["event_id", "observation_id", "canonical_name"],
+        "fields": {
+          "event_id": "string",
+          "observation_id": "string",
+          "canonical_name": "string"
+        }
+      }
+    },
+
+    "relation_types": {
+      "INVOLVES_ASSET": {
+        "from": ["Event"],
+        "to": ["Asset"],
+        "description": "事件涉及设备。"
+      },
+      "HAS_OBSERVATION": { "from": ["Event"], "to": ["Observation"] },
+      "HAS_ENVIRONMENT": { "from": ["Event"], "to": ["Environment"] },
+      "HAS_CAUSE": { "from": ["Event"], "to": ["Cause"] },
+      "HAS_TRIGGER": { "from": ["Event"], "to": ["TriggerObject"] },
+      "HAS_MECHANISM": { "from": ["Event"], "to": ["Mechanism"] },
+      "HAS_FAULT_TYPE": { "from": ["Event"], "to": ["FaultType"] },
+      "HAS_MEASURE": { "from": ["Event"], "to": ["Measure"] },
+      "HAS_DEFECT": { "from": ["Asset"], "to": ["Defect"] },
+      "HAS_TEST": { "from": ["Asset"], "to": ["TestRecord"] },
+      "HAS_INSPECTION": { "from": ["Asset"], "to": ["InspectionRecord"] },
+      "HAD_MAINTENANCE": { "from": ["Asset"], "to": ["MaintenanceAction"] },
+      "PART_OF": {
+        "from": ["Asset"],
+        "to": ["Asset"],
+        "description": "资产层级包含关系，父类须与子类 asset_class_tree 一致。"
+      },
+      "APPLIES_TO": {
+        "from": ["ProcedureClause"],
+        "to": ["Asset"],
+        "description": "规程条款适用的设备。"
+      },
+      "REPORTED_DEVICE_NAME_VARIANT": { "from": ["Observation"], "to": ["DeviceName"] }
+    },
+
+    "features": {
+      "DEFECT_TYPE": {
+        "label": "缺陷类型",
+        "type": "string",
+        "unit": null,
+        "node_type": "Defect"
+      },
+      "DEFECT_LEVEL": {
+        "label": "缺陷等级",
+        "type": "string",
+        "values": ["general", "serious", "critical"],
+        "unit": null,
+        "node_type": "Defect"
+      },
+      "TEST_ITEM": {
+        "label": "试验项目",
+        "type": "string",
+        "unit": null,
+        "node_type": "TestRecord"
+      },
+      "TEST_VALUE": {
+        "label": "试验值",
+        "type": "json",
+        "unit": null,
+        "node_type": "TestRecord"
+      },
+      "TEST_ACCEPTANCE": {
+        "label": "试验判定标准",
+        "type": "string",
+        "unit": null,
+        "node_type": "TestRecord"
+      },
+      "TEST_VERDICT": {
+        "label": "试验结论",
+        "type": "string",
+        "values": ["qualified", "unqualified", "attention"],
+        "unit": null,
+        "node_type": "TestRecord"
+      },
+      "INSPECTION_ITEM": {
+        "label": "巡视项目",
+        "type": "string",
+        "unit": null,
+        "node_type": "InspectionRecord"
+      },
+      "INSPECTION_CRITERION": {
+        "label": "巡视判别标准",
+        "type": "string",
+        "unit": null,
+        "node_type": "InspectionRecord"
+      },
+      "INSPECTION_SCENARIO": {
+        "label": "巡视场景",
+        "type": "string",
+        "values": ["routine", "special", "seasonal", "supervisory"],
+        "unit": null,
+        "node_type": "InspectionRecord"
+      },
+      "MAINTENANCE_ACTION_TYPE": {
+        "label": "检修处置方式",
+        "type": "string",
+        "values": ["continue_operation", "live_detection", "outage_test", "overhaul", "replacement", "emergency"],
+        "unit": null,
+        "node_type": "MaintenanceAction"
+      },
+      "PROCEDURE_SCOPE": {
+        "label": "规程适用范围",
+        "type": "string",
+        "unit": null,
+        "node_type": "ProcedureClause"
+      },
+      "PROCEDURE_PRECONDITION": {
+        "label": "规程前置条件",
+        "type": "string",
+        "unit": null,
+        "node_type": "ProcedureClause"
+      }
+    }
+  },
+
+  "extensions": {
+    "transmission": {
+      "asset_classes": ["Line", "Tower", "TransmissionEquipment"],
+      "node_types": {
+        "Line": {
+          "scope": "asset",
+          "asset_class": "Line",
+          "required": ["asset_id", "line_identifier", "voltage_kv"],
+          "fields": {
+            "asset_id": "string",
+            "line_identifier": "string",
+            "voltage_kv": "nullable_positive_number"
+          }
+        },
+        "Tower": {
+          "scope": "asset",
+          "asset_class": "Tower",
+          "required": ["asset_id", "line_id", "tower_number"],
+          "fields": {
+            "asset_id": "string",
+            "line_id": "string",
+            "tower_number": "positive_integer"
+          }
+        },
+        "TransmissionEquipment": {
+          "scope": "asset",
+          "asset_class": "TransmissionEquipment",
+          "required": ["asset_id", "line_id", "equipment_type"],
+          "fields": {
+            "asset_id": "string",
+            "line_id": "string",
+            "equipment_type": "string",
+            "tower_id": "nullable_string",
+            "phase": "nullable_string"
+          }
+        }
+      },
+      "relation_types": {
+        "ON_LINE": {
+          "from": ["Asset"],
+          "to": ["Line"],
+          "description": "资产挂接于线路。"
+        },
+        "INVOLVES_TOWER": {
+          "from": ["Event"],
+          "to": ["Tower"],
+          "description": "涉及区段或杆塔，不等于故障精确发生于该塔。"
+        },
+        "LOCATED_ON_TOWER": {
+          "from": ["Asset"],
+          "to": ["Tower"],
+          "description": "设备位于杆塔。"
+        }
+      },
+      "features": {
+        "FAULT_TIME": { "label": "故障时间", "type": "string", "unit": null, "node_type": "Observation" },
+        "FAULT_PHASES": {
+          "label": "故障相别",
+          "type": "string_list",
+          "items": ["A", "B", "C"],
+          "unit": null,
+          "node_type": "Observation"
+        },
+        "RECLOSING_RESULT": {
+          "label": "重合闸最终结果",
+          "type": "string",
+          "values": ["SUCCESS", "FAILED", "NOT_INSTALLED", "NOT_ENABLED", "NOT_ATTEMPTED"],
+          "unit": null,
+          "node_type": "Observation"
+        },
+        "ELECTRICAL_MANIFESTATION": { "label": "初始电气表现", "type": "string", "unit": null, "node_type": "Observation" },
+        "PROTECTION_OPERATIONS": { "label": "保护动作", "type": "string_list", "unit": null, "node_type": "Observation" },
+        "DISTANCE_ESTIMATE": { "label": "测距", "type": "nonnegative_number", "unit": "km", "node_type": "Observation" },
+        "LOAD": { "label": "故障时负荷", "type": "nonnegative_number", "unit": "MW", "node_type": "Observation" },
+        "ALARM_OBJECT": { "label": "已经收到的告警", "type": "string", "unit": null, "node_type": "Observation" },
+        "FIELD_LOCATION": { "label": "现场位置", "type": "string", "unit": null, "node_type": "Observation" },
+        "FIELD_FINDING": { "label": "现场发现", "type": "string", "unit": null, "node_type": "Observation" },
+        "FOREIGN_OBJECT_PRESENT": { "label": "挂线异物", "type": "boolean", "unit": null, "node_type": "Observation" },
+        "BIRD_DROPPINGS_PRESENT": { "label": "鸟粪存在情况", "type": "boolean", "unit": null, "node_type": "Observation" },
+        "DISCHARGE_MARKS_PRESENT": { "label": "放电痕迹", "type": "boolean", "unit": null, "node_type": "Observation" },
+        "CONSTRUCTION_PRESENT": { "label": "施工活动", "type": "boolean", "unit": null, "node_type": "Observation" },
+        "CONSTRUCTION_AREA_PRESENT": { "label": "附近施工区域", "type": "boolean", "unit": null, "node_type": "Observation" },
+        "RECOVERY_TIME": { "label": "恢复时间", "type": "string", "unit": null, "node_type": "Observation" },
+        "HISTORICAL_REVIEW": { "label": "事后倒查发现", "type": "string", "unit": null, "node_type": "Observation" },
+        "WEATHER_DESCRIPTION": { "label": "天气描述", "type": "string", "unit": null, "node_type": "Environment" },
+        "SKY_CONDITION": { "label": "天空状况", "type": "string", "unit": null, "node_type": "Environment" },
+        "WIND_FORCE": { "label": "阵风风力", "type": "nonnegative_integer", "unit": null, "node_type": "Environment" },
+        "TEMPERATURE_RANGE": { "label": "时段气温范围", "type": "number_pair", "unit": "degC", "node_type": "Environment" },
+        "HUMIDITY": { "label": "相对湿度", "type": "nonnegative_number", "unit": "%", "node_type": "Environment" }
+      },
+      "migrated_from_v1_1": true
+    },
+
+    "substation_primary": {
+      "asset_classes": [
+        "Station",
+        "Busbar",
+        "Bay",
+        "Transformer",
+        "Breaker",
+        "Disconnector",
+        "CurrentTransformer",
+        "PotentialTransformer",
+        "Arrester",
+        "CapacitorBank"
+      ],
+      "node_types": {
+        "Station": {
+          "scope": "asset",
+          "asset_class": "Station",
+          "required": ["asset_id", "station_name"],
+          "fields": {
+            "asset_id": "string",
+            "station_name": "string",
+            "voltage_kv": "nullable_positive_number"
+          }
+        },
+        "Busbar": {
+          "scope": "asset",
+          "asset_class": "Busbar",
+          "required": ["asset_id", "station_id", "busbar_type"],
+          "fields": {
+            "asset_id": "string",
+            "station_id": "string",
+            "busbar_type": "nullable_string"
+          }
+        },
+        "Bay": {
+          "scope": "asset",
+          "asset_class": "Bay",
+          "required": ["asset_id", "station_id", "bay_type"],
+          "fields": {
+            "asset_id": "string",
+            "station_id": "string",
+            "bay_type": "nullable_string"
+          }
+        },
+        "Transformer": {
+          "scope": "asset",
+          "asset_class": "Transformer",
+          "required": ["asset_id", "station_id", "transformer_type"],
+          "fields": {
+            "asset_id": "string",
+            "station_id": "string",
+            "transformer_type": "nullable_string",
+            "capacity_mva": "nullable_positive_number",
+            "voltage_kv": "nullable_positive_number"
+          }
+        },
+        "Breaker": {
+          "scope": "asset",
+          "asset_class": "Breaker",
+          "required": ["asset_id", "bay_id", "breaker_type"],
+          "fields": {
+            "asset_id": "string",
+            "bay_id": "string",
+            "breaker_type": "nullable_string",
+            "voltage_kv": "nullable_positive_number"
+          }
+        },
+        "Disconnector": {
+          "scope": "asset",
+          "asset_class": "Disconnector",
+          "required": ["asset_id", "bay_id"],
+          "fields": {
+            "asset_id": "string",
+            "bay_id": "string",
+            "voltage_kv": "nullable_positive_number"
+          }
+        },
+        "CurrentTransformer": {
+          "scope": "asset",
+          "asset_class": "CurrentTransformer",
+          "required": ["asset_id", "bay_id"],
+          "fields": {
+            "asset_id": "string",
+            "bay_id": "string",
+            "voltage_kv": "nullable_positive_number"
+          }
+        },
+        "PotentialTransformer": {
+          "scope": "asset",
+          "asset_class": "PotentialTransformer",
+          "required": ["asset_id", "bay_id"],
+          "fields": {
+            "asset_id": "string",
+            "bay_id": "string",
+            "voltage_kv": "nullable_positive_number"
+          }
+        },
+        "Arrester": {
+          "scope": "asset",
+          "asset_class": "Arrester",
+          "required": ["asset_id", "bay_id"],
+          "fields": {
+            "asset_id": "string",
+            "bay_id": "string",
+            "voltage_kv": "nullable_positive_number"
+          }
+        },
+        "CapacitorBank": {
+          "scope": "asset",
+          "asset_class": "CapacitorBank",
+          "required": ["asset_id", "bay_id"],
+          "fields": {
+            "asset_id": "string",
+            "bay_id": "string",
+            "capacity_kvar": "nullable_positive_number"
+          }
+        }
+      },
+      "relation_types": {
+        "LOCATED_IN_STATION": { "from": ["Asset"], "to": ["Station"] },
+        "LOCATED_IN_BAY": { "from": ["Asset"], "to": ["Bay"] },
+        "CONNECTED_TO_BUS": { "from": ["Bay"], "to": ["Busbar"] }
+      },
+      "features": {
+        "BAY_TYPE": { "label": "间隔类型", "type": "string", "unit": null, "node_type": "Observation" },
+        "WINDING_CAPACITY": { "label": "绕组容量", "type": "nonnegative_number", "unit": "MVA", "node_type": "Observation" },
+        "TAP_POSITION": { "label": "分接头位置", "type": "string", "unit": null, "node_type": "Observation" },
+        "OIL_LEVEL": { "label": "油位", "type": "string", "unit": null, "node_type": "Observation" },
+        "OIL_TEMPERATURE": { "label": "油温", "type": "number", "unit": "degC", "node_type": "Observation" },
+        "WINDING_TEMPERATURE": { "label": "绕组温度", "type": "number", "unit": "degC", "node_type": "Observation" },
+        "BUSHING_OIL_LEVEL": { "label": "套管油位", "type": "string", "unit": null, "node_type": "Observation" },
+        "GAS_PRESSURE": { "label": "气压", "type": "number", "unit": "MPa", "node_type": "Observation" },
+        "PARTIAL_DISCHARGE_INDICATED": { "label": "局放信号", "type": "boolean", "unit": null, "node_type": "Observation" },
+        "DISCHARGE_TRACE": { "label": "放电痕迹", "type": "string", "unit": null, "node_type": "Observation" },
+        "OIL_LEVEL_LEAK": { "label": "渗漏油", "type": "boolean", "unit": null, "node_type": "Observation" },
+        "BREAKER_OPERATION_COUNT": { "label": "动作次数", "type": "nonnegative_integer", "unit": "次", "node_type": "Observation" },
+        "BREAKER_MECHANICAL_CHARACTERISTIC": { "label": "机械特性", "type": "string", "unit": null, "node_type": "Observation" },
+        "CAPACITOR_CAPACITY": { "label": "电容器组容量", "type": "nonnegative_number", "unit": "kvar", "node_type": "Observation" }
+      }
+    },
+
+    "substation_secondary": {
+      "asset_classes": ["ProtectionRelay", "AutomationDevice", "DCSystem"],
+      "node_types": {
+        "ProtectionRelay": {
+          "scope": "asset",
+          "asset_class": "ProtectionRelay",
+          "required": ["asset_id", "relay_type"],
+          "fields": {
+            "asset_id": "string",
+            "relay_type": "nullable_string",
+            "protection_zone": "nullable_string"
+          }
+        },
+        "AutomationDevice": {
+          "scope": "asset",
+          "asset_class": "AutomationDevice",
+          "required": ["asset_id", "device_type"],
+          "fields": { "asset_id": "string", "device_type": "nullable_string" }
+        },
+        "DCSystem": {
+          "scope": "asset",
+          "asset_class": "DCSystem",
+          "required": ["asset_id", "name"],
+          "fields": { "asset_id": "string", "name": "string" }
+        }
+      },
+      "relation_types": {
+        "INSTALLED_ON": { "from": ["Asset"], "to": ["Asset"], "description": "二次装置安装于一次设备或间隔。" },
+        "PROTECTS": { "from": ["ProtectionRelay"], "to": ["Asset"], "description": "保护装置所保护的一次设备。" }
+      },
+      "features": {
+        "RELAY_OPERATION_TYPE": {
+          "label": "保护动作类型",
+          "type": "string",
+          "values": ["correct", "malfunction", "refusal", "misoperation", "unknown"],
+          "unit": null,
+          "node_type": "Observation"
+        },
+        "RELAY_ACTION_DETAIL": { "label": "保护动作明细", "type": "string_list", "unit": null, "node_type": "Observation" },
+        "SETTING_VALUE": { "label": "定值", "type": "json", "unit": null, "node_type": "Observation" },
+        "RELAY_COMMUNICATION_STATUS": { "label": "通信状态", "type": "string", "unit": null, "node_type": "Observation" },
+        "DC_SYSTEM_STATUS": { "label": "直流系统状态", "type": "string", "unit": null, "node_type": "Observation" },
+        "AUTOMATION_FUNCTION_STATUS": { "label": "自动化功能状态", "type": "string", "unit": null, "node_type": "Observation" }
+      }
+    },
+
+    "distribution": {
+      "asset_classes": [
+        "DistributionTransformer",
+        "PoleTransformer",
+        "Switchgear",
+        "RingMainUnit",
+        "LowVoltageLine"
+      ],
+      "node_types": {
+        "DistributionTransformer": {
+          "scope": "asset",
+          "asset_class": "DistributionTransformer",
+          "required": ["asset_id", "capacity_kva"],
+          "fields": {
+            "asset_id": "string",
+            "capacity_kva": "nullable_positive_number",
+            "voltage_kv": "nullable_positive_number"
+          }
+        },
+        "PoleTransformer": {
+          "scope": "asset",
+          "asset_class": "PoleTransformer",
+          "required": ["asset_id", "capacity_kva"],
+          "fields": {
+            "asset_id": "string",
+            "capacity_kva": "nullable_positive_number",
+            "voltage_kv": "nullable_positive_number"
+          }
+        },
+        "Switchgear": {
+          "scope": "asset",
+          "asset_class": "Switchgear",
+          "required": ["asset_id"],
+          "fields": { "asset_id": "string", "voltage_kv": "nullable_positive_number" }
+        },
+        "RingMainUnit": {
+          "scope": "asset",
+          "asset_class": "RingMainUnit",
+          "required": ["asset_id"],
+          "fields": { "asset_id": "string", "voltage_kv": "nullable_positive_number" }
+        },
+        "LowVoltageLine": {
+          "scope": "asset",
+          "asset_class": "LowVoltageLine",
+          "required": ["asset_id"],
+          "fields": { "asset_id": "string", "voltage_kv": "nullable_positive_number" }
+        }
+      },
+      "relation_types": {
+        "FED_BY": {
+          "from": ["Asset"],
+          "to": ["Asset"],
+          "description": "配电供电关系。"
+        },
+        "CONNECTED_TO_RING": { "from": ["Asset"], "to": ["RingMainUnit"] }
+      },
+      "features": {
+        "NETWORK_STRUCTURE": {
+          "label": "供电结构",
+          "type": "string",
+          "values": ["radial", "ring", "dual_source", "unknown"],
+          "unit": null,
+          "node_type": "Observation"
+        },
+        "LOW_VOLTAGE_LEVEL": { "label": "低压侧电压等级", "type": "number", "unit": "kV", "node_type": "Observation" },
+        "TRANSFORMER_CAPACITY": { "label": "配变容量", "type": "nonnegative_number", "unit": "kVA", "node_type": "Observation" },
+        "SWITCHGEAR_OPERATION_COUNT": { "label": "开关动作次数", "type": "nonnegative_integer", "unit": "次", "node_type": "Observation" },
+        "CABLE_PARTIAL_DISCHARGE": { "label": "电缆局放", "type": "boolean", "unit": null, "node_type": "Observation" }
+      }
+    }
+  },
+
+  "action_states": ["planned", "implemented", "unclear"],
+  "qualifier_keys": [
+    "reference_end",
+    "device",
+    "observation_time",
+    "time_precision",
+    "scope",
+    "query_method",
+    "interval_semantics"
+  ],
+  "diagnostic_input_relations": ["HAS_OBSERVATION", "HAS_ENVIRONMENT"],
+  "diagnostic_input_kinds": ["reported_observation"],
+  "diagnostic_input_states": ["present", "absent", "not_observed"],
+  "forbidden_business_keys": [
+    "page",
+    "page_number",
+    "source_path",
+    "source_url",
+    "document_url",
+    "quote",
+    "provenance",
+    "evidence_id",
+    "citation"
+  ]
+}

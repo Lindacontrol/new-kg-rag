@@ -1,0 +1,266 @@
+{
+  "version": "1.0",
+  "format": "defect_catalog_v1",
+  "description": "缺陷类型库与处置关系配置。新增缺陷条目以改本文件为主，不改核心代码。每条缺陷给出适用设备类别（asset_class）、等级判据来源与可选处置方式。等级判据来源为 procedure 时引用条款 ID；为 catalog 时给出本库判据描述。",
+  "notes": [
+    "等级判据来源为 procedure 的缺陷，若对应规程条款尚未入库，抽取与诊断不得给出等级。",
+    "处置方式取值与 graph_schema.v2.0.json 的 maintenance_action_types 一致。",
+    "applicable_asset_class 支持继承：填写父类时自动适用于其全部子类。"
+  ],
+
+  "action_types": [
+    "continue_operation",
+    "live_detection",
+    "outage_test",
+    "overhaul",
+    "replacement",
+    "emergency"
+  ],
+
+  "defects": [
+    {
+      "code": "TR_OIL_LEAK",
+      "label": "变压器渗漏油",
+      "layer": "substation_primary",
+      "applicable_asset_class": "Transformer",
+      "related_asset_classes": ["DistributionTransformer", "PoleTransformer"],
+      "level_criteria": [
+        {
+          "level": "critical",
+          "source": "catalog",
+          "criterion": "油量持续减少且渗漏点位于本体或套管，出现油位快速下降"
+        },
+        {
+          "level": "serious",
+          "source": "catalog",
+          "criterion": "存在渗漏痕迹但油位基本稳定，渗漏点位于外部附件"
+        },
+        {
+          "level": "general",
+          "source": "catalog",
+          "criterion": "轻微渗油痕迹，油位无明显变化"
+        }
+      ],
+      "typical_actions": ["live_detection", "outage_test", "overhaul"],
+      "inspection_items": ["渗漏油检查", "油位计指示"]
+    },
+    {
+      "code": "TR_OIL_TEMP_HIGH",
+      "label": "变压器油温偏高",
+      "layer": "substation_primary",
+      "applicable_asset_class": "Transformer",
+      "level_criteria": [
+        {
+          "level": "critical",
+          "source": "catalog",
+          "criterion": "油温超过告警值并持续上升，伴随冷却装置异常或油位偏低"
+        },
+        {
+          "level": "serious",
+          "source": "catalog",
+          "criterion": "油温超过告警值但趋势稳定，冷却装置运行正常"
+        }
+      ],
+      "typical_actions": ["live_detection", "outage_test"],
+      "inspection_items": ["油温表指示", "冷却装置运行状态"]
+    },
+    {
+      "code": "TR_BUSHING_OIL_LOW",
+      "label": "套管油位偏低",
+      "layer": "substation_primary",
+      "applicable_asset_class": "Transformer",
+      "level_criteria": [
+        {
+          "level": "serious",
+          "source": "catalog",
+          "criterion": "套管油位低于正常油位线"
+        }
+      ],
+      "typical_actions": ["outage_test", "overhaul"],
+      "inspection_items": ["套管油位指示"]
+    },
+    {
+      "code": "BRK_MECH_CHAR_FAIL",
+      "label": "断路器机械特性异常",
+      "layer": "substation_primary",
+      "applicable_asset_class": "Breaker",
+      "level_criteria": [
+        {
+          "level": "critical",
+          "source": "catalog",
+          "criterion": "分合闸时间或同期性超出允许偏差，机构动作不可靠"
+        },
+        {
+          "level": "serious",
+          "source": "catalog",
+          "criterion": "机械特性参数接近限值，需停电试验确认"
+        }
+      ],
+      "typical_actions": ["outage_test", "overhaul"],
+      "inspection_items": ["分合闸时间", "同期性", "动作次数"]
+    },
+    {
+      "code": "BRK_HYDR_FAIL",
+      "label": "断路器液压或气动机构失效",
+      "layer": "substation_primary",
+      "applicable_asset_class": "Breaker",
+      "level_criteria": [
+        {
+          "level": "critical",
+          "source": "catalog",
+          "criterion": "压力低于闭锁值，可能无法分闸"
+        }
+      ],
+      "typical_actions": ["emergency", "overhaul"],
+      "inspection_items": ["压力指示", "储能电机运行状态"]
+    },
+    {
+      "code": "AR_GAS_PRESSURE_LOW",
+      "label": "避雷器气压不足",
+      "layer": "substation_primary",
+      "applicable_asset_class": "Arrester",
+      "level_criteria": [
+        {
+          "level": "serious",
+          "source": "catalog",
+          "criterion": "气压低于额定值区间下限"
+        }
+      ],
+      "typical_actions": ["outage_test", "replacement"],
+      "inspection_items": ["气压指示"]
+    },
+    {
+      "code": "PD_TR_SIGNAL",
+      "label": "变压器局部放电信号",
+      "layer": "substation_primary",
+      "applicable_asset_class": "Transformer",
+      "level_criteria": [
+        {
+          "level": "serious",
+          "source": "catalog",
+          "criterion": "超声波或特高频检测出现持续放电信号"
+        }
+      ],
+      "typical_actions": ["live_detection", "outage_test"],
+      "inspection_items": ["局放检测"]
+    },
+    {
+      "code": "TR_DISCHARGE_TRACE",
+      "label": "设备放电痕迹",
+      "layer": "substation_primary",
+      "applicable_asset_class": "Transformer",
+      "related_asset_classes": ["Busbar", "Breaker"],
+      "level_criteria": [
+        {
+          "level": "serious",
+          "source": "catalog",
+          "criterion": "绝缘部位存在明显放电痕迹"
+        }
+      ],
+      "typical_actions": ["live_detection", "outage_test"],
+      "inspection_items": ["外观检查"]
+    },
+    {
+      "code": "RLY_MALFUNCTION",
+      "label": "继电保护误动",
+      "layer": "substation_secondary",
+      "applicable_asset_class": "ProtectionRelay",
+      "level_criteria": [
+        {
+          "level": "critical",
+          "source": "catalog",
+          "criterion": "保护误动导致非计划停运"
+        }
+      ],
+      "typical_actions": ["outage_test", "overhaul"],
+      "inspection_items": ["动作报告", "定值单核对"]
+    },
+    {
+      "code": "RLY_REFUSAL",
+      "label": "继电保护拒动",
+      "layer": "substation_secondary",
+      "applicable_asset_class": "ProtectionRelay",
+      "level_criteria": [
+        {
+          "level": "critical",
+          "source": "catalog",
+          "criterion": "区内故障保护未动作"
+        }
+      ],
+      "typical_actions": ["emergency", "outage_test"],
+      "inspection_items": ["动作报告", "录波核对"]
+    },
+    {
+      "code": "DT_CABLE_PD",
+      "label": "电缆局部放电异常",
+      "layer": "distribution",
+      "applicable_asset_class": "LowVoltageLine",
+      "related_asset_classes": ["Switchgear", "RingMainUnit"],
+      "level_criteria": [
+        {
+          "level": "serious",
+          "source": "catalog",
+          "criterion": "在线检测出现放电信号且可定位到具体位置"
+        }
+      ],
+      "typical_actions": ["live_detection", "outage_test"],
+      "inspection_items": ["局放检测"]
+    },
+    {
+      "code": "DT_TRANSFORMER_OVERLOAD",
+      "label": "配变重过载",
+      "layer": "distribution",
+      "applicable_asset_class": "DistributionTransformer",
+      "related_asset_classes": ["PoleTransformer"],
+      "level_criteria": [
+        {
+          "level": "serious",
+          "source": "catalog",
+          "criterion": "负载率超过规定阈值并持续"
+        }
+      ],
+      "typical_actions": ["live_detection"],
+      "inspection_items": ["负载率", "配变三相不平衡"]
+    },
+    {
+      "code": "TR_TOWER_COMPONENT",
+      "label": "杆塔构件缺陷",
+      "layer": "transmission",
+      "applicable_asset_class": "Tower",
+      "level_criteria": [
+        {
+          "level": "serious",
+          "source": "catalog",
+          "criterion": "基础沉降、塔材变形或螺栓缺失影响结构强度"
+        },
+        {
+          "level": "general",
+          "source": "catalog",
+          "criterion": "外观锈蚀、防腐层破损等一般性缺陷"
+        }
+      ],
+      "typical_actions": ["outage_test", "overhaul"],
+      "inspection_items": ["塔材", "基础", "金具", "螺栓"]
+    },
+    {
+      "code": "TR_INSULATOR_DAMAGE",
+      "label": "绝缘子破损或污秽",
+      "layer": "transmission",
+      "applicable_asset_class": "TransmissionEquipment",
+      "level_criteria": [
+        {
+          "level": "serious",
+          "source": "catalog",
+          "criterion": "瓷釉破损、伞裙破损或严重污秽"
+        },
+        {
+          "level": "general",
+          "source": "catalog",
+          "criterion": "表面轻度污秽或局部破损"
+        }
+      ],
+      "typical_actions": ["live_detection", "outage_test", "replacement"],
+      "inspection_items": ["外观检查", "污秽检查"]
+    }
+  ]
+}
