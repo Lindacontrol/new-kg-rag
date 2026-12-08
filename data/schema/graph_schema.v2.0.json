@@ -4,12 +4,19 @@
   "description": "电力运检领域知识图谱约束配置（分层结构）。核心层跨子域共用，子域扩展层各自注册资产类型、关系与观测特征。新增设备类别或子域以改本文件为主，不改核心代码。",
   "contract_revision": "2.0",
   "supersedes": "graph_schema.v1.1.json",
+  "coverage_policy": {
+    "mode": "material_driven",
+    "note": "扩展层为可选项而非待办项。除 transmission 外，各扩展层预置但不构成覆盖承诺；实际覆盖范围由库中是否有已发布材料决定（见需求 BASE-19）。某扩展层无材料时保持为空，不视为缺陷。",
+    "required_layers": ["core", "transmission"],
+    "optional_layers": ["substation_primary", "substation_secondary", "distribution"]
+  },
   "notes": [
     "v1.1 的全部语义词表（stage_ranges / fact_states / certainty_codes / statement_kinds / availability_bases / review_statuses / qualifier_keys / diagnostic_input_*）在 v2.0 原样保留，语义不变。",
     "v1.1 的 12 节点类型 / 12 关系类型 / 22 特征全部迁入 transmission 扩展层，行为与取值域不变，13 份内部报告的抽取与评测口径不受影响。",
     "asset_class_tree 定义资产父子类继承；新增一种设备只需在对应扩展层增加 asset_class 条目与字段定义。",
     "统一 Event 取代原 FaultEvent：event_kind 区分故障、缺陷、异常、巡视发现、试验异常。",
-    "Defect / TestRecord / InspectionRecord / MaintenanceAction / ProcedureClause 为核心层一等实体，支撑缺陷诊断、检修决策、巡视指导与规程问答。"
+    "Defect / TestRecord / InspectionRecord / MaintenanceAction / ProcedureClause 为核心层一等实体，支撑缺陷诊断、检修决策、巡视指导与规程问答。",
+    "coverage_policy 说明扩展层为可选项：非 transmission 的扩展层预置但不构成覆盖承诺，实际覆盖由材料可得性决定（需求 BASE-19）。"
   ],
 
   "layers": [
@@ -24,29 +31,32 @@
       "layer_id": "transmission",
       "name": "输电扩展层",
       "subdomain": "transmission",
-      "required": false,
-      "description": "线路、杆塔与输电特有观测。旧项目已验证的深水区，13 份内部真实报告支撑。"
+      "required": true,
+      "description": "线路、杆塔与输电特有观测。旧项目已验证的深水区，13 份内部真实报告支撑；必需层。"
     },
     {
       "layer_id": "substation_primary",
       "name": "变电一次扩展层",
       "subdomain": "substation_primary",
       "required": false,
-      "description": "变电站、间隔、母线与一次设备（主变、断路器、隔离开关、互感器、避雷器、电容器）。"
+      "enabled_when_material_available": true,
+      "description": "变电站、间隔、母线与一次设备（主变、断路器、隔离开关、互感器、避雷器、电容器）。预置示例，非覆盖承诺。"
     },
     {
       "layer_id": "substation_secondary",
       "name": "变电二次与继电保护扩展层",
       "subdomain": "substation_secondary",
       "required": false,
-      "description": "保护装置、自动化系统、直流系统，含误动与拒动语义。"
+      "enabled_when_material_available": true,
+      "description": "保护装置、自动化系统、直流系统，含误动与拒动语义。预置示例，非覆盖承诺。"
     },
     {
       "layer_id": "distribution",
       "name": "配电扩展层",
       "subdomain": "distribution",
       "required": false,
-      "description": "配变、柱上变、开关柜、环网柜、低压线路。"
+      "enabled_when_material_available": true,
+      "description": "配变、柱上变、开关柜、环网柜、低压线路。预置示例，非覆盖承诺。"
     }
   ],
 

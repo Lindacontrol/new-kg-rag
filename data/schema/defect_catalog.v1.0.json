@@ -2,6 +2,10 @@
   "version": "1.0",
   "format": "defect_catalog_v1",
   "description": "缺陷类型库与处置关系配置。新增缺陷条目以改本文件为主，不改核心代码。每条缺陷给出适用设备类别（asset_class）、等级判据来源与可选处置方式。等级判据来源为 procedure 时引用条款 ID；为 catalog 时给出本库判据描述。",
+  "coverage_policy": {
+    "mode": "material_driven",
+    "note": "缺陷条目按对应子域的材料可得性逐条启用；某条缺陷在库中无对应材料时不构成覆盖承诺（需求 BASE-19）。等级判据来源为 catalog 的条目仅为本库自定义判据，规程条款入库后可升级为 procedure 来源。"
+  },
   "notes": [
     "等级判据来源为 procedure 的缺陷，若对应规程条款尚未入库，抽取与诊断不得给出等级。",
     "处置方式取值与 graph_schema.v2.0.json 的 maintenance_action_types 一致。",
