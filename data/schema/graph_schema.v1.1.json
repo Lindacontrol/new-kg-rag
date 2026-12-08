@@ -1,0 +1,495 @@
+{
+  "version": "1.0",
+  "format": "project_graph_contract_v1",
+  "description": "本项目机器可读领域约束配置，不是通用JSON Schema或已部署数据库约束。",
+  "stage_ranges": {
+    "S0": [
+      0,
+      9
+    ],
+    "S1": [
+      10,
+      29
+    ],
+    "S2": [
+      30,
+      39
+    ],
+    "S3": [
+      40,
+      99
+    ]
+  },
+  "statement_kinds": [
+    "asset_context",
+    "reported_observation",
+    "reported_conclusion",
+    "reported_action",
+    "normalized_annotation"
+  ],
+  "fact_states": [
+    "present",
+    "absent",
+    "unknown",
+    "conflict",
+    "not_observed"
+  ],
+  "certainty_codes": [
+    "asserted",
+    "tentative",
+    "unresolved"
+  ],
+  "availability_bases": [
+    "recorded_timeline",
+    "reconstructed_proxy",
+    "conservative_assignment",
+    "asset_background"
+  ],
+  "review_statuses": [
+    "pending_review",
+    "checked_against_extracted_text",
+    "expert_reviewed"
+  ],
+  "node_types": {
+    "FaultEvent": {
+      "scope": "event",
+      "required": [
+        "event_id",
+        "line_id",
+        "event_date"
+      ],
+      "fields": {
+        "event_id": "string",
+        "line_id": "string",
+        "event_date": "nullable_date"
+      }
+    },
+    "Line": {
+      "scope": "asset",
+      "required": [
+        "line_identifier",
+        "voltage_kv"
+      ],
+      "fields": {
+        "line_identifier": "string",
+        "voltage_kv": "nullable_positive_number"
+      }
+    },
+    "Tower": {
+      "scope": "asset",
+      "required": [
+        "line_id",
+        "tower_number"
+      ],
+      "fields": {
+        "line_id": "string",
+        "tower_number": "positive_integer"
+      }
+    },
+    "Equipment": {
+      "scope": "asset",
+      "required": [
+        "line_id",
+        "equipment_type"
+      ],
+      "fields": {
+        "line_id": "string",
+        "equipment_type": "string",
+        "tower_id": "nullable_string",
+        "phase": "nullable_string"
+      }
+    },
+    "Observation": {
+      "scope": "event",
+      "required": [
+        "event_id",
+        "feature_code",
+        "value",
+        "unit",
+        "qualifiers",
+        "alternatives"
+      ],
+      "fields": {
+        "event_id": "string",
+        "feature_code": "string",
+        "value": "json",
+        "unit": "nullable_string",
+        "qualifiers": "object",
+        "alternatives": "list"
+      }
+    },
+    "Environment": {
+      "scope": "event",
+      "required": [
+        "event_id",
+        "feature_code",
+        "value",
+        "unit",
+        "qualifiers",
+        "alternatives"
+      ],
+      "fields": {
+        "event_id": "string",
+        "feature_code": "string",
+        "value": "json",
+        "unit": "nullable_string",
+        "qualifiers": "object",
+        "alternatives": "list"
+      }
+    },
+    "Cause": {
+      "scope": "concept",
+      "catalog": "primary_cause",
+      "required": [
+        "code"
+      ],
+      "fields": {
+        "code": "string"
+      }
+    },
+    "TriggerObject": {
+      "scope": "concept",
+      "catalog": "trigger_object",
+      "required": [
+        "code"
+      ],
+      "fields": {
+        "code": "string"
+      }
+    },
+    "Mechanism": {
+      "scope": "concept",
+      "catalog": "mechanism",
+      "required": [
+        "code"
+      ],
+      "fields": {
+        "code": "string"
+      }
+    },
+    "FaultType": {
+      "scope": "concept",
+      "catalog": "electrical_type",
+      "required": [
+        "code"
+      ],
+      "fields": {
+        "code": "string"
+      }
+    },
+    "Measure": {
+      "scope": "event",
+      "required": [
+        "event_id",
+        "action_state"
+      ],
+      "fields": {
+        "event_id": "string",
+        "action_state": "string"
+      }
+    },
+    "DeviceName": {
+      "scope": "event",
+      "required": [
+        "event_id",
+        "observation_id",
+        "canonical_name"
+      ],
+      "fields": {
+        "event_id": "string",
+        "observation_id": "string",
+        "canonical_name": "string"
+      }
+    }
+  },
+  "relation_types": {
+    "ON_LINE": {
+      "from": [
+        "FaultEvent",
+        "Tower",
+        "Equipment"
+      ],
+      "to": [
+        "Line"
+      ]
+    },
+    "INVOLVES_TOWER": {
+      "from": [
+        "FaultEvent"
+      ],
+      "to": [
+        "Tower"
+      ]
+    },
+    "LOCATED_ON_TOWER": {
+      "from": [
+        "Equipment"
+      ],
+      "to": [
+        "Tower"
+      ]
+    },
+    "INVOLVES_EQUIPMENT": {
+      "from": [
+        "FaultEvent"
+      ],
+      "to": [
+        "Equipment"
+      ]
+    },
+    "HAS_OBSERVATION": {
+      "from": [
+        "FaultEvent"
+      ],
+      "to": [
+        "Observation"
+      ]
+    },
+    "HAS_ENVIRONMENT": {
+      "from": [
+        "FaultEvent"
+      ],
+      "to": [
+        "Environment"
+      ]
+    },
+    "HAS_CAUSE": {
+      "from": [
+        "FaultEvent"
+      ],
+      "to": [
+        "Cause"
+      ]
+    },
+    "HAS_TRIGGER": {
+      "from": [
+        "FaultEvent"
+      ],
+      "to": [
+        "TriggerObject"
+      ]
+    },
+    "HAS_MECHANISM": {
+      "from": [
+        "FaultEvent"
+      ],
+      "to": [
+        "Mechanism"
+      ]
+    },
+    "HAS_FAULT_TYPE": {
+      "from": [
+        "FaultEvent"
+      ],
+      "to": [
+        "FaultType"
+      ]
+    },
+    "HAS_MEASURE": {
+      "from": [
+        "FaultEvent"
+      ],
+      "to": [
+        "Measure"
+      ]
+    },
+    "REPORTED_DEVICE_NAME_VARIANT": {
+      "from": [
+        "Observation"
+      ],
+      "to": [
+        "DeviceName"
+      ]
+    }
+  },
+  "features": {
+    "FAULT_TIME": {
+      "label": "故障时间",
+      "type": "string",
+      "unit": null,
+      "node_type": "Observation"
+    },
+    "FAULT_PHASES": {
+      "label": "故障相别",
+      "type": "string_list",
+      "items": [
+        "A",
+        "B",
+        "C"
+      ],
+      "unit": null,
+      "node_type": "Observation"
+    },
+    "RECLOSING_RESULT": {
+      "label": "重合闸最终结果",
+      "type": "string",
+      "values": [
+        "SUCCESS",
+        "FAILED",
+        "NOT_INSTALLED",
+        "NOT_ENABLED",
+        "NOT_ATTEMPTED"
+      ],
+      "unit": null,
+      "node_type": "Observation"
+    },
+    "ELECTRICAL_MANIFESTATION": {
+      "label": "初始电气表现",
+      "type": "string",
+      "unit": null,
+      "node_type": "Observation"
+    },
+    "PROTECTION_OPERATIONS": {
+      "label": "保护动作",
+      "type": "string_list",
+      "unit": null,
+      "node_type": "Observation"
+    },
+    "DISTANCE_ESTIMATE": {
+      "label": "测距",
+      "type": "nonnegative_number",
+      "unit": "km",
+      "node_type": "Observation"
+    },
+    "LOAD": {
+      "label": "故障时负荷",
+      "type": "nonnegative_number",
+      "unit": "MW",
+      "node_type": "Observation"
+    },
+    "ALARM_OBJECT": {
+      "label": "已经收到的告警",
+      "type": "string",
+      "unit": null,
+      "node_type": "Observation"
+    },
+    "FIELD_LOCATION": {
+      "label": "现场位置",
+      "type": "string",
+      "unit": null,
+      "node_type": "Observation"
+    },
+    "FIELD_FINDING": {
+      "label": "现场发现",
+      "type": "string",
+      "unit": null,
+      "node_type": "Observation"
+    },
+    "FOREIGN_OBJECT_PRESENT": {
+      "label": "挂线异物",
+      "type": "boolean",
+      "unit": null,
+      "node_type": "Observation"
+    },
+    "BIRD_DROPPINGS_PRESENT": {
+      "label": "鸟粪存在情况",
+      "type": "boolean",
+      "unit": null,
+      "node_type": "Observation"
+    },
+    "DISCHARGE_MARKS_PRESENT": {
+      "label": "放电痕迹",
+      "type": "boolean",
+      "unit": null,
+      "node_type": "Observation"
+    },
+    "CONSTRUCTION_PRESENT": {
+      "label": "施工活动",
+      "type": "boolean",
+      "unit": null,
+      "node_type": "Observation"
+    },
+    "CONSTRUCTION_AREA_PRESENT": {
+      "label": "附近施工区域",
+      "type": "boolean",
+      "unit": null,
+      "node_type": "Observation"
+    },
+    "RECOVERY_TIME": {
+      "label": "恢复时间",
+      "type": "string",
+      "unit": null,
+      "node_type": "Observation"
+    },
+    "HISTORICAL_REVIEW": {
+      "label": "事后倒查发现",
+      "type": "string",
+      "unit": null,
+      "node_type": "Observation"
+    },
+    "WEATHER_DESCRIPTION": {
+      "label": "天气描述",
+      "type": "string",
+      "unit": null,
+      "node_type": "Environment"
+    },
+    "SKY_CONDITION": {
+      "label": "天空状况",
+      "type": "string",
+      "unit": null,
+      "node_type": "Environment"
+    },
+    "WIND_FORCE": {
+      "label": "阵风风力",
+      "type": "nonnegative_integer",
+      "unit": "级",
+      "node_type": "Environment"
+    },
+    "TEMPERATURE_RANGE": {
+      "label": "时段气温范围",
+      "type": "number_pair",
+      "unit": "degC",
+      "node_type": "Environment"
+    },
+    "HUMIDITY": {
+      "label": "相对湿度",
+      "type": "nonnegative_number",
+      "unit": "%",
+      "node_type": "Environment"
+    }
+  },
+  "action_states": [
+    "planned",
+    "implemented",
+    "unclear"
+  ],
+  "qualifier_keys": [
+    "reference_end",
+    "device",
+    "observation_time",
+    "time_precision",
+    "scope",
+    "query_method",
+    "interval_semantics"
+  ],
+  "diagnostic_input_relations": [
+    "HAS_OBSERVATION",
+    "HAS_ENVIRONMENT"
+  ],
+  "diagnostic_input_kinds": [
+    "reported_observation"
+  ],
+  "diagnostic_input_states": [
+    "present",
+    "absent",
+    "not_observed"
+  ],
+  "forbidden_business_keys": [
+    "page",
+    "page_number",
+    "source_path",
+    "source_url",
+    "document_url",
+    "quote",
+    "provenance",
+    "evidence_id",
+    "citation"
+  ],
+  "notes": [
+    "关系上的断言属性描述该事件的具体事实，不为共用概念节点设置初判或最终认定等事件级状态。",
+    "INVOLVES_TOWER表示涉及区段或杆塔，不等于故障精确发生于该塔。",
+    "available_step是本轮回顾性输入的信息开放顺序，不是实际时刻或跨事件可比时间；S2/S3编号不证明最终分析与倒查在现实中的先后。",
+    "本配置适用于本轮样例；通用机理节点之间的规则边须另有审核后再扩展，不由个案自动生成。"
+  ],
+  "contract_revision": "1.1"
+}

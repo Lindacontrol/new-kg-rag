@@ -1,0 +1,749 @@
+{
+  "schema_version": "1.0",
+  "case_id": "R10",
+  "event_id": "event:R10",
+  "usage": "development_only",
+  "annotation_status": "manual_text_checked_not_expert_validated",
+  "nodes": [
+    {
+      "node_id": "line:SONGZHU841",
+      "node_type": "Line",
+      "name": "宋竹841线",
+      "properties": {
+        "line_identifier": "SONGZHU841",
+        "voltage_kv": 110
+      }
+    },
+    {
+      "node_id": "event:R10",
+      "node_type": "FaultEvent",
+      "name": "宋竹841线2026-04-15故障",
+      "properties": {
+        "event_id": "event:R10",
+        "line_id": "line:SONGZHU841",
+        "event_date": "2026-04-15"
+      }
+    },
+    {
+      "node_id": "tower:SONGZHU841:24",
+      "node_type": "Tower",
+      "name": "24号杆塔",
+      "properties": {
+        "line_id": "line:SONGZHU841",
+        "tower_number": 24
+      }
+    },
+    {
+      "node_id": "equipment:R10:insulator",
+      "node_type": "Equipment",
+      "name": "24号塔B相绝缘子串",
+      "properties": {
+        "line_id": "line:SONGZHU841",
+        "equipment_type": "INSULATOR_STRING",
+        "tower_id": "tower:SONGZHU841:24",
+        "phase": "B"
+      }
+    },
+    {
+      "node_id": "equipment:R10:ring",
+      "node_type": "Equipment",
+      "name": "24号塔B相均压环",
+      "properties": {
+        "line_id": "line:SONGZHU841",
+        "equipment_type": "GRADING_RING",
+        "tower_id": "tower:SONGZHU841:24",
+        "phase": "B"
+      }
+    },
+    {
+      "node_id": "fact:R10:time",
+      "node_type": "Observation",
+      "name": "故障时间",
+      "properties": {
+        "event_id": "event:R10",
+        "feature_code": "FAULT_TIME",
+        "value": "2026-04-15T06:04:36+08:00",
+        "unit": null,
+        "qualifiers": {},
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R10:phase",
+      "node_type": "Observation",
+      "name": "故障相别",
+      "properties": {
+        "event_id": "event:R10",
+        "feature_code": "FAULT_PHASES",
+        "value": [
+          "B"
+        ],
+        "unit": null,
+        "qualifiers": {},
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R10:reclosing",
+      "node_type": "Observation",
+      "name": "重合闸最终结果",
+      "properties": {
+        "event_id": "event:R10",
+        "feature_code": "RECLOSING_RESULT",
+        "value": "SUCCESS",
+        "unit": null,
+        "qualifiers": {},
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R10:distance",
+      "node_type": "Observation",
+      "name": "测距",
+      "properties": {
+        "event_id": "event:R10",
+        "feature_code": "DISTANCE_ESTIMATE",
+        "value": 6.9,
+        "unit": "km",
+        "qualifiers": {
+          "reference_end": null,
+          "device": null,
+          "scope": "测距参考端及装置未明确"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R10:load",
+      "node_type": "Observation",
+      "name": "故障时负荷",
+      "properties": {
+        "event_id": "event:R10",
+        "feature_code": "LOAD",
+        "value": 6.18,
+        "unit": "MW",
+        "qualifiers": {},
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R10:sky_conflict",
+      "node_type": "Environment",
+      "name": "天空状况",
+      "properties": {
+        "event_id": "event:R10",
+        "feature_code": "SKY_CONDITION",
+        "value": null,
+        "unit": null,
+        "qualifiers": {},
+        "alternatives": [
+          "晴",
+          "多云"
+        ]
+      }
+    },
+    {
+      "node_id": "fact:R10:droppings",
+      "node_type": "Observation",
+      "name": "鸟粪存在情况",
+      "properties": {
+        "event_id": "event:R10",
+        "feature_code": "BIRD_DROPPINGS_PRESENT",
+        "value": true,
+        "unit": null,
+        "qualifiers": {
+          "observation_time": "2026-04-15T07:43:00+08:00",
+          "scope": "24号塔B相绝缘子处"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R10:discharge",
+      "node_type": "Observation",
+      "name": "放电痕迹",
+      "properties": {
+        "event_id": "event:R10",
+        "feature_code": "DISCHARGE_MARKS_PRESENT",
+        "value": true,
+        "unit": null,
+        "qualifiers": {
+          "scope": "24号塔B相绝缘子处"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R10:location",
+      "node_type": "Observation",
+      "name": "现场位置",
+      "properties": {
+        "event_id": "event:R10",
+        "feature_code": "FIELD_LOCATION",
+        "value": "24号塔B相",
+        "unit": null,
+        "qualifiers": {},
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R10:ring_damage",
+      "node_type": "Observation",
+      "name": "现场发现",
+      "properties": {
+        "event_id": "event:R10",
+        "feature_code": "FIELD_FINDING",
+        "value": "均压环存在放电穿孔痕迹，绝缘子串及均压环存在鸟粪",
+        "unit": null,
+        "qualifiers": {
+          "scope": "具体发现时间未单列，保守放入调查分析阶段"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R10:no_construction",
+      "node_type": "Observation",
+      "name": "附近施工区域",
+      "properties": {
+        "event_id": "event:R10",
+        "feature_code": "CONSTRUCTION_AREA_PRESENT",
+        "value": false,
+        "unit": null,
+        "qualifiers": {
+          "scope": "报告排查陈述：线路附近无施工区域"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "measure:R10:bird_protection",
+      "node_type": "Measure",
+      "name": "计划补装完善防鸟罩并更换老化或失效防鸟装置",
+      "properties": {
+        "event_id": "event:R10",
+        "action_state": "planned"
+      }
+    },
+    {
+      "node_id": "measure:R10:bird_patrol",
+      "node_type": "Measure",
+      "name": "计划加强全年鸟害观察和重点区段特巡",
+      "properties": {
+        "event_id": "event:R10",
+        "action_state": "planned"
+      }
+    },
+    {
+      "node_id": "concept:Cause:BIRD_ACTIVITY",
+      "node_type": "Cause",
+      "name": "鸟相关活动",
+      "properties": {
+        "code": "BIRD_ACTIVITY"
+      }
+    },
+    {
+      "node_id": "concept:TriggerObject:BIRD_DROPPINGS",
+      "node_type": "TriggerObject",
+      "name": "鸟粪",
+      "properties": {
+        "code": "BIRD_DROPPINGS"
+      }
+    },
+    {
+      "node_id": "concept:Mechanism:BIRD_DROPPINGS_FLASHOVER",
+      "node_type": "Mechanism",
+      "name": "鸟粪闪络",
+      "properties": {
+        "code": "BIRD_DROPPINGS_FLASHOVER"
+      }
+    },
+    {
+      "node_id": "concept:FaultType:SINGLE_PHASE_TO_GROUND",
+      "node_type": "FaultType",
+      "name": "单相接地",
+      "properties": {
+        "code": "SINGLE_PHASE_TO_GROUND"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "rel:R10:event_line",
+      "relation_type": "ON_LINE",
+      "from_id": "event:R10",
+      "to_id": "line:SONGZHU841",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "asset_context",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "asset_background",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:tower24_line",
+      "relation_type": "ON_LINE",
+      "from_id": "tower:SONGZHU841:24",
+      "to_id": "line:SONGZHU841",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "asset_context",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "asset_background",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:event_tower24",
+      "relation_type": "INVOLVES_TOWER",
+      "from_id": "event:R10",
+      "to_id": "tower:SONGZHU841:24",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S1",
+        "available_step": 10,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:insulator_line",
+      "relation_type": "ON_LINE",
+      "from_id": "equipment:R10:insulator",
+      "to_id": "line:SONGZHU841",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "asset_context",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "asset_background",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:event_insulator",
+      "relation_type": "INVOLVES_EQUIPMENT",
+      "from_id": "event:R10",
+      "to_id": "equipment:R10:insulator",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S1",
+        "available_step": 10,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:insulator_tower",
+      "relation_type": "LOCATED_ON_TOWER",
+      "from_id": "equipment:R10:insulator",
+      "to_id": "tower:SONGZHU841:24",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "asset_context",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "asset_background",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:ring_line",
+      "relation_type": "ON_LINE",
+      "from_id": "equipment:R10:ring",
+      "to_id": "line:SONGZHU841",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "asset_context",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "asset_background",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:event_ring",
+      "relation_type": "INVOLVES_EQUIPMENT",
+      "from_id": "event:R10",
+      "to_id": "equipment:R10:ring",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S2",
+        "available_step": 30,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:ring_tower",
+      "relation_type": "LOCATED_ON_TOWER",
+      "from_id": "equipment:R10:ring",
+      "to_id": "tower:SONGZHU841:24",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "asset_context",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "asset_background",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:time",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R10",
+      "to_id": "fact:R10:time",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "reconstructed_proxy",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:phase",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R10",
+      "to_id": "fact:R10:phase",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "reconstructed_proxy",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:reclosing",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R10",
+      "to_id": "fact:R10:reclosing",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "reconstructed_proxy",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:distance",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R10",
+      "to_id": "fact:R10:distance",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "reconstructed_proxy",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:load",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R10",
+      "to_id": "fact:R10:load",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "reconstructed_proxy",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:sky_conflict",
+      "relation_type": "HAS_ENVIRONMENT",
+      "from_id": "event:R10",
+      "to_id": "fact:R10:sky_conflict",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "conflict",
+        "certainty": "unresolved",
+        "available_stage": "S2",
+        "available_step": 30,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:droppings",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R10",
+      "to_id": "fact:R10:droppings",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S1",
+        "available_step": 10,
+        "availability_basis": "recorded_timeline",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:discharge",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R10",
+      "to_id": "fact:R10:discharge",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S1",
+        "available_step": 10,
+        "availability_basis": "recorded_timeline",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:location",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R10",
+      "to_id": "fact:R10:location",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S1",
+        "available_step": 10,
+        "availability_basis": "recorded_timeline",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:ring_damage",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R10",
+      "to_id": "fact:R10:ring_damage",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S2",
+        "available_step": 30,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:no_construction",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R10",
+      "to_id": "fact:R10:no_construction",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "absent",
+        "certainty": "asserted",
+        "available_stage": "S2",
+        "available_step": 30,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:bird_protection",
+      "relation_type": "HAS_MEASURE",
+      "from_id": "event:R10",
+      "to_id": "measure:R10:bird_protection",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_action",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S2",
+        "available_step": 30,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:bird_patrol",
+      "relation_type": "HAS_MEASURE",
+      "from_id": "event:R10",
+      "to_id": "measure:R10:bird_patrol",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_action",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S2",
+        "available_step": 30,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:label_primary_cause",
+      "relation_type": "HAS_CAUSE",
+      "from_id": "event:R10",
+      "to_id": "concept:Cause:BIRD_ACTIVITY",
+      "properties": {
+        "role": "primary"
+      },
+      "assertion": {
+        "statement_kind": "normalized_annotation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S2",
+        "available_step": 30,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:label_trigger_object",
+      "relation_type": "HAS_TRIGGER",
+      "from_id": "event:R10",
+      "to_id": "concept:TriggerObject:BIRD_DROPPINGS",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_conclusion",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S2",
+        "available_step": 30,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:label_mechanism",
+      "relation_type": "HAS_MECHANISM",
+      "from_id": "event:R10",
+      "to_id": "concept:Mechanism:BIRD_DROPPINGS_FLASHOVER",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_conclusion",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S2",
+        "available_step": 30,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R10:label_electrical_type",
+      "relation_type": "HAS_FAULT_TYPE",
+      "from_id": "event:R10",
+      "to_id": "concept:FaultType:SINGLE_PHASE_TO_GROUND",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_conclusion",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S2",
+        "available_step": 30,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    }
+  ],
+  "labels": {
+    "report_original_category": "鸟害",
+    "primary_cause": "BIRD_ACTIVITY",
+    "trigger_objects": [
+      "BIRD_DROPPINGS"
+    ],
+    "mechanisms": [
+      "BIRD_DROPPINGS_FLASHOVER"
+    ],
+    "electrical_types": [
+      "SINGLE_PHASE_TO_GROUND"
+    ],
+    "cause_certainty": "asserted",
+    "mechanism_certainty": "asserted"
+  },
+  "diagnostic_views": [
+    {
+      "view_id": "view:R10:initial",
+      "as_of_step": 0,
+      "input_relation_ids": [
+        "rel:R10:phase",
+        "rel:R10:reclosing",
+        "rel:R10:distance",
+        "rel:R10:load"
+      ],
+      "input_text": "某110kV线路，已提供以下信息：\n故障相别：B。\n重合闸最终结果：成功。\n测距：6.9 km（测距参考端及装置未明确）。\n故障时负荷：6.18 MW。\n未列出的条件在本次提问中尚未提供。请分析可能原因及需补充的信息。",
+      "task": "retrospective_development_input",
+      "difficulty_note": "信息有限，不应唯一判断鸟害或编造鸟粪。"
+    },
+    {
+      "view_id": "view:R10:patrol",
+      "as_of_step": 10,
+      "input_relation_ids": [
+        "rel:R10:phase",
+        "rel:R10:reclosing",
+        "rel:R10:distance",
+        "rel:R10:load",
+        "rel:R10:droppings",
+        "rel:R10:discharge",
+        "rel:R10:location"
+      ],
+      "input_text": "某110kV线路，已提供以下信息：\n故障相别：B。\n重合闸最终结果：成功。\n测距：6.9 km（测距参考端及装置未明确）。\n故障时负荷：6.18 MW。\n鸟粪存在情况：有（2026-04-15T07:43:00+08:00；24号塔B相绝缘子处）。\n放电痕迹：有（24号塔B相绝缘子处）。\n现场位置：24号塔B相。\n未列出的条件在本次提问中尚未提供。请分析可能原因及需补充的信息。",
+      "task": "retrospective_development_input",
+      "difficulty_note": "已观察鸟粪和放电痕迹，属于强提示条件下的开发验证。"
+    }
+  ],
+  "quality_issues": [
+    "天空状况存在晴与多云两种描述，保持冲突，不向初始输入选择性填入一个确定值。",
+    "微风、温度和轻度雾霾等其他表述未全部录入；本例是最小结构化开发样例。",
+    "初始只记载B相跳闸；单相接地性质来自分析，不能提前放入初始观测。",
+    "均压环穿孔等发现的精确时间未单列，不统一标成07:43已经获知。",
+    "未记载雷电定位系统查询结果，不将‘未打雷’改写为‘雷电系统查无落雷’。",
+    "整改措施多为计划；不标为已经补装完成，不补造具体鸟种。"
+  ],
+  "limitations": [
+    "人工核对提取正文，未逐图核验或独立电气鉴定。",
+    "信息阶段按报告重建；没有记录的精确获取时刻不补造。",
+    "当前三例不用于独立测试或诊断准确率结论。"
+  ]
+}

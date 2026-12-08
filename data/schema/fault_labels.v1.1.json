@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "status": "project_annotation_draft_not_industry_standard",
+  "description": "项目用多维标注词表；由现有案例归纳，类别适用范围随扩库复核，不代表行业标准或完整病因集合。",
+  "primary_cause": {
+    "BIRD_ACTIVITY": "鸟相关活动",
+    "FOREIGN_OBJECT": "异物影响",
+    "EXTERNAL_FORCE": "外部机械或施工作业影响",
+    "USER_SIDE_CABLE": "用户侧电缆故障",
+    "OTHER": "其他已明确原因",
+    "UNKNOWN": "原因未明确",
+    "LIGHTNING": "雷电作用",
+    "ICING_GALLOPING": "覆冰舞动"
+  },
+  "trigger_object": {
+    "BIRD_DROPPINGS": "鸟粪",
+    "NEST_MATERIAL": "鸟巢或筑巢材料",
+    "BIRD_CARRIED_OBJECT": "鸟类携带异物",
+    "KITE_STRING": "风筝线",
+    "PUMP_TRUCK": "水泥泵车",
+    "CRANE": "吊车",
+    "STEEL_ROPE": "钢丝绳",
+    "UNIDENTIFIED_OBJECT": "未明确材质的异物",
+    "CABLE_JOINT": "电缆接头",
+    "UNKNOWN": "触发物未明确"
+  },
+  "mechanism": {
+    "BIRD_DROPPINGS_FLASHOVER": "鸟粪闪络",
+    "NEST_MATERIAL_DISCHARGE": "鸟巢材料相关放电",
+    "WET_OBJECT_BRIDGING": "湿润异物短接绝缘",
+    "INSUFFICIENT_CLEARANCE_DISCHARGE": "距离不足引起放电",
+    "OBJECT_BRIDGING": "异物搭接或短接",
+    "CABLE_JOINT_BREAKDOWN": "电缆接头击穿",
+    "UNKNOWN": "机理未明确",
+    "LIGHTNING_TRANSIENT_INTERFERENCE": "雷电暂态干扰引发保护动作",
+    "ICING_PHASE_CONTACT": "覆冰舞动导致相间放电"
+  },
+  "electrical_type": {
+    "SINGLE_PHASE_TO_GROUND": "单相接地",
+    "PHASE_TO_PHASE": "相间短路",
+    "MULTIPHASE_TO_GROUND": "多相接地",
+    "UNKNOWN": "电气故障性质未明确"
+  },
+  "notes": [
+    "主要诱因、触发物、机理和电气性质分别标注；每个维度可以未明确。",
+    "鸟衔异物可同时具有鸟相关诱因与异物触发物；施工钢丝绳事件需人工裁定主要诱因，保留原报告分类。",
+    "本修订依据已核对国内案例增加雷电作用和覆冰舞动；雷电暂态干扰不自动等同绝缘闪络。树障、污闪等仍未完成类别验证，不能强行映射。",
+    "单相接地不等于鸟害，重合失败不直接等于永久性故障；不能仅凭电气表现生成最终诱因。",
+    "线路首发原因与二次回路导致的异常动作分别记录；双回同一气象过程共用泄漏分组，不按两份独立样本计。"
+  ],
+  "contract_revision": "1.1"
+}

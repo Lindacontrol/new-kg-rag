@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "recorded_at": "2026-11-03",
+  "scope": "These 13 documents were already inspected in project planning. This record is not a blind-test approval.",
+  "documents": [
+    {
+      "doc_id": "R01",
+      "pdf_sha256": "5e43aa45950c03dc266ca8189c9dce01e9bdf3960dcef7a7638b8447163cea2b",
+      "reviewed_for_planning": true,
+      "structured_development": true,
+      "normalized_text_sha256": "62c79f29377fb281a67328a90d45ded41041323b8de871d7ec311b7be95431cb"
+    },
+    {
+      "doc_id": "R02",
+      "pdf_sha256": "556eae2e5a7676f47ffba099a67dc7e0af7cee7e8d06dc6a74ab8c03b1430ce9",
+      "reviewed_for_planning": true,
+      "structured_development": false,
+      "normalized_text_sha256": "23d5c30fa0fbd63f428ad008f8a631ee1c84d1d62828fc74cd76b78eacbd38ec"
+    },
+    {
+      "doc_id": "R03",
+      "pdf_sha256": "406d54fc092b8595561af9b619d27b9566b3822ee041258742808cc45f648c00",
+      "reviewed_for_planning": true,
+      "structured_development": false,
+      "normalized_text_sha256": "1c7163e2a1b1aca46cca649925db664387178e20d961813e904bef0414e2604b"
+    },
+    {
+      "doc_id": "R04",
+      "pdf_sha256": "c1a54562e8eb9f6ab7884754b37b0e985a6e01a814113d2b839ada5b8b4a18e5",
+      "reviewed_for_planning": true,
+      "structured_development": true,
+      "normalized_text_sha256": "a25baf8c69fb9c0e051205e9887c1d86a380f170cbd14aa7425eb7f01b0d8231"
+    },
+    {
+      "doc_id": "R05",
+      "pdf_sha256": "cb07986eacb73c9ce71aab7fb582dda4bc66a179bad0ad9bf0e25607f77314cf",
+      "reviewed_for_planning": true,
+      "structured_development": false,
+      "normalized_text_sha256": "14d6306deeff51832425271858081253da220c19cd595ac9b93e982c27dc17cf"
+    },
+    {
+      "doc_id": "R06",
+      "pdf_sha256": "1f3b64ca046cfa8df187deefb4241d8f2502728b9a4ea09adc19ac2c80a9f88c",
+      "reviewed_for_planning": true,
+      "structured_development": false,
+      "normalized_text_sha256": "8010e950120c292fc75f33b5796ab5bfd28f5929aa81a2bfd42c9b2331931f3c"
+    },
+    {
+      "doc_id": "R07",
+      "pdf_sha256": "2169b497294b744fa0a5d6a2d0f830f825b8efc4f4ed28b89cc6484c238afd3a",
+      "reviewed_for_planning": true,
+      "structured_development": false,
+      "normalized_text_sha256": "715c18b9f517dc4a2a183a21fd572f82933ba98ec57b9ccee74f9ee90c82e7df"
+    },
+    {
+      "doc_id": "R08",
+      "pdf_sha256": "f55e400eb5fccfb5dac629b08f9657ad9286759b59127f1092de950c53fcdadf",
+      "reviewed_for_planning": true,
+      "structured_development": false,
+      "normalized_text_sha256": "076184593c5a221d00d484c95bd9ef0b1df0cc962ebbf10f6109eba5f145061b"
+    },
+    {
+      "doc_id": "R09",
+      "pdf_sha256": "14cfac3003c13d6b61cecb34ddfd28807d1a6a08d807341664333472d9dfe0b1",
+      "reviewed_for_planning": true,
+      "structured_development": false,
+      "normalized_text_sha256": "22bb9c39b734d19b383cd3b9cc5209aa0cce30b07ddd46fe066f53060cd7d1e6"
+    },
+    {
+      "doc_id": "R10",
+      "pdf_sha256": "b3fdc0c4c29ca21a2249c39b96a40609d7831164613e8f169d37e1946cefe7cb",
+      "reviewed_for_planning": true,
+      "structured_development": true,
+      "normalized_text_sha256": "6e2c59f418ef6defc87f0731c817343c6932340e501dc7fa6580cb0df18e9e1d"
+    },
+    {
+      "doc_id": "R11",
+      "pdf_sha256": "d244b6912d84e64427bf35143377637388fc9293165cf3bc5d1ed33875652c0b",
+      "reviewed_for_planning": true,
+      "structured_development": false,
+      "normalized_text_sha256": "f9d4c56e0dd96d58b586ab574fad18698a30bb40a70c070c49a7b0575bc9c238"
+    },
+    {
+      "doc_id": "R12",
+      "pdf_sha256": "20009ca796e411bb10711e29845eb6ee038b0804a2590421cde100df0d64e5c7",
+      "reviewed_for_planning": true,
+      "structured_development": false,
+      "normalized_text_sha256": "aee338fa732ed7ecdace6edeb6fc75f70e0ac39e3caec535dc2ae6d3fd8db1f9"
+    },
+    {
+      "doc_id": "R13",
+      "pdf_sha256": "73d4fa2c97a288fe9c2c0fcf087b28048f83f8ec2511115d91bdf7d5bea2e39b",
+      "reviewed_for_planning": true,
+      "structured_development": false,
+      "normalized_text_sha256": "092fb2619fa3e261f0c102a459ad85b30aff024d9fe954ffb4c9390cf6cd7d8d"
+    }
+  ]
+}

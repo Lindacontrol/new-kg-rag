@@ -1,0 +1,44 @@
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.cache/
+
+# 密钥与本机配置
+.env
+.env.local
+backend/.env
+*.pem
+*.key
+
+# 内部资料（真实电网故障报告原件与派生内容，不进仓库）
+internal/
+output/
+tmp/
+runtime/
+资料整理/
+文档/
+
+# 数据库与模型缓存
+*.sqlite3
+*.db
+mysql_data/
+neo4j_data/
+
+# 编辑器与系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 证据与运行产物
+evidence/
+*.log

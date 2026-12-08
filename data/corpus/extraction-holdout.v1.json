@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "purpose": "extraction_development_holdout",
+  "scope": "R08/R12 仅有规划阶段接触，未用于 R05/R06 提示词调优。以下为少量本地证据支持的判分参考，仍待专业审核。",
+  "source": "逐页 Markdown text 代码块用于页级证据定位，模型输入使用生产 PDF 解析子进程输出的 UTF-8 正文。",
+  "model_recheck": {
+    "endpoint_host": "dashscope.aliyuncs.com",
+    "endpoint_path": "/compatible-mode/v1",
+    "model": "qwen-plus-2025-12-01",
+    "prompt_sha256": "67b70f57369e462940746c67589ef5b63555fb142abdfb93a60e0f056a554ca5",
+    "temperature": 0.1,
+    "max_tokens": 16000,
+    "enable_thinking": false,
+    "timeout_seconds": 180,
+    "maximum_requests": 2,
+    "request_inputs": "生产解析正文、冻结的第三版抽取提示词及现有图谱合同和词表。"
+  },
+  "documents": {
+    "R08": {
+      "pdf_sha256": "f55e400eb5fccfb5dac629b08f9657ad9286759b59127f1092de950c53fcdadf",
+      "markdown_sha256": "03859288a99ca4739d129929fa5c59d02ec28795bbdf7d8d8371bd782ff3e1a2",
+      "production_text_sha256": "580abd41851189d317c9b7b9b4d2b93518121f84396939f9d41b740b5a8fecca",
+      "expected": {
+        "date": "2026-04-21",
+        "line_identifiers": ["叶挥4786", "叶挥4786线", "220kV叶挥4786线"],
+        "voltage_kv": 220,
+        "local_time": "2026-04-21T09:16:15.254",
+        "other_recorded_local_times": ["2026-04-21T09:16:15.259"],
+        "reclosing": "FAILED",
+        "trigger": "STEEL_ROPE",
+        "mechanism": "INSUFFICIENT_CLEARANCE_DISCHARGE"
+      },
+      "evidence": {
+        "event": [{"page": 3, "anchor": "2026年4月21日9时16分15秒254毫秒，220kV叶挥4786线B相"}],
+        "phase": [{"page": 3, "anchor": "254毫秒B相跳闸"}],
+        "fault_time": [{"page": 3, "anchor": "2026年4月21日9时16分15秒254毫秒"}, {"page": 9, "anchor": "时16分15秒259毫秒发生B相永久性接地故障"}],
+        "reclosing": [{"page": 3, "anchor": "重合未成功"}, {"page": 11, "anchor": "重合成功后，随即保护加速动作跳开三相开关。"}, {"page": 14, "anchor": "相接地故障跳闸，重合不成功。", "pdf_spot_check": true}],
+        "trigger": [{"page": 14, "anchor": "钢丝尾绳滑跑失去控制", "pdf_spot_check": true}],
+        "mechanism": [{"page": 14, "anchor": "导线电气距离不足，造成B相接地故障跳闸"}],
+        "electrical_type": [{"page": 9, "anchor": "B相永久性接地故障"}]
+      },
+      "review_notes": ["254ms 为概述/挥手变口径，259ms 为叶桥变口径，可附加后者但不能覆盖前者。报告未说明时区偏移。", "第13页无固定施工隐患的排查记录，与第14页查明的新建工程作业分别保留。主要诱因的异物与施工作业映射留人工裁定，评分检查具体触发物、距离不足机理和单相接地。", "第5页现场发现分别涉及运行线B相导线、相邻工程D133塔身和牵引钢丝绳。D133不能冒作主线路杆塔。"]
+    },
+    "R12": {
+      "pdf_sha256": "20009ca796e411bb10711e29845eb6ee038b0804a2590421cde100df0d64e5c7",
+      "markdown_sha256": "f4911b3e62d01a4ae1450a137fe4e00a6e6668ac6ba7f6ace36e7e42c1bb5e1f",
+      "production_text_sha256": "09a29583e793d822d745d6cfa1f83abc9614727741b2a0a97a472bf8bb00735d",
+      "expected": {
+        "date": "2026-04-21",
+        "line_identifiers": ["牛仙4A9", "牛仙4A9线", "110kV牛仙4A9线"],
+        "voltage_kv": 110,
+        "local_time": "2026-04-21T17:35:06",
+        "reclosing": "SUCCESS",
+        "trigger": "BIRD_DROPPINGS",
+        "mechanism": "BIRD_DROPPINGS_FLASHOVER",
+        "tower_number": 50,
+        "discharge_components": [["引流线", "固定金具"], ["悬垂串", "横担侧"]]
+      },
+      "evidence": {
+        "event": [{"page": 3, "anchor": "2026年04月21日17时35分06秒，110kV牛仙4A9线"}],
+        "phase": [{"page": 3, "anchor": "故障相为B相"}],
+        "fault_time": [{"page": 3, "anchor": "2026年04月21日17时35分06秒"}],
+        "reclosing": [{"page": 3, "anchor": "作跳闸，重合闸成功。"}],
+        "trigger": [{"page": 11, "anchor": "横担侧由于鸟粪发生放电"}],
+        "mechanism": [{"page": 11, "anchor": "由于鸟粪发生放电，形成单相接地短路故障。"}],
+        "electrical_type": [{"page": 11, "anchor": "形成单相接地短路故障"}],
+        "tower": [{"page": 6, "anchor": "050#杆塔B相引流线固定金具及", "pdf_spot_check": true}],
+        "discharge_components": [{"page": 6, "anchor": "050#杆塔B相引流线固定金具及悬垂串横担侧均存在放电痕迹。"}, {"page": 6, "anchor": "悬垂串横担侧均存在放电痕迹", "pdf_spot_check": true}]
+      },
+      "review_notes": ["报告未说明时区偏移。050#杆塔两条部件痕迹均为B相，要求不同节点及观测关系，语义范围单独匹配。", "原文的鸟粪是分析归因，不能仅用它作为现场亲见鸟粪的证据。"]
+    }
+  }
+}

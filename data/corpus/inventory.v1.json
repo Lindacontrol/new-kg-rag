@@ -1,0 +1,627 @@
+{
+  "schema_version": "1.0",
+  "normalization": "fenced-page-text-nfkc-casefold-no-whitespace-v1",
+  "source_manifest_path": "资料整理/manifest.json",
+  "source_manifest_sha256": "30195c4b606429e8a114f7e8f45fb539ceb48afb0bc56e43d0fde7d0af255d9e",
+  "exposure_baseline_sha256": "e6398dfded9b14b825f730de804b2443384f8c52ab72125cb9643f29514d9b3e",
+  "similarity_threshold": 0.62,
+  "documents": [
+    {
+      "doc_id": "R01",
+      "pdf_path": "文档/110kV双晓786线3月1日外力破坏故障分析报告2025.03.03v3 (1).pdf",
+      "markdown_path": "资料整理/Markdown/R01_110kV双晓786线3月1日外力破坏故障分析报告2025.03.03v3 (1).md",
+      "pdf_sha256": "5e43aa45950c03dc266ca8189c9dce01e9bdf3960dcef7a7638b8447163cea2b",
+      "markdown_sha256": "21e2b9d646403c220e9d1eafc575aea88c6f0170ec8f078c0b963d7f24a6b67d",
+      "normalized_text_sha256": "62c79f29377fb281a67328a90d45ded41041323b8de871d7ec311b7be95431cb",
+      "pdf_bytes": 3200054,
+      "pdf_pages": 18,
+      "normalized_chars": 4313,
+      "low_text_pages": [
+        1,
+        5,
+        8,
+        9,
+        10,
+        11,
+        13
+      ],
+      "exposure": [
+        "reviewed_for_planning",
+        "structured_development"
+      ],
+      "review_status": "human_identity_and_text_review_required",
+      "identity_clues": {
+        "line_name_candidates": [
+          "II母线",
+          "I母线",
+          "双晓786开关间隔站内一次设备及线",
+          "双晓786线",
+          "双晓786线下相导线",
+          "国汴线开展寒潮前线"
+        ],
+        "full_date_candidates": [
+          "2010-07-05",
+          "2024-12-11",
+          "2025-03-01"
+        ],
+        "month_day_candidates": [
+          "02-22",
+          "03-01",
+          "03-02",
+          "03-10",
+          "03-15",
+          "07-05",
+          "12-11",
+          "12-22"
+        ],
+        "event_date": null,
+        "event_group_id": null,
+        "status": "unreviewed_text_clues_not_gold",
+        "note": "仅来自提取正文的候选；报告日期、事故日期和回顾日期可能并存，不从文件名补年或确定事件。"
+      }
+    },
+    {
+      "doc_id": "R02",
+      "pdf_path": "文档/2026.4.9-110kV菊查452线跳闸分析报告-定稿.pdf",
+      "markdown_path": "资料整理/Markdown/R02_2026.4.9-110kV菊查452线跳闸分析报告-定稿.md",
+      "pdf_sha256": "556eae2e5a7676f47ffba099a67dc7e0af7cee7e8d06dc6a74ab8c03b1430ce9",
+      "markdown_sha256": "88d1bfff231afb08859e54fa97683b06372b991879eb292b890ae8c033766c35",
+      "normalized_text_sha256": "23d5c30fa0fbd63f428ad008f8a631ee1c84d1d62828fc74cd76b78eacbd38ec",
+      "pdf_bytes": 2237585,
+      "pdf_pages": 11,
+      "normalized_chars": 1923,
+      "low_text_pages": [
+        1,
+        2,
+        7,
+        8,
+        11
+      ],
+      "exposure": [
+        "reviewed_for_planning"
+      ],
+      "review_status": "human_identity_and_text_review_required",
+      "identity_clues": {
+        "line_name_candidates": [
+          "菊查452第7页共9页线",
+          "菊查452线",
+          "菊查452线故障查线",
+          "菊查452线面向查桥变导线"
+        ],
+        "full_date_candidates": [
+          "2026-04-09",
+          "2026-04-10"
+        ],
+        "month_day_candidates": [
+          "04-09",
+          "04-10"
+        ],
+        "event_date": null,
+        "event_group_id": null,
+        "status": "unreviewed_text_clues_not_gold",
+        "note": "仅来自提取正文的候选；报告日期、事故日期和回顾日期可能并存，不从文件名补年或确定事件。"
+      }
+    },
+    {
+      "doc_id": "R03",
+      "pdf_path": "文档/2026年04月22日板濠一线305线用户故障分析报告4.24.pdf",
+      "markdown_path": "资料整理/Markdown/R03_2026年04月22日板濠一线305线用户故障分析报告4.24.md",
+      "pdf_sha256": "406d54fc092b8595561af9b619d27b9566b3822ee041258742808cc45f648c00",
+      "markdown_sha256": "1178cf5403c307b9b8a5b3872156c409d52b043003308a29a7d5e5ae76007309",
+      "normalized_text_sha256": "1c7163e2a1b1aca46cca649925db664387178e20d961813e904bef0414e2604b",
+      "pdf_bytes": 705965,
+      "pdf_pages": 7,
+      "normalized_chars": 1728,
+      "low_text_pages": [
+        1,
+        2,
+        5
+      ],
+      "exposure": [
+        "reviewed_for_planning"
+      ],
+      "review_status": "human_identity_and_text_review_required",
+      "identity_clues": {
+        "line_name_candidates": [
+          "板桥开关站35kV板濠一线",
+          "板濠一线",
+          "板濠一线305线",
+          "板濠一线305线路用户进线"
+        ],
+        "full_date_candidates": [
+          "2023-08-08",
+          "2026-04-22"
+        ],
+        "month_day_candidates": [
+          "04-22",
+          "08-08"
+        ],
+        "event_date": null,
+        "event_group_id": null,
+        "status": "unreviewed_text_clues_not_gold",
+        "note": "仅来自提取正文的候选；报告日期、事故日期和回顾日期可能并存，不从文件名补年或确定事件。"
+      }
+    },
+    {
+      "doc_id": "R04",
+      "pdf_path": "文档/220kV埇刘4C25线5月5日异物短路故障分析报告20250506v5（补充技术鉴定意见） (1).pdf",
+      "markdown_path": "资料整理/Markdown/R04_220kV埇刘4C25线5月5日异物短路故障分析报告20250506v5（补充技术鉴定意见） (1).md",
+      "pdf_sha256": "c1a54562e8eb9f6ab7884754b37b0e985a6e01a814113d2b839ada5b8b4a18e5",
+      "markdown_sha256": "9becf717e7d1044e80b25e1ed1055be86bffbe1dd52b4a5c173e635ce4fef84b",
+      "normalized_text_sha256": "a25baf8c69fb9c0e051205e9887c1d86a380f170cbd14aa7425eb7f01b0d8231",
+      "pdf_bytes": 9529740,
+      "pdf_pages": 42,
+      "normalized_chars": 5746,
+      "low_text_pages": [
+        1,
+        2,
+        8,
+        9,
+        10,
+        11,
+        17,
+        22,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "exposure": [
+        "reviewed_for_planning",
+        "structured_development"
+      ],
+      "review_status": "human_identity_and_text_review_required",
+      "identity_clues": {
+        "line_name_candidates": [
+          "刘尧变220kV埇刘4C25线",
+          "刘尧变GPS对时正确作情况分析线",
+          "埇刘4C25线",
+          "埇刘4C25线全线",
+          "埇桥变220kV埇刘4C25线"
+        ],
+        "full_date_candidates": [
+          "2011-09-08",
+          "2025-04-28",
+          "2025-04-30",
+          "2025-05-04",
+          "2025-05-05"
+        ],
+        "month_day_candidates": [
+          "04-28",
+          "04-30",
+          "05-04",
+          "05-05",
+          "05-06",
+          "09-08"
+        ],
+        "event_date": null,
+        "event_group_id": null,
+        "status": "unreviewed_text_clues_not_gold",
+        "note": "仅来自提取正文的候选；报告日期、事故日期和回顾日期可能并存，不从文件名补年或确定事件。"
+      }
+    },
+    {
+      "doc_id": "R05",
+      "pdf_path": "文档/35kV家朋351线跳闸分析报告.pdf",
+      "markdown_path": "资料整理/Markdown/R05_35kV家朋351线跳闸分析报告.md",
+      "pdf_sha256": "cb07986eacb73c9ce71aab7fb582dda4bc66a179bad0ad9bf0e25607f77314cf",
+      "markdown_sha256": "b0b1b4abe1b83f1e5cf98bae0226d45acd8f679b760c241ab745c1056c33af10",
+      "normalized_text_sha256": "14d6306deeff51832425271858081253da220c19cd595ac9b93e982c27dc17cf",
+      "pdf_bytes": 1556482,
+      "pdf_pages": 9,
+      "normalized_chars": 1852,
+      "low_text_pages": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "exposure": [
+        "reviewed_for_planning"
+      ],
+      "review_status": "human_identity_and_text_review_required",
+      "identity_clues": {
+        "line_name_candidates": [
+          "家朋351线",
+          "家朋351线全线"
+        ],
+        "full_date_candidates": [
+          "2024-08-13",
+          "2025-06-15",
+          "2026-04-20",
+          "2026-04-21"
+        ],
+        "month_day_candidates": [
+          "04-20",
+          "04-21",
+          "06-15",
+          "08-13"
+        ],
+        "event_date": null,
+        "event_group_id": null,
+        "status": "unreviewed_text_clues_not_gold",
+        "note": "仅来自提取正文的候选；报告日期、事故日期和回顾日期可能并存，不从文件名补年或确定事件。"
+      }
+    },
+    {
+      "doc_id": "R06",
+      "pdf_path": "文档/南陵县公司35kV漳绿322线异物跳闸分析报告 .pdf",
+      "markdown_path": "资料整理/Markdown/R06_南陵县公司35kV漳绿322线异物跳闸分析报告 .md",
+      "pdf_sha256": "1f3b64ca046cfa8df187deefb4241d8f2502728b9a4ea09adc19ac2c80a9f88c",
+      "markdown_sha256": "9c1c3de40a9841c04a049a2ad277a839565bb8d6ae3db37c793626c662c0b599",
+      "normalized_text_sha256": "8010e950120c292fc75f33b5796ab5bfd28f5929aa81a2bfd42c9b2331931f3c",
+      "pdf_bytes": 14285497,
+      "pdf_pages": 12,
+      "normalized_chars": 3961,
+      "low_text_pages": [
+        1,
+        2,
+        8
+      ],
+      "exposure": [
+        "reviewed_for_planning"
+      ],
+      "review_status": "human_identity_and_text_review_required",
+      "identity_clues": {
+        "line_name_candidates": [
+          "漳丫313线",
+          "漳溪变电站35kV漳绿322线",
+          "漳绿322线",
+          "漳绿322线主干线"
+        ],
+        "full_date_candidates": [
+          "2026-04-20",
+          "2026-04-21"
+        ],
+        "month_day_candidates": [
+          "04-20",
+          "04-21"
+        ],
+        "event_date": null,
+        "event_group_id": null,
+        "status": "unreviewed_text_clues_not_gold",
+        "note": "仅来自提取正文的候选；报告日期、事故日期和回顾日期可能并存，不从文件名补年或确定事件。"
+      }
+    },
+    {
+      "doc_id": "R07",
+      "pdf_path": "文档/合肥公司110kV学紫二139线4月12日异物短路分析报告-图片压缩.pdf",
+      "markdown_path": "资料整理/Markdown/R07_合肥公司110kV学紫二139线4月12日异物短路分析报告-图片压缩.md",
+      "pdf_sha256": "2169b497294b744fa0a5d6a2d0f830f825b8efc4f4ed28b89cc6484c238afd3a",
+      "markdown_sha256": "19a805be5074026af7fc4d941154fd148cdaa8a3c71dec5816463b4e95c55e7f",
+      "normalized_text_sha256": "715c18b9f517dc4a2a183a21fd572f82933ba98ec57b9ccee74f9ee90c82e7df",
+      "pdf_bytes": 2037942,
+      "pdf_pages": 16,
+      "normalized_chars": 3451,
+      "low_text_pages": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        16
+      ],
+      "exposure": [
+        "reviewed_for_planning"
+      ],
+      "review_status": "human_identity_and_text_review_required",
+      "identity_clues": {
+        "line_name_candidates": [
+          "110kV学紫二139线",
+          "学紫二139线",
+          "学紫二139线接线",
+          "紫云变之间联络线"
+        ],
+        "full_date_candidates": [
+          "2022-01-20",
+          "2025-04-14",
+          "2026-04-12",
+          "2026-04-14"
+        ],
+        "month_day_candidates": [
+          "01-20",
+          "04-12",
+          "04-14"
+        ],
+        "event_date": null,
+        "event_group_id": null,
+        "status": "unreviewed_text_clues_not_gold",
+        "note": "仅来自提取正文的候选；报告日期、事故日期和回顾日期可能并存，不从文件名补年或确定事件。"
+      }
+    },
+    {
+      "doc_id": "R08",
+      "pdf_path": "文档/国网六安供电公司220kV叶挥4786线4月21日异物短路故障分析报告.pdf",
+      "markdown_path": "资料整理/Markdown/R08_国网六安供电公司220kV叶挥4786线4月21日异物短路故障分析报告.md",
+      "pdf_sha256": "f55e400eb5fccfb5dac629b08f9657ad9286759b59127f1092de950c53fcdadf",
+      "markdown_sha256": "03859288a99ca4739d129929fa5c59d02ec28795bbdf7d8d8371bd782ff3e1a2",
+      "normalized_text_sha256": "076184593c5a221d00d484c95bd9ef0b1df0cc962ebbf10f6109eba5f145061b",
+      "pdf_bytes": 2496811,
+      "pdf_pages": 23,
+      "normalized_chars": 6242,
+      "low_text_pages": [
+        1,
+        2,
+        6,
+        7,
+        8,
+        16,
+        17,
+        23
+      ],
+      "exposure": [
+        "reviewed_for_planning"
+      ],
+      "review_status": "human_identity_and_text_review_required",
+      "identity_clues": {
+        "line_name_candidates": [
+          "叶挥2026年44786线",
+          "叶挥4786线",
+          "叶桥变220kV叶挥4786线",
+          "挥手变220kV叶挥4786线",
+          "汪汲27T0线",
+          "蓼叶4784线"
+        ],
+        "full_date_candidates": [
+          "2019-06-17",
+          "2025-05-02",
+          "2025-11-17",
+          "2026-04-06",
+          "2026-04-21"
+        ],
+        "month_day_candidates": [
+          "04-06",
+          "04-07",
+          "04-08",
+          "04-18",
+          "04-21",
+          "05-02",
+          "06-17",
+          "11-17"
+        ],
+        "event_date": null,
+        "event_group_id": null,
+        "status": "unreviewed_text_clues_not_gold",
+        "note": "仅来自提取正文的候选；报告日期、事故日期和回顾日期可能并存，不从文件名补年或确定事件。"
+      }
+    },
+    {
+      "doc_id": "R09",
+      "pdf_path": "文档/国网宿州供电公司220kV姬刘2728线1月8日外力破坏故障分析报告20250117.pdf",
+      "markdown_path": "资料整理/Markdown/R09_国网宿州供电公司220kV姬刘2728线1月8日外力破坏故障分析报告20250117.md",
+      "pdf_sha256": "14cfac3003c13d6b61cecb34ddfd28807d1a6a08d807341664333472d9dfe0b1",
+      "markdown_sha256": "7a46a5310d5d000cba79cc9e7f97114f52063eb88a1d0559d347c67ac2a5dec8",
+      "normalized_text_sha256": "22bb9c39b734d19b383cd3b9cc5209aa0cce30b07ddd46fe066f53060cd7d1e6",
+      "pdf_bytes": 5283678,
+      "pdf_pages": 22,
+      "normalized_chars": 6113,
+      "low_text_pages": [
+        1,
+        5,
+        17,
+        18
+      ],
+      "exposure": [
+        "reviewed_for_planning"
+      ],
+      "review_status": "human_identity_and_text_review_required",
+      "identity_clues": {
+        "line_name_candidates": [
+          "姬刘2728第一套线",
+          "姬刘2728第二套线",
+          "姬刘2728线",
+          "姬刘2728线老旧线",
+          "姬刘2728老旧线"
+        ],
+        "full_date_candidates": [
+          "2000-01-08",
+          "2024-07-23",
+          "2024-12-22",
+          "2025-01-08"
+        ],
+        "month_day_candidates": [
+          "01-08",
+          "07-23",
+          "12-22"
+        ],
+        "event_date": null,
+        "event_group_id": null,
+        "status": "unreviewed_text_clues_not_gold",
+        "note": "仅来自提取正文的候选；报告日期、事故日期和回顾日期可能并存，不从文件名补年或确定事件。"
+      }
+    },
+    {
+      "doc_id": "R10",
+      "pdf_path": "文档/国网宿州市埇桥区供电公司2026年04月15日110kV宋竹841线跳闸分析报告.pdf",
+      "markdown_path": "资料整理/Markdown/R10_国网宿州市埇桥区供电公司2026年04月15日110kV宋竹841线跳闸分析报告.md",
+      "pdf_sha256": "b3fdc0c4c29ca21a2249c39b96a40609d7831164613e8f169d37e1946cefe7cb",
+      "markdown_sha256": "0f9620171bf5d967606db369383b156870fb9a910d05ecbdce91b01a1279d21e",
+      "normalized_text_sha256": "6e2c59f418ef6defc87f0731c817343c6932340e501dc7fa6580cb0df18e9e1d",
+      "pdf_bytes": 2510757,
+      "pdf_pages": 8,
+      "normalized_chars": 2081,
+      "low_text_pages": [
+        1,
+        2
+      ],
+      "exposure": [
+        "reviewed_for_planning",
+        "structured_development"
+      ],
+      "review_status": "human_identity_and_text_review_required",
+      "identity_clues": {
+        "line_name_candidates": [
+          "宋竹841线"
+        ],
+        "full_date_candidates": [
+          "2023-07-20",
+          "2026-04-15",
+          "2026-04-16"
+        ],
+        "month_day_candidates": [
+          "04-15",
+          "04-16",
+          "07-20"
+        ],
+        "event_date": null,
+        "event_group_id": null,
+        "status": "unreviewed_text_clues_not_gold",
+        "note": "仅来自提取正文的候选；报告日期、事故日期和回顾日期可能并存，不从文件名补年或确定事件。"
+      }
+    },
+    {
+      "doc_id": "R11",
+      "pdf_path": "文档/国网芜湖供电公司110kV港嘉642线4月10日鸟粪闪络故障分析报告.pdf",
+      "markdown_path": "资料整理/Markdown/R11_国网芜湖供电公司110kV港嘉642线4月10日鸟粪闪络故障分析报告.md",
+      "pdf_sha256": "d244b6912d84e64427bf35143377637388fc9293165cf3bc5d1ed33875652c0b",
+      "markdown_sha256": "bb316466272c066f45e9b2ae1fc69f06b3a7cbbfb2a6429760db02305823367b",
+      "normalized_text_sha256": "f9d4c56e0dd96d58b586ab574fad18698a30bb40a70c070c49a7b0575bc9c238",
+      "pdf_bytes": 2137987,
+      "pdf_pages": 11,
+      "normalized_chars": 2679,
+      "low_text_pages": [
+        1,
+        2,
+        5
+      ],
+      "exposure": [
+        "reviewed_for_planning"
+      ],
+      "review_status": "human_identity_and_text_review_required",
+      "identity_clues": {
+        "line_name_candidates": [
+          "港嘉642线",
+          "火嘉562线",
+          "繁南2878等6条线"
+        ],
+        "full_date_candidates": [
+          "2020-12-21",
+          "2025-04-10",
+          "2026-04-10"
+        ],
+        "month_day_candidates": [
+          "04-10",
+          "12-21"
+        ],
+        "event_date": null,
+        "event_group_id": null,
+        "status": "unreviewed_text_clues_not_gold",
+        "note": "仅来自提取正文的候选；报告日期、事故日期和回顾日期可能并存，不从文件名补年或确定事件。"
+      }
+    },
+    {
+      "doc_id": "R12",
+      "pdf_path": "文档/岳西公司2026-04-21-110kV牛仙4A9线鸟害故障分析报告.pdf",
+      "markdown_path": "资料整理/Markdown/R12_岳西公司2026-04-21-110kV牛仙4A9线鸟害故障分析报告.md",
+      "pdf_sha256": "20009ca796e411bb10711e29845eb6ee038b0804a2590421cde100df0d64e5c7",
+      "markdown_sha256": "f4911b3e62d01a4ae1450a137fe4e00a6e6668ac6ba7f6ace36e7e42c1bb5e1f",
+      "normalized_text_sha256": "aee338fa732ed7ecdace6edeb6fc75f70e0ac39e3caec535dc2ae6d3fd8db1f9",
+      "pdf_bytes": 6290074,
+      "pdf_pages": 15,
+      "normalized_chars": 2595,
+      "low_text_pages": [
+        1,
+        2,
+        5,
+        7,
+        8,
+        9
+      ],
+      "exposure": [
+        "reviewed_for_planning"
+      ],
+      "review_status": "human_identity_and_text_review_required",
+      "identity_clues": {
+        "line_name_candidates": [
+          "牛仙4A9线",
+          "牛仙4A9线通道内无高大或边线",
+          "牛仙黄4A9线"
+        ],
+        "full_date_candidates": [
+          "2016-01-28",
+          "2026-04-21",
+          "2026-04-22"
+        ],
+        "month_day_candidates": [
+          "01-28",
+          "04-21",
+          "04-22",
+          "10-15"
+        ],
+        "event_date": null,
+        "event_group_id": null,
+        "status": "unreviewed_text_clues_not_gold",
+        "note": "仅来自提取正文的候选；报告日期、事故日期和回顾日期可能并存，不从文件名补年或确定事件。"
+      }
+    },
+    {
+      "doc_id": "R13",
+      "pdf_path": "文档/舒城公司110kV春胜617线4月16日鸟害故障分析报告.pdf",
+      "markdown_path": "资料整理/Markdown/R13_舒城公司110kV春胜617线4月16日鸟害故障分析报告.md",
+      "pdf_sha256": "73d4fa2c97a288fe9c2c0fcf087b28048f83f8ec2511115d91bdf7d5bea2e39b",
+      "markdown_sha256": "d5d83a3d4a35fb1aab8c1033cc7850e86ea198910c5617031d75cbc099f4a16a",
+      "normalized_text_sha256": "092fb2619fa3e261f0c102a459ad85b30aff024d9fe954ffb4c9390cf6cd7d8d",
+      "pdf_bytes": 1371353,
+      "pdf_pages": 13,
+      "normalized_chars": 4126,
+      "low_text_pages": [
+        1,
+        2,
+        7,
+        8,
+        13
+      ],
+      "exposure": [
+        "reviewed_for_planning"
+      ],
+      "review_status": "human_identity_and_text_review_required",
+      "identity_clues": {
+        "line_name_candidates": [
+          "春秋塘变110kV春胜617线",
+          "春胜617线",
+          "石胜741线两回电源线",
+          "胜利变由110kV春胜617线"
+        ],
+        "full_date_candidates": [
+          "2020-05-05",
+          "2026-04-16",
+          "2026-04-17"
+        ],
+        "month_day_candidates": [
+          "04-12",
+          "04-16",
+          "04-17",
+          "05-05"
+        ],
+        "event_date": null,
+        "event_group_id": null,
+        "status": "unreviewed_text_clues_not_gold",
+        "note": "仅来自提取正文的候选；报告日期、事故日期和回顾日期可能并存，不从文件名补年或确定事件。"
+      }
+    }
+  ],
+  "duplicate_candidates": [],
+  "summary": {
+    "documents": 13,
+    "pdf_pages": 207,
+    "structured_development_documents": 3,
+    "prior_planning_documents": 13,
+    "duplicate_candidate_pairs": 0,
+    "approved_independent_test_documents": 0
+  },
+  "inventory_digest": "8468645d3b80c237007baeadf61fc0f1becfeeaab88271ca4a7c265c22c4f2f2"
+}

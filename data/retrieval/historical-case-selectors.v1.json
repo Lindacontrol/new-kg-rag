@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "scope": "reviewed_study_locators_not_asset_equivalence",
+  "selectors": [
+    {
+      "selector_id": "windfarm-two-ends",
+      "event_name": "匿名风电场220kV线路2015-11-22两端重合结果不同",
+      "line_identifier": "内蒙古电力技术2016风电场匿名220kV线路",
+      "event_date": "2015-11-22",
+      "phrase_groups": [
+        [
+          "风电场",
+          "220kV"
+        ],
+        [
+          "风电场",
+          "油压闭锁"
+        ],
+        [
+          "风电场",
+          "39ms",
+          "684ms"
+        ],
+        [
+          "风电场",
+          "重合失败"
+        ]
+      ],
+      "source_sha256": "940e92c5319c195eb1b149690f340d059ad50976143087ab236e42a35ffa1673",
+      "source_url": "https://html.rhhz.net/nmgdljs/20160413.htm"
+    },
+    {
+      "selector_id": "bayannur-arrester",
+      "event_name": "巴彦淖尔匿名500kV线路2013-08-15雷击与W相避雷器损坏",
+      "line_identifier": "内蒙古电力技术2015巴彦淖尔匿名500kV雷击案例线路",
+      "event_date": "2013-08-15",
+      "phrase_groups": [
+        [
+          "巴彦淖尔",
+          "500kV"
+        ],
+        [
+          "巴彦淖尔",
+          "避雷器"
+        ]
+      ],
+      "source_sha256": "3abef91bcecc68e2631ce49d7e4a7a0ad9feb01318044c27c5b53a3565554ebf",
+      "source_url": "https://html.rhhz.net/nmgdljs/20150107.htm"
+    },
+    {
+      "selector_id": "helan-tower-collapse",
+      "event_name": "贺兰山东麓匿名220kV线路2021-11-06倒塔",
+      "line_identifier": "内蒙古电力技术2022贺兰山匿名220kV倒塔案例线路",
+      "event_date": "2021-11-06",
+      "phrase_groups": [
+        [
+          "贺兰山",
+          "倒塔"
+        ],
+        [
+          "贺兰山",
+          "48号",
+          "49号"
+        ]
+      ],
+      "source_sha256": "0a855ee6e76e5f238f73b7602ca7e669e564efcb5d99fa9e8c290ad4dba06569",
+      "source_url": "https://html.rhhz.net/nmgdljs/e18cf49d-98d8-49bd-a798-e591f6a18a2b.htm"
+    },
+    {
+      "selector_id": "fengcheng-breaker",
+      "event_name": "凤城变东凤261线路12月5日断路器重合与失灵事件（年份未披露）",
+      "line_identifier": "电气技术2020凤城变东凤261线路",
+      "event_date": null,
+      "phrase_groups": [
+        [
+          "凤城变",
+          "东凤"
+        ],
+        [
+          "凤城变",
+          "261"
+        ]
+      ],
+      "source_sha256": "2eb1034365471be36830d5e7999cc73eb6b986c1686e4ebffdb94e8d16f395f4",
+      "source_url": "https://www.cesmedia.cn/html1/report/2005/325-1.htm"
+    }
+  ]
+}

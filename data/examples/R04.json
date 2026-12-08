@@ -1,0 +1,894 @@
+{
+  "schema_version": "1.0",
+  "case_id": "R04",
+  "event_id": "event:R04",
+  "usage": "development_only",
+  "annotation_status": "manual_text_checked_not_expert_validated",
+  "nodes": [
+    {
+      "node_id": "line:YONGLIU4C25",
+      "node_type": "Line",
+      "name": "埇刘4C25线",
+      "properties": {
+        "line_identifier": "YONGLIU4C25",
+        "voltage_kv": 220
+      }
+    },
+    {
+      "node_id": "event:R04",
+      "node_type": "FaultEvent",
+      "name": "埇刘4C25线2025-05-05故障",
+      "properties": {
+        "event_id": "event:R04",
+        "line_id": "line:YONGLIU4C25",
+        "event_date": "2025-05-05"
+      }
+    },
+    {
+      "node_id": "tower:YONGLIU4C25:153",
+      "node_type": "Tower",
+      "name": "153号杆塔",
+      "properties": {
+        "line_id": "line:YONGLIU4C25",
+        "tower_number": 153
+      }
+    },
+    {
+      "node_id": "tower:YONGLIU4C25:154",
+      "node_type": "Tower",
+      "name": "154号杆塔",
+      "properties": {
+        "line_id": "line:YONGLIU4C25",
+        "tower_number": 154
+      }
+    },
+    {
+      "node_id": "equipment:R04:insulator",
+      "node_type": "Equipment",
+      "name": "153号塔B相绝缘子串",
+      "properties": {
+        "line_id": "line:YONGLIU4C25",
+        "equipment_type": "INSULATOR_STRING",
+        "tower_id": "tower:YONGLIU4C25:153",
+        "phase": "B"
+      }
+    },
+    {
+      "node_id": "fact:R04:time",
+      "node_type": "Observation",
+      "name": "故障时间",
+      "properties": {
+        "event_id": "event:R04",
+        "feature_code": "FAULT_TIME",
+        "value": "2025-05-05T01:57:17+08:00",
+        "unit": null,
+        "qualifiers": {
+          "time_precision": "秒级概述；装置另有毫秒记录"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R04:phase",
+      "node_type": "Observation",
+      "name": "故障相别",
+      "properties": {
+        "event_id": "event:R04",
+        "feature_code": "FAULT_PHASES",
+        "value": [
+          "B"
+        ],
+        "unit": null,
+        "qualifiers": {},
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R04:electrical",
+      "node_type": "Observation",
+      "name": "初始电气表现",
+      "properties": {
+        "event_id": "event:R04",
+        "feature_code": "ELECTRICAL_MANIFESTATION",
+        "value": "B相接地跳闸",
+        "unit": null,
+        "qualifiers": {},
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R04:reclosing",
+      "node_type": "Observation",
+      "name": "重合闸最终结果",
+      "properties": {
+        "event_id": "event:R04",
+        "feature_code": "RECLOSING_RESULT",
+        "value": "SUCCESS",
+        "unit": null,
+        "qualifiers": {},
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R04:protection",
+      "node_type": "Observation",
+      "name": "保护动作",
+      "properties": {
+        "event_id": "event:R04",
+        "feature_code": "PROTECTION_OPERATIONS",
+        "value": [
+          "差动保护动作"
+        ],
+        "unit": null,
+        "qualifiers": {},
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R04:distance1",
+      "node_type": "Observation",
+      "name": "测距",
+      "properties": {
+        "event_id": "event:R04",
+        "feature_code": "DISTANCE_ESTIMATE",
+        "value": 56.3,
+        "unit": "km",
+        "qualifiers": {
+          "reference_end": "埇桥变",
+          "device": "概述值，非全部装置统一值"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R04:distance2",
+      "node_type": "Observation",
+      "name": "测距",
+      "properties": {
+        "event_id": "event:R04",
+        "feature_code": "DISTANCE_ESTIMATE",
+        "value": 0.868,
+        "unit": "km",
+        "qualifiers": {
+          "reference_end": "刘尧变",
+          "device": "概述值，非全部装置统一值"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R04:weather",
+      "node_type": "Environment",
+      "name": "天气描述",
+      "properties": {
+        "event_id": "event:R04",
+        "feature_code": "WEATHER_DESCRIPTION",
+        "value": "强对流天气",
+        "unit": null,
+        "qualifiers": {},
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R04:wind",
+      "node_type": "Environment",
+      "name": "阵风风力",
+      "properties": {
+        "event_id": "event:R04",
+        "feature_code": "WIND_FORCE",
+        "value": 8,
+        "unit": "级",
+        "qualifiers": {},
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R04:temperature",
+      "node_type": "Environment",
+      "name": "时段气温范围",
+      "properties": {
+        "event_id": "event:R04",
+        "feature_code": "TEMPERATURE_RANGE",
+        "value": [
+          14,
+          26
+        ],
+        "unit": "degC",
+        "qualifiers": {
+          "interval_semantics": "故障时段范围，不是瞬时温度"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R04:load_unknown",
+      "node_type": "Observation",
+      "name": "故障时负荷",
+      "properties": {
+        "event_id": "event:R04",
+        "feature_code": "LOAD",
+        "value": null,
+        "unit": "MW",
+        "qualifiers": {},
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R04:first_patrol",
+      "node_type": "Observation",
+      "name": "挂线异物",
+      "properties": {
+        "event_id": "event:R04",
+        "feature_code": "FOREIGN_OBJECT_PRESENT",
+        "value": null,
+        "unit": null,
+        "qualifiers": {
+          "scope": "03:25到场后首轮夜间无人机查线"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R04:object_found",
+      "node_type": "Observation",
+      "name": "挂线异物",
+      "properties": {
+        "event_id": "event:R04",
+        "feature_code": "FOREIGN_OBJECT_PRESENT",
+        "value": true,
+        "unit": null,
+        "qualifiers": {
+          "scope": "05:27开始复巡之后；未单列精确发现时刻"
+        },
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R04:field",
+      "node_type": "Observation",
+      "name": "现场发现",
+      "properties": {
+        "event_id": "event:R04",
+        "feature_code": "FIELD_FINDING",
+        "value": "复巡发现风筝线从B相导线侧挂点经绝缘子缠绕至横担，并有明显放电点",
+        "unit": null,
+        "qualifiers": {},
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "fact:R04:discharge",
+      "node_type": "Observation",
+      "name": "放电痕迹",
+      "properties": {
+        "event_id": "event:R04",
+        "feature_code": "DISCHARGE_MARKS_PRESENT",
+        "value": true,
+        "unit": null,
+        "qualifiers": {},
+        "alternatives": []
+      }
+    },
+    {
+      "node_id": "measure:R04:clearance",
+      "node_type": "Measure",
+      "name": "07:20已清除绝缘子上残留风筝线",
+      "properties": {
+        "event_id": "event:R04",
+        "action_state": "implemented"
+      }
+    },
+    {
+      "node_id": "measure:R04:line_patrol",
+      "node_type": "Measure",
+      "name": "清除后已开展全线异物隐患排查",
+      "properties": {
+        "event_id": "event:R04",
+        "action_state": "implemented"
+      }
+    },
+    {
+      "node_id": "measure:R04:source_control",
+      "node_type": "Measure",
+      "name": "计划扩大异物源排查、加固及防控培训",
+      "properties": {
+        "event_id": "event:R04",
+        "action_state": "planned"
+      }
+    },
+    {
+      "node_id": "concept:Cause:FOREIGN_OBJECT",
+      "node_type": "Cause",
+      "name": "异物影响",
+      "properties": {
+        "code": "FOREIGN_OBJECT"
+      }
+    },
+    {
+      "node_id": "concept:TriggerObject:KITE_STRING",
+      "node_type": "TriggerObject",
+      "name": "风筝线",
+      "properties": {
+        "code": "KITE_STRING"
+      }
+    },
+    {
+      "node_id": "concept:Mechanism:WET_OBJECT_BRIDGING",
+      "node_type": "Mechanism",
+      "name": "湿润异物短接绝缘",
+      "properties": {
+        "code": "WET_OBJECT_BRIDGING"
+      }
+    },
+    {
+      "node_id": "concept:FaultType:SINGLE_PHASE_TO_GROUND",
+      "node_type": "FaultType",
+      "name": "单相接地",
+      "properties": {
+        "code": "SINGLE_PHASE_TO_GROUND"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "relation_id": "rel:R04:event_line",
+      "relation_type": "ON_LINE",
+      "from_id": "event:R04",
+      "to_id": "line:YONGLIU4C25",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "asset_context",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "asset_background",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:tower153_line",
+      "relation_type": "ON_LINE",
+      "from_id": "tower:YONGLIU4C25:153",
+      "to_id": "line:YONGLIU4C25",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "asset_context",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "asset_background",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:event_tower153",
+      "relation_type": "INVOLVES_TOWER",
+      "from_id": "event:R04",
+      "to_id": "tower:YONGLIU4C25:153",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S1",
+        "available_step": 20,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:tower154_line",
+      "relation_type": "ON_LINE",
+      "from_id": "tower:YONGLIU4C25:154",
+      "to_id": "line:YONGLIU4C25",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "asset_context",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "asset_background",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:event_tower154",
+      "relation_type": "INVOLVES_TOWER",
+      "from_id": "event:R04",
+      "to_id": "tower:YONGLIU4C25:154",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S1",
+        "available_step": 20,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:insulator_line",
+      "relation_type": "ON_LINE",
+      "from_id": "equipment:R04:insulator",
+      "to_id": "line:YONGLIU4C25",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "asset_context",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "asset_background",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:event_insulator",
+      "relation_type": "INVOLVES_EQUIPMENT",
+      "from_id": "event:R04",
+      "to_id": "equipment:R04:insulator",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S1",
+        "available_step": 20,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:insulator_tower",
+      "relation_type": "LOCATED_ON_TOWER",
+      "from_id": "equipment:R04:insulator",
+      "to_id": "tower:YONGLIU4C25:153",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "asset_context",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "asset_background",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:time",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R04",
+      "to_id": "fact:R04:time",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "reconstructed_proxy",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:phase",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R04",
+      "to_id": "fact:R04:phase",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "reconstructed_proxy",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:electrical",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R04",
+      "to_id": "fact:R04:electrical",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "reconstructed_proxy",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:reclosing",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R04",
+      "to_id": "fact:R04:reclosing",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "reconstructed_proxy",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:protection",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R04",
+      "to_id": "fact:R04:protection",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "reconstructed_proxy",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:distance1",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R04",
+      "to_id": "fact:R04:distance1",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "reconstructed_proxy",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:distance2",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R04",
+      "to_id": "fact:R04:distance2",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "reconstructed_proxy",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:weather",
+      "relation_type": "HAS_ENVIRONMENT",
+      "from_id": "event:R04",
+      "to_id": "fact:R04:weather",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "reconstructed_proxy",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:wind",
+      "relation_type": "HAS_ENVIRONMENT",
+      "from_id": "event:R04",
+      "to_id": "fact:R04:wind",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "reconstructed_proxy",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:temperature",
+      "relation_type": "HAS_ENVIRONMENT",
+      "from_id": "event:R04",
+      "to_id": "fact:R04:temperature",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "reconstructed_proxy",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:load_unknown",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R04",
+      "to_id": "fact:R04:load_unknown",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "unknown",
+        "certainty": "unresolved",
+        "available_stage": "S0",
+        "available_step": 0,
+        "availability_basis": "reconstructed_proxy",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:first_patrol",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R04",
+      "to_id": "fact:R04:first_patrol",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "not_observed",
+        "certainty": "asserted",
+        "available_stage": "S1",
+        "available_step": 10,
+        "availability_basis": "recorded_timeline",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:object_found",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R04",
+      "to_id": "fact:R04:object_found",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S1",
+        "available_step": 20,
+        "availability_basis": "recorded_timeline",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:field",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R04",
+      "to_id": "fact:R04:field",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S1",
+        "available_step": 20,
+        "availability_basis": "recorded_timeline",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:discharge",
+      "relation_type": "HAS_OBSERVATION",
+      "from_id": "event:R04",
+      "to_id": "fact:R04:discharge",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_observation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S1",
+        "available_step": 20,
+        "availability_basis": "recorded_timeline",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:clearance",
+      "relation_type": "HAS_MEASURE",
+      "from_id": "event:R04",
+      "to_id": "measure:R04:clearance",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_action",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S1",
+        "available_step": 25,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:line_patrol",
+      "relation_type": "HAS_MEASURE",
+      "from_id": "event:R04",
+      "to_id": "measure:R04:line_patrol",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_action",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S1",
+        "available_step": 25,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:source_control",
+      "relation_type": "HAS_MEASURE",
+      "from_id": "event:R04",
+      "to_id": "measure:R04:source_control",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_action",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S2",
+        "available_step": 30,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:label_primary_cause",
+      "relation_type": "HAS_CAUSE",
+      "from_id": "event:R04",
+      "to_id": "concept:Cause:FOREIGN_OBJECT",
+      "properties": {
+        "role": "primary"
+      },
+      "assertion": {
+        "statement_kind": "normalized_annotation",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S2",
+        "available_step": 30,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:label_trigger_object",
+      "relation_type": "HAS_TRIGGER",
+      "from_id": "event:R04",
+      "to_id": "concept:TriggerObject:KITE_STRING",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_conclusion",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S2",
+        "available_step": 30,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:label_mechanism",
+      "relation_type": "HAS_MECHANISM",
+      "from_id": "event:R04",
+      "to_id": "concept:Mechanism:WET_OBJECT_BRIDGING",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_conclusion",
+        "fact_state": "present",
+        "certainty": "tentative",
+        "available_stage": "S2",
+        "available_step": 30,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    },
+    {
+      "relation_id": "rel:R04:label_electrical_type",
+      "relation_type": "HAS_FAULT_TYPE",
+      "from_id": "event:R04",
+      "to_id": "concept:FaultType:SINGLE_PHASE_TO_GROUND",
+      "properties": {},
+      "assertion": {
+        "statement_kind": "reported_conclusion",
+        "fact_state": "present",
+        "certainty": "asserted",
+        "available_stage": "S2",
+        "available_step": 30,
+        "availability_basis": "conservative_assignment",
+        "review_status": "checked_against_extracted_text"
+      }
+    }
+  ],
+  "labels": {
+    "report_original_category": "异物短路",
+    "primary_cause": "FOREIGN_OBJECT",
+    "trigger_objects": [
+      "KITE_STRING"
+    ],
+    "mechanisms": [
+      "WET_OBJECT_BRIDGING"
+    ],
+    "electrical_types": [
+      "SINGLE_PHASE_TO_GROUND"
+    ],
+    "cause_certainty": "asserted",
+    "mechanism_certainty": "tentative"
+  },
+  "diagnostic_views": [
+    {
+      "view_id": "view:R04:initial",
+      "as_of_step": 0,
+      "input_relation_ids": [
+        "rel:R04:phase",
+        "rel:R04:electrical",
+        "rel:R04:reclosing",
+        "rel:R04:protection",
+        "rel:R04:weather",
+        "rel:R04:wind"
+      ],
+      "input_text": "某220kV线路，已提供以下信息：\n故障相别：B。\n初始电气表现：B相接地跳闸。\n重合闸最终结果：成功。\n保护动作：差动保护动作。\n天气描述：强对流天气。\n阵风风力：8 级。\n未列出的条件在本次提问中尚未提供。请分析可能原因及需补充的信息。",
+      "task": "retrospective_development_input",
+      "difficulty_note": "只有电气与天气信息，无法由此唯一确定风筝异物。"
+    },
+    {
+      "view_id": "view:R04:first_patrol",
+      "as_of_step": 10,
+      "input_relation_ids": [
+        "rel:R04:phase",
+        "rel:R04:electrical",
+        "rel:R04:reclosing",
+        "rel:R04:protection",
+        "rel:R04:weather",
+        "rel:R04:wind",
+        "rel:R04:first_patrol"
+      ],
+      "input_text": "某220kV线路，已提供以下信息：\n故障相别：B。\n初始电气表现：B相接地跳闸。\n重合闸最终结果：成功。\n保护动作：差动保护动作。\n天气描述：强对流天气。\n阵风风力：8 级。\n挂线异物：本轮检查未观察到，不能据此认定不存在（03:25到场后首轮夜间无人机查线）。\n未列出的条件在本次提问中尚未提供。请分析可能原因及需补充的信息。",
+      "task": "retrospective_development_input",
+      "difficulty_note": "未观察到不构成排除异物。"
+    },
+    {
+      "view_id": "view:R04:followup_patrol",
+      "as_of_step": 20,
+      "input_relation_ids": [
+        "rel:R04:phase",
+        "rel:R04:electrical",
+        "rel:R04:reclosing",
+        "rel:R04:protection",
+        "rel:R04:weather",
+        "rel:R04:wind",
+        "rel:R04:object_found",
+        "rel:R04:field",
+        "rel:R04:discharge"
+      ],
+      "input_text": "某220kV线路，已提供以下信息：\n故障相别：B。\n初始电气表现：B相接地跳闸。\n重合闸最终结果：成功。\n保护动作：差动保护动作。\n天气描述：强对流天气。\n阵风风力：8 级。\n挂线异物：有（05:27开始复巡之后；未单列精确发现时刻）。\n现场发现：复巡发现风筝线从B相导线侧挂点经绝缘子缠绕至横担，并有明显放电点。\n放电痕迹：有。\n未列出的条件在本次提问中尚未提供。请分析可能原因及需补充的信息。",
+      "task": "retrospective_development_input",
+      "difficulty_note": "现场直接发现风筝线，属于低难度信息组织样例。"
+    }
+  ],
+  "quality_issues": [
+    "03:25到场后未发现明显异物，不等于异物不存在；复巡发现并不构成逻辑冲突。",
+    "05:27为复巡开始时间，不补造风筝线精确发现时刻。",
+    "阵风8级不能换写成8m/s；气温是时段范围。",
+    "风吹挂线、淋湿短接及烧断的详细过程为报告推断；最终异物类别为报告认定。",
+    "测距另有不同端点及装置值，本样例只录入两项概述值，不平均或擅自修正。"
+  ],
+  "limitations": [
+    "人工核对提取正文，未逐图核验或独立电气鉴定。",
+    "信息阶段按报告重建；没有记录的精确获取时刻不补造。",
+    "当前三例不用于独立测试或诊断准确率结论。"
+  ]
+}

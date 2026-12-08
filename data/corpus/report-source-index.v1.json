@@ -1,0 +1,460 @@
+{
+  "bundle_digest": "ae9aad2186918132081bc917d1970f41f67141a9e7bb8d2affe407ab86e44c31",
+  "entries": {
+    "canonical:05f1ac68e8682d8457115788597c0c164af3b215d150079c6a8d10230761cc13": {
+      "content_sha256": "1b73bafc89f9a564e72423a126e5f7c805f7e8fc7b35e0332b9d979753724681",
+      "event": "event:eb0602b243cba0150273493837890d703bd711744ae0839e",
+      "sources": [
+        {
+          "name": "nea-tongyuan-ice_国内事实整理导入件.pdf",
+          "source_sha256": "cc67ce6b66aa55f9a69ade6eabaa08e89135ff9302babdff927242c64b62bca1",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:0c52f3d6a703fadb74266609f6a136120d4d08162eb4b978db30b19488b76479": {
+      "content_sha256": "b9244baea0deaa08bd1b4dc180ca32307bf3d996fe7c8c248e37c3bbb4da69e8",
+      "event": "event:01d4adfe876c9af16ec87e487351e7ca24856f476f3f755b",
+      "sources": [
+        {
+          "name": "南陵县公司35kV漳绿322线异物跳闸分析报告 .pdf",
+          "source_sha256": "1f3b64ca046cfa8df187deefb4241d8f2502728b9a4ea09adc19ac2c80a9f88c",
+          "type": "原始报告来源登记"
+        },
+        {
+          "name": "南陵县公司35kV漳绿322线异物跳闸分析报告 .pdf",
+          "source_sha256": "1f3b64ca046cfa8df187deefb4241d8f2502728b9a4ea09adc19ac2c80a9f88c",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:171c140e3baa24dc3c6a4a247f19b6af83d5d2fcab63fb6ea4dda447d28e8d51": {
+      "content_sha256": "83e8cb3d7bef9eee057a303631b078faa07b7ff837213d2f7281fc018c0bae22",
+      "event": "event:7bfc9fdac840be556a226d1dfec4bff434b0affc06d634df",
+      "sources": [
+        {
+          "name": "fengcheng-breaker_国内事实整理导入件.pdf",
+          "source_sha256": "e4610985e7d4cbf213945ddd5958540bf48617474eb779009e81a5885b6eef2f",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:1937a40dff4afea479d903aa258595ef5e569af819a8df7e4d9fe368abff0798": {
+      "content_sha256": "9266d916b4f4312c7a5265e0e5241a71446793de191f3151bb3b321da844bd50",
+      "event": "event:37ea0a19213ee2286c50bfc477169e257756e7a3a867b528",
+      "sources": [
+        {
+          "name": "国网六安供电公司220kV叶挥4786线4月21日异物短路故障分析报告.pdf",
+          "source_sha256": "f55e400eb5fccfb5dac629b08f9657ad9286759b59127f1092de950c53fcdadf",
+          "type": "原始报告来源登记"
+        },
+        {
+          "name": "国网六安供电公司220kV叶挥4786线4月21日异物短路故障分析报告.pdf",
+          "source_sha256": "f55e400eb5fccfb5dac629b08f9657ad9286759b59127f1092de950c53fcdadf",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:1c2bd0a3d4c622e8a654deaf3a036c47b9af79027eeb51c8e7f501e650c4dd79": {
+      "content_sha256": "7723a44290cd29c8377029a000405b68adce3137a851ac22427c29a0aeb82e27",
+      "event": "event:df54a7418f0b0620e419ea8658ea0155615775841d63c3cd",
+      "sources": [
+        {
+          "name": "nea-liuyun-ice_国内事实整理导入件.pdf",
+          "source_sha256": "2da442ebaa30958d31bd248cb66e4cf3aeb8802964fa42376b99504570b6a4ef",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:1e75c9be12c03e7f08daa80f9bf93f8f5c6fa5c524c23607dac375f530e18def": {
+      "content_sha256": "4df2b58597c2338bfde8d5a2ebd9bcdfe876db4ec0bc304e7cae44815a87ef58",
+      "event": "event:240c6dfff5803e147efb6dd37a4f7ce741baec7f37c893a8",
+      "sources": [
+        {
+          "name": "zjdl-porcelain-break_国内事实整理导入件.pdf",
+          "source_sha256": "8bd60d81b4a60b330800d896996152ab0c945f11a797c04aa113a50e0e41ea51",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:30e98ecd074450dd88482b3a8deb81352918b5a7ddc2491bf86ecd82a36e0455": {
+      "content_sha256": "c61c7598ed7ffa1e24e60880e5e904b12f8c2270b995d0fa25352e12cf5201e8",
+      "event": "event:557ff079cddf676c2577b0896c1510155bb170841058a881",
+      "sources": [
+        {
+          "name": "国网芜湖供电公司110kV港嘉642线4月10日鸟粪闪络故障分析报告.pdf",
+          "source_sha256": "d244b6912d84e64427bf35143377637388fc9293165cf3bc5d1ed33875652c0b",
+          "type": "原始报告来源登记"
+        },
+        {
+          "name": "国网芜湖供电公司110kV港嘉642线4月10日鸟粪闪络故障分析报告.pdf",
+          "source_sha256": "d244b6912d84e64427bf35143377637388fc9293165cf3bc5d1ed33875652c0b",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:3676f12e6d98efa04c8583cbda7f7fd38e844c38a357c6a28b8b8cbfb154a400": {
+      "content_sha256": "690cbd72e83ceee9335af66b6ed8fa0e81c766b88f61a5d4bd3a82013b3fddf3",
+      "event": "event:0fc9cd04c73c5b3fa6d89c5616cda18f427464ac4caf38d1",
+      "sources": [
+        {
+          "name": "舒城公司110kV春胜617线4月16日鸟害故障分析报告.pdf",
+          "source_sha256": "73d4fa2c97a288fe9c2c0fcf087b28048f83f8ec2511115d91bdf7d5bea2e39b",
+          "type": "原始报告来源登记"
+        },
+        {
+          "name": "舒城公司110kV春胜617线4月16日鸟害故障分析报告.pdf",
+          "source_sha256": "73d4fa2c97a288fe9c2c0fcf087b28048f83f8ec2511115d91bdf7d5bea2e39b",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:3d67de560caf2b3da25fe1666e7d52896a96d24a99db39efe8fd7d298a7bc6d9": {
+      "content_sha256": "a50400bc6a564f7fe2970a2cba3185a76a14c165e22a8da676f44cdb7b0da0df",
+      "event": "event:6ae6ebba7dcb545798e4abd2c4c8ccf4beb0b469c067f207",
+      "sources": [
+        {
+          "name": "国网宿州供电公司220kV姬刘2728线1月8日外力破坏故障分析报告20250117.pdf",
+          "source_sha256": "14cfac3003c13d6b61cecb34ddfd28807d1a6a08d807341664333472d9dfe0b1",
+          "type": "原始报告来源登记"
+        },
+        {
+          "name": "国网宿州供电公司220kV姬刘2728线1月8日外力破坏故障分析报告20250117.pdf",
+          "source_sha256": "14cfac3003c13d6b61cecb34ddfd28807d1a6a08d807341664333472d9dfe0b1",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:4bd262559cdb7f143dc7eae1bbb2f3a79c06d80b88187b330dae3d830f9b9435": {
+      "content_sha256": "ec52db80e14f586135601c32d9c6e6d20deb19bb5a0eefd9068779e992dc8840",
+      "event": "event:02a7c145af8082424f2a4c5938ec3e30c55f8bff12358ae4",
+      "sources": [
+        {
+          "name": "nea-jiading-ice_国内事实整理导入件.pdf",
+          "source_sha256": "b1df8b2ab2c7953a54dc3128de1aea7e95317b5a9745c54a38c6ffce673d47fd",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:4c44c81356b24f365995a4d7b045f60992a1c27abd67e621533946e89f363621": {
+      "content_sha256": "1213adb76a67470fb0f0f31eef002b007b8876fa66d5f181e78eb357d8bd0c9f",
+      "event": "event:bcbca74524f171aa3e1bfc3e62a68c7fa42c17e59cf4ff8c",
+      "sources": [
+        {
+          "name": "windfarm-two-ends_国内事实整理导入件.pdf",
+          "source_sha256": "1bb07f02d2e56a55dbf8b8e74476f0bda38c605d4965b6da808374a2b4f9d0b5",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:5471961c6885fef99f098a477247c98007e16624e81ecbd664df020237722f3c": {
+      "content_sha256": "9a8722e6354b720a04ac336b2e9f0821124a4e0392564207063335fd439265dc",
+      "event": "event:R04",
+      "sources": [
+        {
+          "name": "220kV埇刘4C25线5月5日异物短路故障分析报告20250506v5（补充技术鉴定意见） (1).pdf",
+          "source_sha256": "c1a54562e8eb9f6ab7884754b37b0e985a6e01a814113d2b839ada5b8b4a18e5",
+          "type": "原始报告来源登记"
+        }
+      ]
+    },
+    "canonical:5612982af26d5fdd131c9e30ed293bda85b784638a4a3ea20eead961f243c68e": {
+      "content_sha256": "da396cca5a5a574da89aee9440940d4c966714567f89700b793d14281ba1af27",
+      "event": "event:223e3e649841c71fa9e94d2eb6919b4e52fa2ab47ab7b8eb",
+      "sources": [
+        {
+          "name": "fh-insulator-burst_国内事实整理导入件.pdf",
+          "source_sha256": "a6476212cc54bf0205b65826b9ac5e94728d79d968d9ace8af3d62c34916336b",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:595a7fc11b913ceabba52d9c827747ae6ccacbf0f7df6d0af0cd9c2deadde135": {
+      "content_sha256": "a770f10f08023feb6309db9de3cc422092d9adefb34c9eb0b066fbfc34f3df07",
+      "event": "event:05c671fce56593d45e3289467bf9862956329985dfc23714",
+      "sources": [
+        {
+          "name": "nea-jingda-crane_国内事实整理导入件.pdf",
+          "source_sha256": "b0b100548b61419ebff63538ba85fcdad518bca070621bc5a13223553865282c",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:610cc8027382a9d9fde81ea43b2f5e0f90227d2f012540ea65ea5d80878a04f1": {
+      "content_sha256": "5cbd7c5a2e4915805cabaf9b0f50d68db8250c4f0fe4da14ca0ea2d9b4566980",
+      "event": "event:fd3b436b0d5ed3d71934ef61bef36f62b23db405a72ed0c0",
+      "sources": [
+        {
+          "name": "2026.4.9-110kV菊查452线跳闸分析报告-定稿.pdf",
+          "source_sha256": "556eae2e5a7676f47ffba099a67dc7e0af7cee7e8d06dc6a74ab8c03b1430ce9",
+          "type": "原始报告来源登记"
+        },
+        {
+          "name": "2026.4.9-110kV菊查452线跳闸分析报告-定稿.pdf",
+          "source_sha256": "556eae2e5a7676f47ffba099a67dc7e0af7cee7e8d06dc6a74ab8c03b1430ce9",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:66418e42f4e9904048325af822a6777ac60dc553a00bbf564c03cc76e3f302bb": {
+      "content_sha256": "e85f6577280df3e0bad5fdb9df970ad2dca022dceda156cdd405a2635eccc941",
+      "event": "event:9ec6fed195cf2c8af8395ac8f525b23728d9b3d5407c66a5",
+      "sources": [
+        {
+          "name": "helan-tower-collapse_国内事实整理导入件.pdf",
+          "source_sha256": "abe023fb0fd603a268572b9e98028e3ebba49f022602a2e0d771e37ba6e6d579",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:7470d044c2d53e35a7baa3045b74440435588f9df8d837d87aea4e25d4449d32": {
+      "content_sha256": "5e157735cb934a2b027abc80261ff20c3f22f8d74c4ea36bf49dcedce228f778",
+      "event": "event:ae0de76070222a248facaf77261fddc16c4d25c2255d3551",
+      "sources": [
+        {
+          "name": "bayannur-arrester_国内事实整理导入件.pdf",
+          "source_sha256": "427422dc488624f7f34788dae7de2b11e70c267d12e419f8c18a9d733146fc9e",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:79efc67f5a478df35e2ed92e41756856eed66bafbb0c0cd1f70b87e2bfe5a06a": {
+      "content_sha256": "d201089ba302929a15070c892c96b13375eb4367488b573287fb7567bf571bcb",
+      "event": "event:c4353abb41245c3853e044db8eed1cf0e1d2a379241bd840",
+      "sources": [
+        {
+          "name": "岳西公司2026-04-21-110kV牛仙4A9线鸟害故障分析报告.pdf",
+          "source_sha256": "20009ca796e411bb10711e29845eb6ee038b0804a2590421cde100df0d64e5c7",
+          "type": "原始报告来源登记"
+        },
+        {
+          "name": "岳西公司2026-04-21-110kV牛仙4A9线鸟害故障分析报告.pdf",
+          "source_sha256": "20009ca796e411bb10711e29845eb6ee038b0804a2590421cde100df0d64e5c7",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:7c5d863a12b9335ff3fc2dfdc89d9e4ca983d280195bc8fdd852ce3d2d3a19da": {
+      "content_sha256": "dd0e9a3d6f28cdbefeef34e3536ddb40f1b54b7182690ed7b2e4956aab325dde",
+      "event": "event:e1fd02864965788233f08965ce7a56e756bc72872bcf2801",
+      "sources": [
+        {
+          "name": "nea-panhuan-ground_国内事实整理导入件.pdf",
+          "source_sha256": "722aed1c537aff6b4ed6188d1975b7c78547797f34dec8e7b62001a5fbc28a94",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:8c4a4a84b16355ca97104d1f9fac8cc8f86c12a2e0825c4239bd710fa9df0197": {
+      "content_sha256": "13bae06b60a3da80445b7f39f964e7a1f68f3d6a4a8c4e6ce17746f52a8326c8",
+      "event": "event:1ec91d04b17ff73e3c69c53b36d5769fd2b148998bdca97a",
+      "sources": [
+        {
+          "name": "110kV南象线_断线案例_审核导入件.pdf",
+          "source_sha256": "f39b12ae3ca259c4293bcba06c2b631df7147a7893a6f5a2e6749df5d6690dba",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:8dabb51d13f63eb513c14a962e7cf79407ecb63f356a7c4433db09773437da46": {
+      "content_sha256": "5e43f3b01197faf841ad6a90be9e32cf75b9b7860212eec6d6e8f30a8faf7f98",
+      "event": "event:7ff9cf61e05d27a4cd091349d666de77634b8714121415f8",
+      "sources": [
+        {
+          "name": "ground-wire-induced_国内事实整理导入件.pdf",
+          "source_sha256": "4bd5c08a34e0af233ff8570f5963c908517bef0711ba4b0b7da9595b8ec13259",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:8fcfe1f5dcbd0c426cd9e92cf4ec9bb5852592edc3f96d1c9ee63388243a0087": {
+      "content_sha256": "4a1cce23fb9964fa529ad74209fe5ba02aca440843bca771024eb0058966d522",
+      "event": "event:530e6e211be88e688262a7eb9ad5057c40c678638c549889",
+      "sources": [
+        {
+          "name": "ground-clamp-corrosion_国内事实整理导入件.pdf",
+          "source_sha256": "ef20a2f2f6ed46e70b879f5f2328208e9228323273d0e25ce0e96a364b1413aa",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:91fb5cafb5bff42f9064640600878ba7faa918b591bcb9f7d5b3c6e329dea9d3": {
+      "content_sha256": "6cbe8091031fe782abb4b510dc0fcd66cca7cc80a7684525c2f28dc5f48b5edd",
+      "event": "event:fd3cc43d43fd79fce21b50223dcf9d59bd41a38c6afbfbdf",
+      "sources": [
+        {
+          "name": "500kV江晋5291线_2009-06-14_审核导入件.pdf",
+          "source_sha256": "292cba713becdc9647156366fb74d55576ac02d6ee8b76c80a0b62d431b17fa9",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:a1c3c78e420dcbc4a144cfcaa2978e63089e903dd350890dfc68364bbd011127": {
+      "content_sha256": "c06f3f2d2778162511281d077581c75e85c9ae4eff1a35c38589e95498c9ad00",
+      "event": "event:f33f84608045ac5ce6078a69a5587cac7337968f0597425d",
+      "sources": [
+        {
+          "name": "lightning-earth-wire_国内事实整理导入件.pdf",
+          "source_sha256": "9aaf35cda58afa0a5e56cea86708a161f8e29f3be2ef6fd0d56f4bb9af916e7b",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:a45a4a46bb79adb5c52168efb90a8b15d70dcdb0779a6fc2d6635db7817b031a": {
+      "content_sha256": "5c8920d83113c02fe691c48847bd39b39760cd2b8b156dbbb1df4e65a9e0d1c9",
+      "event": "event:efaed0720ffcc7d8e1efa75f1471bcfb0ba9fc5d5dfed20a",
+      "sources": [
+        {
+          "name": "ground-link-fracture_国内事实整理导入件.pdf",
+          "source_sha256": "6d5894dd93ecf24c672eaa1a3bd531485b5ecab9558f9f922c484c1c9daef292",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:a8a812c3ba80b1430ec5dd7f5ef5f2b51af0d78bf96e6d1a2b035ccd50b8086f": {
+      "content_sha256": "618e1d59d8b72912d43ecc710e28674ae929dc4b669278a35212dd519937189b",
+      "event": "event:b3864760addbaf79d8fabb762a2fdead97ce674eeaedc552",
+      "sources": [
+        {
+          "name": "35kV家朋351线跳闸分析报告.pdf",
+          "source_sha256": "cb07986eacb73c9ce71aab7fb582dda4bc66a179bad0ad9bf0e25607f77314cf",
+          "type": "原始报告来源登记"
+        },
+        {
+          "name": "35kV家朋351线跳闸分析报告.pdf",
+          "source_sha256": "cb07986eacb73c9ce71aab7fb582dda4bc66a179bad0ad9bf0e25607f77314cf",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:ae11480d693dccc20981cd2fe4702ab3ff3455421264745c0a857ccb5d929f1b": {
+      "content_sha256": "2fe41beebc5db9087886592a533a386d75f058407831f3263df99f8ab6b2fe6c",
+      "event": "event:ac2f440eed3ce8b06bd9eec6a57c0a6877e16fc6bd3a723c",
+      "sources": [
+        {
+          "name": "220kV阳李二回_2022-07-06_审核导入件.pdf",
+          "source_sha256": "23933e8650e4c6b0266fcf31519c7321cc0f23d8041651b2bb240af6149ce22f",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:b5e827f211e601dcce59401fd2cf4fc6c2376e2ccf1bcb5b2800c462dbbfcc77": {
+      "content_sha256": "7eccfd25b7586cd0612cb9e2666f021b41da72ee7491305e85e9e4dbf26ad05e",
+      "event": "event:5c0211bed0ad4d28ab3270990b09313b2facedad24e85411",
+      "sources": [
+        {
+          "name": "合肥公司110kV学紫二139线4月12日异物短路分析报告-图片压缩.pdf",
+          "source_sha256": "2169b497294b744fa0a5d6a2d0f830f825b8efc4f4ed28b89cc6484c238afd3a",
+          "type": "原始报告来源登记"
+        },
+        {
+          "name": "合肥公司110kV学紫二139线4月12日异物短路分析报告-图片压缩.pdf",
+          "source_sha256": "2169b497294b744fa0a5d6a2d0f830f825b8efc4f4ed28b89cc6484c238afd3a",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:b8df1f667013d5477f935ca800f39282ae8a3c5f3f0383f0311acc2609cc62e7": {
+      "content_sha256": "78dfe8a581ca608b71c532be91aff1d1efa502962fdbd458f77dba468df7332c",
+      "event": "event:R10",
+      "sources": [
+        {
+          "name": "国网宿州市埇桥区供电公司2026年04月15日110kV宋竹841线跳闸分析报告.pdf",
+          "source_sha256": "b3fdc0c4c29ca21a2249c39b96a40609d7831164613e8f169d37e1946cefe7cb",
+          "type": "原始报告来源登记"
+        }
+      ]
+    },
+    "canonical:c0e4c18423f90e8bf52db76d26761874a26fd5268530dda675fa2e1be90ccea2": {
+      "content_sha256": "e5a450bd6ed0b29e9b30bc1da1d21eea9b74b5653bcc006f3dd5b2e1c6079a39",
+      "event": "event:d69b25eb7421e07b4dd9ece7578d4e9a81342380d5e06dee",
+      "sources": [
+        {
+          "name": "nea-quanle-ice_国内事实整理导入件.pdf",
+          "source_sha256": "8897213f80b59f988ac194daa977ff2291a8ad7d40e95a39f778273db9fe5c7d",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:c352628a5a1bfaa2e1e26307586c895429c6774e552c6d2ffb592e7dd5955bd6": {
+      "content_sha256": "4f4fd7e846b867435e23c023aeb5fac4fd8d91c4871785b508657d1d67034d4b",
+      "event": "event:b16f5e13f4f46f8b63a196fe88437bdaf511e5eace949e5f",
+      "sources": [
+        {
+          "name": "220kV青中线_2013-02-28_审核导入件.pdf",
+          "source_sha256": "e28647a1a09f94db4c17f3dd1fcab4390ec26d1e5b900e0a992a6105a385c3ab",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:c61453415d86eb718be630a0fb7888aa865e6cae5e3aded3224ca9e43fe069ca": {
+      "content_sha256": "3388e2abfc329b40b195fe81f89e2cdce5232c04344313891b7eb34ada70caf9",
+      "event": "event:e0f55e1c61dec9b05318bdbbbc5357f6eec5c97ca1716ceb",
+      "sources": [
+        {
+          "name": "500kV姚邵线_2008-01-11_审核导入件.pdf",
+          "source_sha256": "4a1d66b4c65df72ae9866e563d95a6b166454a5b71cc96fdeb6ab89c54c5cd97",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:c9b7dc3d7586f5a2191e932fbc9766d601376a6f3fe96376802e9bdb8d5a384c": {
+      "content_sha256": "2f751509f6c44309b24d3c7781a9b6ce4ceac984aec19c0f077bb5b2f731ff6a",
+      "event": "event:R01",
+      "sources": [
+        {
+          "name": "110kV双晓786线3月1日外力破坏故障分析报告2025.03.03v3 (1).pdf",
+          "source_sha256": "5e43aa45950c03dc266ca8189c9dce01e9bdf3960dcef7a7638b8447163cea2b",
+          "type": "原始报告来源登记"
+        }
+      ]
+    },
+    "canonical:cd93728c0a88071fa8f44a3f79e1bba6f46f0431df0e8ba65501f18ffca430ab": {
+      "content_sha256": "6e43400e8455bfc2e704ff727d5254edc3d864e7805094b49b1d471e34621f64",
+      "event": "event:50474fd480ce072930fdbd474202a115b037eb5892caafe2",
+      "sources": [
+        {
+          "name": "miao-direction_国内事实整理导入件.pdf",
+          "source_sha256": "6bc2910777e78adc8eec4f49b73d598fa0516e6b3d47065ff11ba1b1f870ac3f",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:d6dc8b92b5e4fb3225b713418e055d8ce943ad7effede0a8ba411c78a8261600": {
+      "content_sha256": "af5e432a73d382b4256192c15660c5e3c907f5449a7f81377cf244bb7bbac41a",
+      "event": "event:c79d0819a650573890eb9d716d19f6971d9d435fea62852b",
+      "sources": [
+        {
+          "name": "bird-insulator_国内事实整理导入件.pdf",
+          "source_sha256": "d11b7dcd882361eb29394c7a0b0a02f341dc7552871d3f2482e79227355e1b07",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:d8fa207833da1d46878ff43d141b1c6304612e55e6358e7e573db3d240740352": {
+      "content_sha256": "40c9c7131385bc475d42c8ef92b45a5c027e9da4867f7e73bf30e94263516f41",
+      "event": "event:8e9e4379261ef7bf744e41c26c004de64544fd796b6cbea8",
+      "sources": [
+        {
+          "name": "nea-jingda-fire_国内事实整理导入件.pdf",
+          "source_sha256": "dcc11baa03a1652e17b92c4a481ef8b156f87352f2e96608a6d5cd6fc7415f40",
+          "type": "入库登记文件"
+        }
+      ]
+    },
+    "canonical:fc59d6b989d8119a1f732170210a1854d694d53afd8be8a678cc1d2ea1b7b209": {
+      "content_sha256": "4021ae38d98f75e311fe1fb0eb544db67016aa139ca1d9597e9b2f0171ce61e8",
+      "event": "event:24518e8df58f7a9af24eb6d8aba10948f3b30d816861d98f",
+      "sources": [
+        {
+          "name": "nea-longdong-typhoon_国内事实整理导入件.pdf",
+          "source_sha256": "ff4933fe9837bd91c1fd3e164985404aff05ae8f019a3744bc5e5102509392c7",
+          "type": "入库登记文件"
+        }
+      ]
+    }
+  },
+  "inventory_sha256": "4fd898233bfadf5f5e95a38eb132f23b3cbbf78e545a6d17ff23c05ce102187a",
+  "release_id": "import:80c1370b1d6fdd286125cd8b2853dcae42fbaffbef51cb4378418c5f9c635433",
+  "version": 1
+}
