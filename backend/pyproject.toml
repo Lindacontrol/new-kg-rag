@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grid-insight-backend"
+version = "0.1.0"
+description = "知线 · Grid Inspection Insight 后端服务"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "sqlalchemy>=2.0",
+    "pymysql>=1.1",
+    "neo4j>=5.20",
+    "pydantic-settings>=2.2",
+    "httpx>=0.27",
+    "argon2-cffi>=23.1",
+    "python-multipart>=0.0.9",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+# 抽取与入库：文档解析 + 向量化（向量化服务地址在 .env 配置）
+ingest = [
+    "pypdf>=4.2",
+]
+# 检索：BM25 词表 + 向量
+retrieval = [
+    "numpy>=1.26",
+]
+# 诊断 Agent
+agent = [
+    "langgraph>=0.2",
+    "mcp>=1.2",
+]
+# 开发与测试
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[project.scripts]
+grid-insight = "app.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "." }
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]
+addopts = "-q --basetemp=runtime/pytest-tmp"
