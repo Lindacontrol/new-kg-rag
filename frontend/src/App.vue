@@ -31,7 +31,7 @@ const navItems = computed(() => {
   ];
   if (user.value?.role === 'admin') {
     items.push({ key: 'docs', label: '故障数据', icon: 'upload', hint: '文档入库与发布' });
-    items.push({ key: 'admin', label: '用户管理', icon: 'settings', hint: '账号与注册审核' });
+    items.push({ key: 'admin', label: '用户管理', icon: 'settings', hint: '账号管理' });
   }
   return items;
 });
@@ -74,7 +74,8 @@ async function submitRegister() {
   busy.value = true;
   try {
     await authApi.register({ username: name, email: reg.value.email.trim(), password: reg.value.password, role: reg.value.role });
-    notice.value = '注册申请已提交，须经管理员核验和审核；通过后即可登录，申请身份不会自动获得权限。';
+    const r = await authApi.login(name, reg.value.password);
+    setCsrf(r.csrf_token); user.value = r.user;
     reg.value.password = ''; reg.value.confirm = '';
   } catch (e) { error.value = (e as Error).message; }
   finally { busy.value = false; }
@@ -160,24 +161,24 @@ const featureCards = [
         </div>
 
         <div v-else-if="mode === 'register'">
-          <div class="auth-card-heading"><h2>创建你的账号</h2><p>提交申请后由管理员核验并授予身份</p></div>
-          <p class="auth-preview-note"><span></span>注册申请需要管理员审核，不会自动获得管理权限</p>
+          <div class="auth-card-heading"><h2>创建你的账号</h2><p>填写信息即可完成注册并直接登录</p></div>
+          <p class="auth-preview-note"><span></span>注册成功后立即可登录使用，无需等待审核</p>
           <form class="auth-form" @submit.prevent="submitRegister">
-            <fieldset class="auth-roles"><legend>申请身份（须管理员审核）</legend>
+            <fieldset class="auth-roles"><legend>选择身份</legend>
               <label :class="{ selected: reg.role === 'user' }"><input v-model="reg.role" type="radio" name="registration-role" value="user" /><span><strong>普通用户</strong><small>智能问答 · 知识图谱</small></span></label>
               <label :class="{ selected: reg.role === 'admin' }"><input v-model="reg.role" type="radio" name="registration-role" value="admin" /><span><strong>管理员</strong><small>文档管理 · 图谱维护</small></span></label>
             </fieldset>
             <label for="register-name">用户名</label>
             <div class="auth-input"><input id="register-name" v-model="reg.username" autocomplete="username" required minlength="3" maxlength="64" placeholder="请输入用户名" :disabled="busy" /></div>
             <label for="register-email">邮箱</label>
-            <div class="auth-input"><input id="register-email" v-model="reg.email" type="email" autocomplete="email" maxlength="254" placeholder="请输入邮箱，用于审核联系，不作身份验证" :disabled="busy" /></div>
+            <div class="auth-input"><input id="register-email" v-model="reg.email" type="email" autocomplete="email" maxlength="254" placeholder="请输入邮箱（可选）" :disabled="busy" /></div>
             <div class="auth-password-pair">
               <div><label for="register-password">设置密码</label><div class="auth-input"><input id="register-password" v-model="reg.password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" placeholder="12–128位密码" :disabled="busy" /></div></div>
               <div><label for="register-confirm">确认密码</label><div class="auth-input"><input id="register-confirm" v-model="reg.confirm" type="password" autocomplete="new-password" required maxlength="128" placeholder="再次输入密码" :disabled="busy" /></div></div>
             </div>
             <p v-if="error" class="auth-error" role="alert">{{ error }}</p>
             <p v-if="notice" class="auth-success" role="status">{{ notice }}</p>
-            <button class="auth-submit" type="submit" :disabled="busy"><span v-if="busy" class="spinner"></span>{{ busy ? '正在提交…' : '提交注册申请' }}<span v-if="!busy">→</span></button>
+            <button class="auth-submit" type="submit" :disabled="busy"><span v-if="busy" class="spinner"></span>{{ busy ? '正在注册…' : '注册并登录' }}<span v-if="!busy">→</span></button>
           </form>
           <p class="auth-switch-note">已有账号？<button @click="switchMode('login')">立即登录</button></p>
         </div>

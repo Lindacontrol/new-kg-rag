@@ -45,12 +45,6 @@ class RegistrationBody(BaseModel):
     role: str = Field(default="user", pattern="^(user|admin)$")
 
 
-class RegistrationReviewBody(BaseModel):
-    decision: str = Field(pattern="^(approve|reject)$")
-    role: str = Field(default="user", pattern="^(user|admin)$")
-    note: str = Field(min_length=10, max_length=2000)
-
-
 def create_app(*, engine: Engine | None = None, settings: Settings | None = None) -> FastAPI:
     config = settings or get_settings()
     db_engine = engine
@@ -196,23 +190,6 @@ def create_app(*, engine: Engine | None = None, settings: Settings | None = None
         try:
             UserAdminService(connection, config).reset_password(actor, user_id, body.password)
             return {"ok": True}
-        except AuthError as exc:
-            raise as_http(exc) from exc
-
-    @admin.get("/registrations")
-    def registrations(actor: AuthenticatedUser = Depends(current_user), connection=Depends(get_connection)):
-        try:
-            return {"items": RegistrationService(connection).list_requests(actor)}
-        except AuthError as exc:
-            raise as_http(exc) from exc
-
-    @admin.post("/registrations/{request_id}/review")
-    def review_registration(request_id: str, body: RegistrationReviewBody,
-                            actor: AuthenticatedUser = Depends(current_user),
-                            connection=Depends(get_connection)):
-        try:
-            return RegistrationService(connection).review(
-                actor, request_id, decision=body.decision, granted_role=body.role, note=body.note)
         except AuthError as exc:
             raise as_http(exc) from exc
 

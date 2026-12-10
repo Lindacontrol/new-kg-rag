@@ -41,7 +41,6 @@ export const authApi = {
   recover: (token:string,new_password:string) => json('/auth/recover',{method:'POST',body:body({token,new_password})}),
   password: (current_password:string,new_password:string) => json('/auth/change-password',{method:'POST',body:body({current_password,new_password})}),
 };
-export interface RegistrationRequest { request_id:string; username:string; email:string; requested_role:string; status:string; review_note?:string; created_user_id?:string|null; created_at?:string; reviewed_at?:string|null }
 export const adminApi = {
   users: () => json<any[]>('/admin/users'),
   createUser: (data:{username:string;password:string;display_name:string;role:string}) => json('/admin/users',{method:'POST',body:body(data)}),
@@ -49,8 +48,6 @@ export const adminApi = {
   enableUser: (userId:string) => json(`/admin/users/${id(userId)}/enable`,{method:'POST'}),
   resetPassword: (userId:string,password:string) => json(`/admin/users/${id(userId)}/reset-password`,{method:'POST',body:body({password})}),
   recoveryToken: (userId:string) => json<{token:string;expires_at:string}>(`/admin/users/${id(userId)}/recovery-token`,{method:'POST'}),
-  registrations: () => json<{items:RegistrationRequest[]}>('/admin/users/registrations'),
-  reviewRegistration: (requestId:string,data:{decision:string;role:string;note:string}) => json(`/admin/users/registrations/${id(requestId)}/review`,{method:'POST',body:body(data)}),
 };
 export const qaApi = {
   conversations: () => json<Conversation[]>('/qa/conversations'),
