@@ -6,7 +6,7 @@ WORKDIR /app
 # 先只复制依赖清单，利用层缓存
 COPY backend/pyproject.toml backend/pyproject.toml
 COPY backend/app backend/app
-RUN pip install --no-cache-dir "./backend[dev]"
+RUN pip install --no-cache-dir "./backend[dev,agent,retrieval,ingest]"
 
 # 运行所需的项目数据与建库脚本
 COPY database database
