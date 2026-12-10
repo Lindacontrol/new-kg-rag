@@ -7,6 +7,9 @@ import GraphView from './components/GraphView.vue';
 import DiagnosisView from './components/DiagnosisView.vue';
 import ReportsView from './components/ReportsView.vue';
 import AdminUsers from './components/AdminUsers.vue';
+import Icon from './components/Icon.vue';
+import BrandLogo from './components/BrandLogo.vue';
+import BrandMark from './components/BrandMark.vue';
 import landscape from './assets/login-landscape.svg';
 
 type ViewKey = 'chat' | 'diagnosis' | 'graph' | 'reports' | 'docs' | 'admin';
@@ -21,14 +24,14 @@ const recoverForm = ref({ token: '', password: '', confirm: '' });
 
 const navItems = computed(() => {
   const items: { key: ViewKey; label: string; icon: string; hint: string }[] = [
-    { key: 'chat', label: '智能问答', icon: '◐', hint: '多轮交流与图文分析' },
-    { key: 'diagnosis', label: '诊断工作台', icon: '⬢', hint: '故障与缺陷诊断' },
-    { key: 'graph', label: '知识图谱', icon: '◇', hint: '节点与关系浏览' },
-    { key: 'reports', label: '报告中心', icon: '▤', hint: '诊断报告管理' },
+    { key: 'chat', label: '智能问答', icon: 'chat', hint: '多轮交流与图文分析' },
+    { key: 'diagnosis', label: '诊断工作台', icon: 'activity', hint: '故障与缺陷诊断' },
+    { key: 'graph', label: '知识图谱', icon: 'graph', hint: '节点与关系浏览' },
+    { key: 'reports', label: '报告中心', icon: 'report', hint: '诊断报告管理' },
   ];
   if (user.value?.role === 'admin') {
-    items.push({ key: 'docs', label: '故障数据', icon: '⬆', hint: '文档入库与发布' });
-    items.push({ key: 'admin', label: '用户管理', icon: '⚙', hint: '账号与注册审核' });
+    items.push({ key: 'docs', label: '故障数据', icon: 'upload', hint: '文档入库与发布' });
+    items.push({ key: 'admin', label: '用户管理', icon: 'settings', hint: '账号与注册审核' });
   }
   return items;
 });
@@ -104,9 +107,9 @@ async function changePassword() {
   finally { busy.value = false; }
 }
 const featureCards = [
-  { icon: '◇', title: '知识图谱', desc: '构建电力故障知识网络' },
-  { icon: '⬢', title: '智能诊断', desc: '多维分析故障原因', tone: 'violet' },
-  { icon: '◐', title: '智能问答', desc: '专业知识交互查询', tone: 'sky' },
+  { icon: 'graph', title: '知识图谱', desc: '构建电力故障知识网络' },
+  { icon: 'spark', title: '智能诊断', desc: '多维分析故障原因', tone: 'violet' },
+  { icon: 'chat', title: '智能问答', desc: '专业知识交互查询', tone: 'sky' },
 ];
 </script>
 
@@ -116,20 +119,20 @@ const featureCards = [
   <!-- 登录 / 注册 / 找回密码 -->
   <div v-else-if="!user" class="auth-page">
     <section class="auth-intro" aria-label="产品介绍">
-      <div class="brand auth-brand"><span class="brand-mark">知</span><span>知线<small>TRANSMISSION INSIGHT</small></span></div>
+      <BrandLogo />
       <div class="auth-intro-copy">
         <p class="auth-kicker">连接电力知识 · 洞察故障线索</p>
         <h1>输电线路<br>智能诊断系统</h1>
-        <p class="auth-subtitle">融合知识图谱与大模型的<br>电力故障分析平台</p>
+        <p class="auth-subtitle">融合知识图谱与大模型的<br class="auth-mobile-break">电力故障分析平台</p>
       </div>
       <img class="auth-landscape" :src="landscape" alt="青绿山坡上的蓝色输电塔与架空线路插画" />
       <div class="auth-features">
         <div v-for="card in featureCards" :key="card.title">
-          <span>{{ card.icon }}</span>
+          <span class="auth-feature-icon" :class="card.tone"><Icon :name="card.icon" :size="25" /></span>
           <span><strong>{{ card.title }}</strong><small>{{ card.desc }}</small></span>
         </div>
       </div>
-      <p class="auth-intro-caption"><i></i>辅助分析仅供参考，现场操作须遵守现行规程</p>
+      <p class="auth-intro-caption"><i></i>从现象出发，让知识形成清晰联系</p>
     </section>
 
     <main class="auth-main">
@@ -138,21 +141,21 @@ const featureCards = [
           <button role="tab" :aria-selected="mode === 'login'" :disabled="busy" @click="switchMode('login')">用户登录</button>
           <button role="tab" :aria-selected="mode === 'register'" :disabled="busy" @click="switchMode('register')">用户注册</button>
         </div>
-        <button v-else class="auth-back" @click="switchMode('login')">← 返回登录</button>
+        <button v-else class="auth-back" @click="switchMode('login')"><Icon name="chevron" :size="14" /> 返回登录</button>
 
         <div v-if="mode === 'login'">
           <div class="auth-card-heading"><h2>欢迎回到知线</h2><p>登录账号，开启你的电力知识工作台</p></div>
           <form class="auth-form" @submit.prevent="submitLogin">
             <label for="login-username">账号</label>
-            <div class="auth-input"><span class="auth-input-icon">◉</span><input id="login-username" v-model="username" autocomplete="username" placeholder="请输入用户名" required maxlength="64" :disabled="busy" /></div>
+            <div class="auth-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2z"/></svg><input id="login-username" v-model="username" autocomplete="username" placeholder="请输入用户名" required maxlength="64" :disabled="busy" /></div>
             <label for="login-password">密码</label>
-            <div class="auth-input"><span class="auth-input-icon">⚷</span><input id="login-password" v-model="password" :type="showPassword ? 'text' : 'password'" autocomplete="current-password" placeholder="请输入密码" required maxlength="1024" :disabled="busy" /><button type="button" class="auth-password-toggle" :aria-label="showPassword ? '隐藏密码' : '显示密码'" :aria-pressed="showPassword" @click="showPassword = !showPassword">{{ showPassword ? '隐' : '显' }}</button></div>
-            <div class="auth-form-options"><span>◈ 自动识别账号身份</span><button type="button" @click="switchMode('recover')">忘记密码？</button></div>
+            <div class="auth-input"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M8 10V6a4 4 0 0 1 8 0v4M12 15v3"/></svg><input id="login-password" v-model="password" :type="showPassword ? 'text' : 'password'" autocomplete="current-password" placeholder="请输入密码" required maxlength="1024" :disabled="busy" /><button type="button" class="auth-password-toggle" :aria-label="showPassword ? '隐藏密码' : '显示密码'" :aria-pressed="showPassword" @click="showPassword = !showPassword"><Icon name="eye" :size="19" /></button></div>
+            <div class="auth-form-options"><span><Icon name="shield" :size="14" /> 自动识别账号身份</span><button type="button" @click="switchMode('recover')">忘记密码？</button></div>
             <p v-if="error" class="auth-error" role="alert">{{ error }}</p>
             <p v-if="notice" class="auth-success" role="status">{{ notice }}</p>
-            <button class="auth-submit" type="submit" :disabled="busy"><span v-if="busy" class="spinner"></span>{{ busy ? '正在登录…' : '登录' }}<span v-if="!busy">→</span></button>
+            <button class="auth-submit" type="submit" :disabled="busy"><span v-if="busy" class="spinner"></span>{{ busy ? '正在登录…' : '登录' }}<Icon v-if="!busy" name="arrow" :size="18" /></button>
           </form>
-          <div class="auth-account-note"><span>◈</span><p>普通用户与管理员统一登录<span>系统将根据账号身份匹配功能权限</span></p></div>
+          <div class="auth-account-note"><Icon name="shield" :size="18" /><p>普通用户与管理员统一登录<span>系统将根据账号身份匹配功能权限</span></p></div>
           <button v-if="error" class="text wide" type="button" :disabled="busy" @click="recheck">重新检查登录状态</button>
         </div>
 
@@ -203,7 +206,7 @@ const featureCards = [
   <!-- 首次登录强制改密 -->
   <div v-else-if="user.must_reset" class="auth-page reset-page">
     <form class="auth-card" @submit.prevent="changePassword">
-      <span class="brand-mark">知</span>
+      <BrandMark />
       <div class="auth-card-heading"><h2>请修改初始密码</h2><p>修改后重新登录，即可进入工作空间。</p></div>
       <div class="auth-form">
         <label for="current-password">当前密码</label>
@@ -221,11 +224,11 @@ const featureCards = [
   <!-- 工作台 -->
   <div v-else class="app-shell">
     <aside class="nav-rail">
-      <a class="rail-brand" href="./" title="知线">知</a>
+      <a class="rail-brand" href="./" title="知线"><BrandMark /></a>
       <div class="rail-divider"></div>
       <nav class="rail-nav" aria-label="主导航">
         <button v-for="item in navItems" :key="item.key" :class="{ selected: view === item.key }" :title="item.label + ' · ' + item.hint" @click="view = item.key">
-          <span class="rail-icon">{{ item.icon }}</span><span>{{ item.label }}</span>
+          <span class="rail-icon"><Icon :name="item.icon" :size="20" /></span><span>{{ item.label }}</span>
         </button>
       </nav>
       <div class="rail-bottom"><span class="status-dot"></span><span>知识已发布</span></div>

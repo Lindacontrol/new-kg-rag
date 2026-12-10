@@ -47,10 +47,14 @@ a{color:inherit;text-decoration:none}
 .auth-page::after{content:"";position:absolute;z-index:-1;width:550px;height:260px;right:-180px;bottom:-150px;border-radius:50%;background:#b7e9f06b;transform:rotate(-27deg)}
 .auth-intro{min-width:0;max-width:760px;position:relative;padding:8px 0}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700}
-.brand-mark{border:1px solid #72998555;width:43px;height:43px;border-radius:10px;color:#2c64b6;background:#eef4ff;display:flex;align-items:center;justify-content:center;font-family:serif;font-size:22px;flex-shrink:0}
 .brand small{display:block;color:#7c9e95;font-size:7px;letter-spacing:2.3px;margin-top:3px}
-.auth-brand{font-size:24px;letter-spacing:2px}
-.auth-brand small{display:block;color:#6688ac;font-size:8px;letter-spacing:1.7px;margin-top:5px}
+.auth-wordmark{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:750;letter-spacing:2px}
+.auth-logo{width:51px;height:58px;flex-shrink:0}
+.auth-logo svg{width:100%;height:100%;display:block}
+.auth-wordmark-en{display:block;font-size:8px;letter-spacing:1.7px;font-weight:550;color:#6688ac;margin-top:5px}
+.brand-logo-mark{width:43px;height:43px;display:inline-flex;flex-shrink:0}
+.brand-logo-mark svg{width:100%;height:100%;display:block}
+.auth-mobile-break{display:none}
 .auth-intro-copy{margin-top:33px;position:relative;z-index:1}
 .auth-kicker{font-size:11px;letter-spacing:2.7px;color:#6e96bc;margin-bottom:15px;font-weight:650}
 .auth-intro h1{font-size:clamp(35px,3.4vw,55px);font-weight:800;letter-spacing:1px;line-height:1.32;color:#122951;margin:0}
@@ -58,8 +62,13 @@ a{color:inherit;text-decoration:none}
 .auth-landscape{display:block;width:calc(100% + 75px);height:285px;object-fit:cover;object-position:center 72%;margin:-22px -35px -7px;mix-blend-mode:multiply;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 10%,#000 88%,transparent);mask-composite:intersect}
 .auth-features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;position:relative}
 .auth-features>div{display:flex;align-items:center;gap:10px;padding:15px 12px;background:#ffffffae;border:1px solid #ffffffd9;border-radius:17px;box-shadow:0 6px 22px #6c97b908;backdrop-filter:blur(8px);font-size:13px;font-weight:650}
-.auth-features small{display:block;margin-top:6px;font-size:9px;line-height:1.4;color:#8491a7;font-weight:400}
-.auth-intro-caption{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:10px;color:#9aadc1}
+.auth-feature-icon{width:39px;height:43px;display:grid;place-items:center;border-radius:12px;color:#4385d4;background:#e3f4fb;flex-shrink:0}
+.auth-feature-icon.violet{color:#a76ceb;background:#f1e8ff}
+.auth-feature-icon.sky{color:#4b8ee4;background:#e7f1ff}
+.auth-features strong{display:block;font-size:13px;font-weight:650;white-space:nowrap}
+.auth-features small{display:block;margin-top:6px;font-size:9px;line-height:1.4;white-space:nowrap;color:#8491a7;font-weight:400}
+.auth-intro-caption{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:26px;font-size:10px;letter-spacing:1px;color:#9aadc1}
+.auth-intro-caption i{width:23px;height:4px;border-radius:5px;background:#5993ec;flex-shrink:0}
 .auth-main{width:100%;max-width:490px;justify-self:end;position:relative;z-index:1}
 .auth-panel{display:block}
 .auth-card{background:#ffffffed;border:1px solid #fff;border-radius:27px;padding:33px 35px 28px;box-shadow:0 20px 75px #6588bd13,0 2px 10px #acc2de08;width:100%}
@@ -74,8 +83,12 @@ a{color:inherit;text-decoration:none}
 .auth-form>label{display:block;font-size:12px;color:#5c6e8d;font-weight:550;margin:16px 0 9px}
 .auth-input{display:flex;align-items:center;min-width:0;min-height:51px;border:1px solid #e8edf7;border-radius:11px;background:#f6f8fc;transition:border-color .15s,box-shadow .15s}
 .auth-input:focus-within{border-color:#81adf7;box-shadow:0 0 0 3px #4285f313;background:#fff}
-.auth-input .auth-input-icon{margin-left:16px;color:#7287a6;font-size:15px;flex-shrink:0}
-.auth-input input{width:100%;min-width:0;height:49px;border:0;outline:none!important;background:transparent;padding:0 15px;color:#263b61;font-size:14px}
+.auth-input>svg{width:20px;height:20px;margin-left:16px;flex-shrink:0;stroke:#7287a6;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.auth-input input{width:100%;min-width:0;height:49px;border:0;outline:none!important;background:transparent;padding:0 15px;color:#263b61;font-size:14px;-webkit-text-fill-color:#263b61}
+.auth-input input:-webkit-autofill,.auth-input input:-webkit-autofill:hover,.auth-input input:-webkit-autofill:focus{border-radius:9px;-webkit-text-fill-color:#263b61;caret-color:#263b61;transition:background-color 9999s ease-out 0s}
+.auth-form-options>span{display:flex;align-items:center;gap:5px}
+.auth-account-note svg{flex-shrink:0}
+.auth-back svg{transform:rotate(180deg);flex-shrink:0}
 .auth-input input::placeholder{color:#9ca8bd;font-size:13px}
 .auth-password-toggle{display:grid;place-items:center;padding:0 14px;background:none;color:#8998b2;border-radius:8px;height:100%}
 .auth-form-options{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 22px;font-size:11px;color:#94a3b8}
@@ -104,12 +117,13 @@ a{color:inherit;text-decoration:none}
 .auth-back{display:flex;align-items:center;gap:4px;color:#6b85ae;background:none;font-size:11px;margin-bottom:21px;padding:0}
 .reset-page{display:flex;align-items:center;justify-content:center}
 .reset-page .auth-card{max-width:420px}
-.reset-page .brand-mark{margin-bottom:18px}
+.reset-page .brand-logo-mark{margin-bottom:18px;width:51px;height:58px}
 
 /* ============ 应用外壳 ============ */
 .app-shell{display:flex;min-height:100dvh}
 .nav-rail{width:82px;flex-shrink:0;background:var(--navy);color:#adc1cb;display:flex;align-items:center;flex-direction:column;position:sticky;top:0;height:100dvh;z-index:30}
-.rail-brand{min-height:70px;width:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:serif;font-size:26px;font-weight:bold;border-bottom:1px solid #ffffff12}
+.rail-brand{min-height:70px;width:100%;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #ffffff12}
+.rail-brand .brand-logo-mark{width:34px;height:39px}
 .rail-divider{height:1px;width:36px;background:#ffffff12;margin:14px 0}
 .rail-nav{display:flex;flex-direction:column;width:100%;gap:4px;padding:0 8px}
 .rail-nav button{color:#a9bfce;background:none;border-radius:9px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;letter-spacing:.5px;line-height:1.3}
@@ -178,7 +192,7 @@ form textarea{resize:vertical;line-height:1.6}
 .chat-sidebar{background:#fbfcfa;border-right:1px solid var(--border);display:flex;flex-direction:column;padding:18px 14px;min-height:0}
 .side-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .side-head .brand{font-size:16px}
-.side-head .brand-mark{width:34px;height:34px;font-size:17px}
+.side-head .brand-logo-mark{width:34px;height:39px}
 .new-chat{width:100%;min-height:40px;border-radius:9px;background:var(--teal);color:#fff;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px}
 .new-chat:hover:not(:disabled){background:var(--teal-dark)}
 .new-chat.header-new{width:auto;padding:0 14px;min-height:34px;font-size:12px}
@@ -206,7 +220,8 @@ form textarea{resize:vertical;line-height:1.6}
 .mobile-menu{display:none}
 .message-feed{flex:1;overflow:auto;padding:28px 22px;scroll-behavior:smooth}
 .welcome{max-width:640px;margin:6vh auto 0;text-align:center}
-.welcome-icon{width:58px;height:58px;margin:0 auto 20px;border-radius:16px;background:linear-gradient(135deg,#247d75,#397df0);color:#fff;font-family:serif;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px #247d752e}
+.welcome-icon{width:58px;height:58px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center}
+.welcome-icon .brand-logo-mark{width:51px;height:58px}
 .welcome .eyebrow{display:block;margin-bottom:12px}
 .welcome h1{font-size:30px;color:var(--navy);font-weight:650;letter-spacing:.5px}
 .welcome>p{color:#8a9690;font-size:13px;line-height:1.9;margin-top:12px}
@@ -342,7 +357,10 @@ dialog.confirm::backdrop{background:#142a3c66}
 @media(max-width:780px){
   .auth-page{grid-template-columns:1fr;padding:26px 22px 28px;gap:24px;align-content:start}
   .auth-intro{width:100%;max-width:520px;margin:auto;padding:0}
-  .auth-brand{font-size:20px}
+  .auth-wordmark{font-size:20px;gap:8px}
+  .auth-logo{width:39px;height:44px}
+  .auth-wordmark-en{font-size:7px}
+  .auth-mobile-break{display:inline}
   .auth-intro-copy{margin-top:20px}
   .auth-intro h1{font-size:31px;line-height:1.35}
   .auth-subtitle{font-size:12px;margin-top:10px;max-width:260px}
