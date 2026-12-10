@@ -44,6 +44,39 @@ CREATE TABLE users (
     CONSTRAINT users_reset_ck     CHECK (must_reset IN (0,1))
 ) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;
 
+-- 登录失败计数（限流）：FR-AUTH-01「同一来源窗口内失败次数超限返回 429」。
+-- **只记失败**；成功登录清零。键是「账号名 + 来源」——
+-- 只看账号名会让一个人锁死别人的账号，只看来源地址挡不住分布式猜测。
+CREATE TABLE login_attempts (
+    attempt_key    VARCHAR(160) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    username       VARCHAR(64) NOT NULL,
+    source_host    VARCHAR(128) NOT NULL,
+    failed_count   INT UNSIGNED NOT NULL DEFAULT 0,
+    first_failed_at DATETIME(6) NOT NULL,
+    last_failed_at  DATETIME(6) NOT NULL,
+    PRIMARY KEY (attempt_key),
+    INDEX login_attempts_user (username, last_failed_at),
+    CONSTRAINT login_attempts_count_ck CHECK (failed_count >= 0)
+) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;
+
+-- 一次性恢复令牌：FR-AUTH-03「管理员为指定账号签发一次性令牌」。
+-- 库里**只存令牌的 SHA-256 摘要**，明文只在签发响应里出现一次；
+-- ``used_at`` 非空即已用过——用过即废。
+CREATE TABLE recovery_tokens (
+    token_digest  CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+    user_id       VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    issued_by     VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    issued_at     DATETIME(6) NOT NULL,
+    expires_at    DATETIME(6) NOT NULL,
+    used_at       DATETIME(6),
+    CONSTRAINT recovery_user_fk   FOREIGN KEY (user_id) REFERENCES users(user_id),
+    CONSTRAINT recovery_issuer_fk FOREIGN KEY (issued_by) REFERENCES users(user_id),
+    CONSTRAINT recovery_expiry_ck CHECK (expires_at > issued_at),
+    CONSTRAINT recovery_used_ck   CHECK (used_at IS NULL OR used_at >= issued_at),
+    INDEX recovery_user (user_id),
+    INDEX recovery_expiry (expires_at)
+) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;
+
 CREATE TABLE sessions (
     session_digest CHAR(64) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
     user_id        VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
@@ -61,7 +94,7 @@ CREATE TABLE sessions (
 CREATE TABLE audit_log (
     audit_id      BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     occurred_at   DATETIME(6) NOT NULL,
-    actor_id      VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    actor_id      VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,
     actor_role    VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     action        VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
     object_kind   VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
@@ -98,8 +131,8 @@ CREATE TABLE documents (
     CONSTRAINT documents_bytes_ck  CHECK (byte_size > 0),
     CONSTRAINT documents_pages_ck  CHECK (page_count IS NULL OR page_count > 0),
     CONSTRAINT documents_sha_ck    CHECK (CHAR_LENGTH(sha256) = 64),
-    CONSTRAINT documents_kind_ck   CHECK (document_kind IN ('report','public_notice','procedure','vendor_bulletin')),
-    CONSTRAINT documents_source_ck CHECK (source_kind IN ('internal_case','public_notice','procedure','vendor_bulletin','general'))
+    CONSTRAINT documents_kind_ck   CHECK (document_kind IN ('report','public_case','procedure','vendor')),
+    CONSTRAINT documents_source_ck CHECK (source_kind IN ('internal_case','public_case','procedure','vendor','general'))
 ) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;
 
 CREATE TABLE jobs (
@@ -167,10 +200,12 @@ CREATE TABLE idempotency_keys (
 
 -- 字典表：节点/关系类型来自 data/schema/graph_schema.v2.0.json，
 -- 由 init-db 从配置灌入。核心代码不硬编码枚举。
+-- label 是**中文标签**（如「杆塔」「母线」），因此必须用 utf8mb4；
+-- node_type / layer / relation_type 是 ASCII 标识，保持 ascii_bin。
 CREATE TABLE schema_node_types (
     node_type  VARCHAR(48) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
     layer      VARCHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
-    label      VARCHAR(48) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    label      VARCHAR(48) NOT NULL,
     enabled    TINYINT UNSIGNED NOT NULL DEFAULT 1,
     CONSTRAINT schema_node_enabled_ck CHECK (enabled IN (0,1))
 ) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;
@@ -203,13 +238,16 @@ CREATE TABLE release_artifacts (
     manifest_json JSON NOT NULL,
     PRIMARY KEY (release_id, artifact_kind),
     CONSTRAINT artifacts_kind_ck  CHECK (artifact_kind IN ('GRAPH','LEXICAL','VECTOR')),
-    CONSTRAINT artifacts_state_ck CHECK (state IN ('BUILDING','READY','FAILED')),
+    CONSTRAINT artifacts_state_ck CHECK (state IN ('BUILDING','READY','FAILED','SKIPPED')),
     CONSTRAINT artifacts_manifest_ck CHECK (JSON_TYPE(manifest_json)='OBJECT')
 ) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;
 
 CREATE TABLE runtime_state (
     singleton_id     TINYINT UNSIGNED PRIMARY KEY,
-    active_release_id VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    -- **可以为空**：库里还没有任何活动代时就是 NULL。
+    -- 这行单例必须在建库时就插好（init-db 会插），否则
+    -- 「切换活动代」的 UPDATE 会匹配不到任何行而**静默无效**。
+    active_release_id VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,
     updated_at       DATETIME(6) NOT NULL,
     CONSTRAINT runtime_singleton_ck CHECK (singleton_id = 1)
 ) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;
@@ -280,8 +318,8 @@ CREATE TABLE release_chunks (
     INDEX release_chunks_source (release_id, source_kind),
     INDEX release_chunks_event (release_id, event_id),
     CONSTRAINT chunks_kind_ck    CHECK (unit_kind IN ('ORIGINAL','CANONICAL','PROCEDURE_CLAUSE','SUMMARY')),
-    CONSTRAINT chunks_source_ck CHECK (source_kind IN ('internal_case','public_notice','procedure','vendor_bulletin','general')),
-    CONSTRAINT chunks_evidence_ck CHECK (evidence_level IN ('internal_case','public_notice','procedure','vendor_bulletin','mechanism_only')),
+    CONSTRAINT chunks_source_ck CHECK (source_kind IN ('internal_case','public_case','procedure','vendor','general')),
+    CONSTRAINT chunks_evidence_ck CHECK (evidence_level IN ('internal_case','public_case','procedure','vendor','general')),
     CONSTRAINT chunks_content_ck CHECK (CHAR_LENGTH(TRIM(content)) > 0),
     CONSTRAINT chunks_dependencies_ck CHECK (JSON_TYPE(dependencies_json)='ARRAY')
 ) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_bin;
@@ -394,7 +432,7 @@ CREATE TABLE diagnosis_reports (
 -- =====================================================================
 
 ALTER TABLE sessions ADD CONSTRAINT sessions_user_fk FOREIGN KEY (user_id) REFERENCES users(user_id);
-ALTER TABLE audit_log ADD CONSTRAINT audit_actor_fk FOREIGN KEY (actor_id) REFERENCES users(user_id);
+-- audit_log.actor_id 不设外键：失败登录等匿名事件也需可审计（见 migrations/2026-12-10-audit-actor-nullable.sql）。
 ALTER TABLE documents ADD CONSTRAINT documents_actor_fk FOREIGN KEY (uploaded_by) REFERENCES users(user_id),
     ADD CONSTRAINT documents_job_fk FOREIGN KEY (current_job_id) REFERENCES jobs(job_id),
     ADD CONSTRAINT documents_release_fk FOREIGN KEY (published_release_id) REFERENCES knowledge_releases(release_id);
@@ -502,7 +540,8 @@ BEGIN
         SELECT state INTO v_vector FROM release_artifacts
          WHERE release_id = NEW.release_id AND artifact_kind = 'VECTOR' FOR SHARE;
         IF v_graph IS NULL OR v_lexical IS NULL OR v_vector IS NULL
-           OR v_graph <> 'READY' OR v_lexical <> 'READY' OR v_vector <> 'READY' THEN
+           OR v_graph <> 'READY' OR v_lexical <> 'READY'
+           OR (v_vector <> 'READY' AND v_vector <> 'SKIPPED') THEN
             SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='all three artifacts must be READY';
         END IF;
         SELECT n.node_id INTO v_bad FROM release_entity_guards g
@@ -531,20 +570,33 @@ BEGIN
       INTO v_state, v_base, v_job, v_attempt
       FROM knowledge_releases WHERE release_id = NEW.active_release_id FOR SHARE;
     IF NEW.singleton_id <> OLD.singleton_id OR v_state IS NULL OR v_state <> 'READY'
-       OR NOT (BINARY v_base <=> BINARY OLD.active_release_id) OR v_job IS NULL THEN
+       OR NOT (BINARY v_base <=> BINARY OLD.active_release_id) THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='active release compare-and-swap failed';
     END IF;
-    SELECT status, phase, lease_token, lease_expires_at
-      INTO v_job_status, v_phase, v_token, v_expires
-      FROM jobs WHERE job_id = v_job FOR UPDATE;
-    IF v_job_status IS NULL OR v_job_status <> 'RUNNING' OR v_phase <> 'PUBLISH'
-       OR v_token IS NULL OR NOT (BINARY v_token <=> BINARY v_attempt)
-       OR v_expires IS NULL OR v_expires <= UTC_TIMESTAMP(6) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='activation attempt lost its worker lease';
+    IF v_job IS NULL THEN
+        -- **根引导代**（没有前一代）可以没有任务：此时根本没有「旧代」可被覆盖，
+        -- 也就没有僵尸 worker 可防。库里第一个活动代只能这样产生。
+        -- 一旦已经有过活动代，每次切换都**必须**持有有效的 worker 租约。
+        IF OLD.active_release_id IS NOT NULL THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='active release switch requires a live worker lease';
+        END IF;
+    ELSE
+        SELECT status, phase, lease_token, lease_expires_at
+          INTO v_job_status, v_phase, v_token, v_expires
+          FROM jobs WHERE job_id = v_job FOR UPDATE;
+        IF v_job_status IS NULL OR v_job_status <> 'RUNNING' OR v_phase <> 'PUBLISH'
+           OR v_token IS NULL OR NOT (BINARY v_token <=> BINARY v_attempt)
+           OR v_expires IS NULL OR v_expires <= UTC_TIMESTAMP(6) THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='activation attempt lost its worker lease';
+        END IF;
     END IF;
 END$$
 
 DELIMITER ;
+
+-- 运行时指针的单例行：建库时就要存在，否则激活时的 UPDATE 会静默匹配不到行。
+INSERT INTO runtime_state (singleton_id, active_release_id, updated_at)
+VALUES (1, NULL, UTC_TIMESTAMP(6));
 
 -- 初始化时的字典灌入（由 init-db 从 data/schema/graph_schema.v2.0.json 读取后执行，
 -- 不是本文件的一部分）：

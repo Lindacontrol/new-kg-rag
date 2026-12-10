@@ -23,6 +23,8 @@ SCHEMA_FILE = PROJECT_ROOT / "database" / "mysql" / "schema.sql"
 # 本项目建表清单。init-db 逐一检查，存在即拒绝执行（不删不改）。
 PROJECT_TABLES: tuple[str, ...] = (
     "users",
+    "login_attempts",
+    "recovery_tokens",
     "sessions",
     "audit_log",
     "documents",
@@ -129,15 +131,21 @@ def existing_project_tables(engine: Engine, database: str) -> list[str]:
 
 @contextmanager
 def session_scope(engine: Engine) -> Iterator:
-    """显式事务边界；异常回滚。"""
+    """显式事务边界；异常回滚。
+
+    服务层可能在请求中途独立提交（例如失败态必须保留），此时原来的事务
+    已经结束：提交/回滚只对仍然活动的事务执行，避免「transaction inactive」。
+    """
 
     connection = engine.connect()
     transaction = connection.begin()
     try:
         yield connection
-        transaction.commit()
+        if transaction.is_active:
+            transaction.commit()
     except Exception:
-        transaction.rollback()
+        if transaction.is_active:
+            transaction.rollback()
         raise
     finally:
         connection.close()

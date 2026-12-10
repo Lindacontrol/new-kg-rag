@@ -80,6 +80,10 @@ class Settings(BaseSettings):
     vision_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
     vision_timeout_seconds: float = Field(default=25, gt=0, le=120)
 
+    image_max_count: int = Field(default=4, ge=1, le=16)
+    image_max_bytes: int = Field(default=10 * 1024 * 1024, ge=1024, le=50 * 1024 * 1024)
+    qa_context_max_chars: int = Field(default=24000, ge=2000, le=120000)
+
     # ---- 文档与抽取 ----
     upload_max_bytes: int = Field(default=50 * 1024 * 1024, ge=1024, le=200 * 1024 * 1024)
     upload_max_pages: int = Field(default=200, ge=1, le=1000)
@@ -240,6 +244,14 @@ class Settings(BaseSettings):
             self.embedding_base_url
             and self.embedding_model
             and self.embedding_api_key.get_secret_value()
+        )
+
+    @property
+    def vision_configured(self) -> bool:
+        return bool(
+            self.vision_base_url
+            and self.vision_model
+            and self.vision_api_key.get_secret_value()
         )
 
 

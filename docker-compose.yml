@@ -1,0 +1,66 @@
+# 知线 · 一键启动（容器化备选方案）
+#
+# 用法（仓库根目录）：
+#   docker compose --env-file backend/.env up -d --build
+#   docker compose down
+#
+# 脚本方案（本机服务，默认）见 scripts/dev.ps1。
+# 密钥一律取自 backend/.env，不写在本文件里；backend/.env 不入版本库。
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-grid_insight}
+      MYSQL_USER: ${MYSQL_USERNAME:-grid_insight}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?backend/.env 中必须设置 MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?backend/.env 中必须设置 MYSQL_ROOT_PASSWORD}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_bin"]
+    ports: ["3306:3306"]
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/mysql/bootstrap.sql:/docker-entrypoint-initdb.d/00-bootstrap.sql:ro
+      - ./database/mysql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  neo4j:
+    image: neo4j:5.25
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?backend/.env 中必须设置 NEO4J_PASSWORD}
+    ports: ["7474:7474", "7687:7687"]
+    volumes:
+      - neo4j-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:7474 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: backend/.env
+    environment:
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      NEO4J_URI: bolt://neo4j:7687
+      ALLOWED_ORIGINS: '["http://localhost:5173","http://localhost:8080"]'
+    depends_on:
+      mysql: {condition: service_healthy}
+      neo4j: {condition: service_healthy}
+    ports: ["8000:8000"]
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on: [backend]
+    ports: ["8080:80"]
+
+volumes:
+  mysql-data:
+  neo4j-data:

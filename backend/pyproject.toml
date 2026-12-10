@@ -18,6 +18,10 @@ dependencies = [
     "argon2-cffi>=23.1",
     "python-multipart>=0.0.9",
     "python-dotenv>=1.0",
+    "pypdf>=4.2",
+    "pillow>=10.4",
+    # 报告导出 PDF（中文用内置 CID 字体，不依赖外部字体文件）
+    "reportlab>=4.0",
 ]
 
 [project.optional-dependencies]
@@ -49,7 +53,8 @@ package-dir = { "" = "." }
 [tool.setuptools.packages.find]
 include = ["app*"]
 
-[tool.pytest.ini_options]
-testpaths = ["backend/tests"]
-pythonpath = ["backend"]
-addopts = "-q --basetemp=runtime/pytest-tmp"
+# pytest 配置已移到**仓库根目录的 pytest.ini**。
+# 放在这里会让人从仓库根和 backend/ 两个目录跑出不同的结果
+# （testpaths 与 --basetemp 都是相对当前工作目录解析的），
+# 而「clone 下来 pytest 直接失败」是最不该发生的事。
+# 根目录的 pytest.ini 对两个工作目录都成立。
