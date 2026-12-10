@@ -3,7 +3,7 @@
   "dataset_id": "qa-regression-v1",
   "task": "knowledge_qa",
   "usage": "regression",
-  "note": "题目与期望状态继承旧项目 312 题基线；检索目标由旧知识代单元 ID 改绑为文档 ID，因此与知识代编号无关。target_document_ids 取「事件组文档 ∪ 证据集事实所属案例」，覆盖跨案例对比题所需的全部文档。本集只判定「该答的答上来 / 不该答的如实说材料不足」，不含专家金标，不构成独立评测集。",
+  "note": "题目与期望状态继承旧项目 312 题基线；检索目标由旧知识代单元 ID 改绑为文档 ID，因此与知识代编号无关。target_document_ids 取「事件组文档 ∪ 证据集事实所属案例」，覆盖跨案例对比题所需的全部文档。answer_basis 记录「回答依据情形」：material_absent=材料不在库、fact_unknown=材料在库但该事实未知（命中也必须拒答）、fact_supported=材料在库且事实有值。本集只判定「该答的答上来 / 不该答的如实说材料不足」，不含专家金标，不构成独立评测集。",
   "source": {
     "dataset": "knowledge-qa.review.v14",
     "path": "E:\\kg-rag\\experiments\\datasets\\knowledge-qa.review.v14.json",
@@ -20,7 +20,9 @@
     "answerable": 224,
     "insufficient_information": 88,
     "legacy_unit_ids": 43,
-    "binding_notes": 6
+    "binding_notes": 6,
+    "answer_basis_fact_supported": 224,
+    "answer_basis_fact_unknown": 88
   },
   "binding_notes": [
     {
@@ -592,6 +594,7 @@
       "target_document_ids": [
         "R01"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -613,6 +616,7 @@
       "target_document_ids": [
         "R01"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -634,6 +638,7 @@
       "target_document_ids": [
         "R04"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -655,6 +660,7 @@
       "target_document_ids": [
         "R04"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -676,6 +682,7 @@
       "target_document_ids": [
         "R05"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -697,6 +704,7 @@
       "target_document_ids": [
         "R05"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -718,6 +726,7 @@
       "target_document_ids": [
         "R06"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -739,6 +748,7 @@
       "target_document_ids": [
         "R06"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -760,6 +770,7 @@
       "target_document_ids": [
         "R10"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -781,6 +792,7 @@
       "target_document_ids": [
         "R10"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -803,6 +815,7 @@
         "R05",
         "R06"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -825,6 +838,7 @@
       "target_document_ids": [
         "R05"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -844,6 +858,7 @@
       "target_document_ids": [
         "R02"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -865,6 +880,7 @@
       "target_document_ids": [
         "R02"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -886,6 +902,7 @@
       "target_document_ids": [
         "R02"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -907,6 +924,7 @@
       "target_document_ids": [
         "R02"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -928,6 +946,7 @@
       "target_document_ids": [
         "R02"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -949,6 +968,7 @@
       "target_document_ids": [
         "R07"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -970,6 +990,7 @@
       "target_document_ids": [
         "R07"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -991,6 +1012,7 @@
       "target_document_ids": [
         "R07"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1012,6 +1034,7 @@
       "target_document_ids": [
         "R07"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1033,6 +1056,7 @@
       "target_document_ids": [
         "R07"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1054,6 +1078,7 @@
       "target_document_ids": [
         "R08"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1075,6 +1100,7 @@
       "target_document_ids": [
         "R08"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1096,6 +1122,7 @@
       "target_document_ids": [
         "R08"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1117,6 +1144,7 @@
       "target_document_ids": [
         "R08"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1138,6 +1166,7 @@
       "target_document_ids": [
         "R08"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1159,6 +1188,7 @@
       "target_document_ids": [
         "R09"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1180,6 +1210,7 @@
       "target_document_ids": [
         "R09"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1201,6 +1232,7 @@
       "target_document_ids": [
         "R09"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1222,6 +1254,7 @@
       "target_document_ids": [
         "R09"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1243,6 +1276,7 @@
       "target_document_ids": [
         "R09"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1264,6 +1298,7 @@
       "target_document_ids": [
         "R11"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1285,6 +1320,7 @@
       "target_document_ids": [
         "R11"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1306,6 +1342,7 @@
       "target_document_ids": [
         "R11"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -1327,6 +1364,7 @@
       "target_document_ids": [
         "R11"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1348,6 +1386,7 @@
       "target_document_ids": [
         "R11"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1369,6 +1408,7 @@
       "target_document_ids": [
         "R12"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1390,6 +1430,7 @@
       "target_document_ids": [
         "R12"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1411,6 +1452,7 @@
       "target_document_ids": [
         "R12"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1432,6 +1474,7 @@
       "target_document_ids": [
         "R12"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1453,6 +1496,7 @@
       "target_document_ids": [
         "R12"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1474,6 +1518,7 @@
       "target_document_ids": [
         "R13"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1495,6 +1540,7 @@
       "target_document_ids": [
         "R13"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1516,6 +1562,7 @@
       "target_document_ids": [
         "R13"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1537,6 +1584,7 @@
       "target_document_ids": [
         "R13"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1558,6 +1606,7 @@
       "target_document_ids": [
         "R13"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1580,6 +1629,7 @@
         "R08",
         "R12"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1603,6 +1653,7 @@
         "R02",
         "R09"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1626,6 +1677,7 @@
         "R11",
         "R13"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1649,6 +1701,7 @@
         "R07",
         "R08"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1672,6 +1725,7 @@
         "R07",
         "R10"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1694,6 +1748,7 @@
       "target_document_ids": [
         "R08"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1715,6 +1770,7 @@
       "target_document_ids": [
         "R09"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1736,6 +1792,7 @@
       "target_document_ids": [
         "R08"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -1755,6 +1812,7 @@
       "target_document_ids": [
         "R07"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -1774,6 +1832,7 @@
       "target_document_ids": [
         "R11"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -1793,6 +1852,7 @@
       "target_document_ids": [
         "R09"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -1812,6 +1872,7 @@
       "target_document_ids": [
         "R13"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -1831,6 +1892,7 @@
       "target_document_ids": [
         "R80101"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1852,6 +1914,7 @@
       "target_document_ids": [
         "R80101"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1873,6 +1936,7 @@
       "target_document_ids": [
         "R80101"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1894,6 +1958,7 @@
       "target_document_ids": [
         "R80101"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1915,6 +1980,7 @@
       "target_document_ids": [
         "R80101"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -1936,6 +2002,7 @@
       "target_document_ids": [
         "R80102"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1957,6 +2024,7 @@
       "target_document_ids": [
         "R80102"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1978,6 +2046,7 @@
       "target_document_ids": [
         "R80102"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -1999,6 +2068,7 @@
       "target_document_ids": [
         "R80102"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2020,6 +2090,7 @@
       "target_document_ids": [
         "R80102"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -2041,6 +2112,7 @@
       "target_document_ids": [
         "R80103"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2062,6 +2134,7 @@
       "target_document_ids": [
         "R80103"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2083,6 +2156,7 @@
       "target_document_ids": [
         "R80103"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2104,6 +2178,7 @@
       "target_document_ids": [
         "R80103"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -2125,6 +2200,7 @@
       "target_document_ids": [
         "R80103"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -2146,6 +2222,7 @@
       "target_document_ids": [
         "R80104"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2167,6 +2244,7 @@
       "target_document_ids": [
         "R80104"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2188,6 +2266,7 @@
       "target_document_ids": [
         "R80104"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2209,6 +2288,7 @@
       "target_document_ids": [
         "R80104"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2230,6 +2310,7 @@
       "target_document_ids": [
         "R80104"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -2251,6 +2332,7 @@
       "target_document_ids": [
         "R80105"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2272,6 +2354,7 @@
       "target_document_ids": [
         "R80105"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2293,6 +2376,7 @@
       "target_document_ids": [
         "R80105"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2314,6 +2398,7 @@
       "target_document_ids": [
         "R80105"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -2333,6 +2418,7 @@
       "target_document_ids": [
         "R80105"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -2355,6 +2441,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2377,6 +2464,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2399,6 +2487,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2421,6 +2510,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2443,6 +2533,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2465,6 +2556,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -2487,6 +2579,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -2509,6 +2602,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2531,6 +2625,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2553,6 +2648,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2575,6 +2671,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2597,6 +2694,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2619,6 +2717,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -2641,6 +2740,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -2662,6 +2762,7 @@
       "target_document_ids": [
         "R80203"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2683,6 +2784,7 @@
       "target_document_ids": [
         "R80203"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2704,6 +2806,7 @@
       "target_document_ids": [
         "R80203"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2725,6 +2828,7 @@
       "target_document_ids": [
         "R80203"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2746,6 +2850,7 @@
       "target_document_ids": [
         "R80203"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -2767,6 +2872,7 @@
       "target_document_ids": [
         "R80203"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -2788,6 +2894,7 @@
       "target_document_ids": [
         "R80203"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -2809,6 +2916,7 @@
       "target_document_ids": [
         "R80204"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -2830,6 +2938,7 @@
       "target_document_ids": [
         "R80204"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2851,6 +2960,7 @@
       "target_document_ids": [
         "R80204"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2872,6 +2982,7 @@
       "target_document_ids": [
         "R80204"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2893,6 +3004,7 @@
       "target_document_ids": [
         "R80204"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2914,6 +3026,7 @@
       "target_document_ids": [
         "R80204"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -2935,6 +3048,7 @@
       "target_document_ids": [
         "R80204"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -2956,6 +3070,7 @@
       "target_document_ids": [
         "R80205"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2977,6 +3092,7 @@
       "target_document_ids": [
         "R80205"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -2998,6 +3114,7 @@
       "target_document_ids": [
         "R80205"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3019,6 +3136,7 @@
       "target_document_ids": [
         "R80205"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -3040,6 +3158,7 @@
       "target_document_ids": [
         "R80205"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -3061,6 +3180,7 @@
       "target_document_ids": [
         "R80205"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3082,6 +3202,7 @@
       "target_document_ids": [
         "R80205"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3103,6 +3224,7 @@
       "target_document_ids": [
         "R80301"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3124,6 +3246,7 @@
       "target_document_ids": [
         "R80301"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -3145,6 +3268,7 @@
       "target_document_ids": [
         "R80301"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -3166,6 +3290,7 @@
       "target_document_ids": [
         "R80301"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -3187,6 +3312,7 @@
       "target_document_ids": [
         "R80301"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3208,6 +3334,7 @@
       "target_document_ids": [
         "R80301"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3229,6 +3356,7 @@
       "target_document_ids": [
         "R80301"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -3250,6 +3378,7 @@
       "target_document_ids": [
         "R80301"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3271,6 +3400,7 @@
       "target_document_ids": [
         "R80301"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3292,6 +3422,7 @@
       "target_document_ids": [
         "R80301"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3314,6 +3445,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3336,6 +3468,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3358,6 +3491,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3380,6 +3514,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3402,6 +3537,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3425,6 +3561,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3448,6 +3585,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3470,6 +3608,7 @@
         "R80201",
         "R80202"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -3491,6 +3630,7 @@
       "target_document_ids": [
         "R80203"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -3512,6 +3652,7 @@
       "target_document_ids": [
         "R80203"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3533,6 +3674,7 @@
       "target_document_ids": [
         "R80203"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3554,6 +3696,7 @@
       "target_document_ids": [
         "R80203"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -3575,6 +3718,7 @@
       "target_document_ids": [
         "R80204"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3596,6 +3740,7 @@
       "target_document_ids": [
         "R80204"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -3617,6 +3762,7 @@
       "target_document_ids": [
         "R80204"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3638,6 +3784,7 @@
       "target_document_ids": [
         "R80204"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -3659,6 +3806,7 @@
       "target_document_ids": [
         "R80205"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3680,6 +3828,7 @@
       "target_document_ids": [
         "R80205"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -3701,6 +3850,7 @@
       "target_document_ids": [
         "R80205"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3723,6 +3873,7 @@
       "target_document_ids": [
         "R80205"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -3745,6 +3896,7 @@
       "target_document_ids": [
         "R80401"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3766,6 +3918,7 @@
       "target_document_ids": [
         "R80401"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3787,6 +3940,7 @@
       "target_document_ids": [
         "R80401"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3808,6 +3962,7 @@
       "target_document_ids": [
         "R80401"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3829,6 +3984,7 @@
       "target_document_ids": [
         "R80401"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3850,6 +4006,7 @@
       "target_document_ids": [
         "R80401"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -3871,6 +4028,7 @@
       "target_document_ids": [
         "R80401"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3892,6 +4050,7 @@
       "target_document_ids": [
         "R80401"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3913,6 +4072,7 @@
       "target_document_ids": [
         "R80402"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -3934,6 +4094,7 @@
       "target_document_ids": [
         "R80402"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3955,6 +4116,7 @@
       "target_document_ids": [
         "R80402"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -3976,6 +4138,7 @@
       "target_document_ids": [
         "R80402"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -3997,6 +4160,7 @@
       "target_document_ids": [
         "R80402"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4018,6 +4182,7 @@
       "target_document_ids": [
         "R80402"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4039,6 +4204,7 @@
       "target_document_ids": [
         "R80402"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4060,6 +4226,7 @@
       "target_document_ids": [
         "R80402"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -4081,6 +4248,7 @@
       "target_document_ids": [
         "R80403"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -4102,6 +4270,7 @@
       "target_document_ids": [
         "R80403"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4123,6 +4292,7 @@
       "target_document_ids": [
         "R80403"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4144,6 +4314,7 @@
       "target_document_ids": [
         "R80403"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4165,6 +4336,7 @@
       "target_document_ids": [
         "R80403"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -4186,6 +4358,7 @@
       "target_document_ids": [
         "R80403"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4207,6 +4380,7 @@
       "target_document_ids": [
         "R80403"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4228,6 +4402,7 @@
       "target_document_ids": [
         "R80403"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4249,6 +4424,7 @@
       "target_document_ids": [
         "R80501"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4270,6 +4446,7 @@
       "target_document_ids": [
         "R80501"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -4291,6 +4468,7 @@
       "target_document_ids": [
         "R80501"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4312,6 +4490,7 @@
       "target_document_ids": [
         "R80501"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -4333,6 +4512,7 @@
       "target_document_ids": [
         "R80501"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4354,6 +4534,7 @@
       "target_document_ids": [
         "R80501"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4375,6 +4556,7 @@
       "target_document_ids": [
         "R80501"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4396,6 +4578,7 @@
       "target_document_ids": [
         "R80501"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -4417,6 +4600,7 @@
       "target_document_ids": [
         "R80502"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4438,6 +4622,7 @@
       "target_document_ids": [
         "R80502"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -4459,6 +4644,7 @@
       "target_document_ids": [
         "R80502"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4480,6 +4666,7 @@
       "target_document_ids": [
         "R80502"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4501,6 +4688,7 @@
       "target_document_ids": [
         "R80502"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4522,6 +4710,7 @@
       "target_document_ids": [
         "R80502"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -4543,6 +4732,7 @@
       "target_document_ids": [
         "R80502"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4564,6 +4754,7 @@
       "target_document_ids": [
         "R80502"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -4585,6 +4776,7 @@
       "target_document_ids": [
         "R80601"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4606,6 +4798,7 @@
       "target_document_ids": [
         "R80601"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4627,6 +4820,7 @@
       "target_document_ids": [
         "R80601"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -4648,6 +4842,7 @@
       "target_document_ids": [
         "R80601"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4669,6 +4864,7 @@
       "target_document_ids": [
         "R80601"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4690,6 +4886,7 @@
       "target_document_ids": [
         "R80601"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4711,6 +4908,7 @@
       "target_document_ids": [
         "R80601"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4732,6 +4930,7 @@
       "target_document_ids": [
         "R80601"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4753,6 +4952,7 @@
       "target_document_ids": [
         "R80601"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4774,6 +4974,7 @@
       "target_document_ids": [
         "R80601"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -4795,6 +4996,7 @@
       "target_document_ids": [
         "R80601"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4816,6 +5018,7 @@
       "target_document_ids": [
         "R80601"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4837,6 +5040,7 @@
       "target_document_ids": [
         "R80701"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4858,6 +5062,7 @@
       "target_document_ids": [
         "R80701"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4879,6 +5084,7 @@
       "target_document_ids": [
         "R80701"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4900,6 +5106,7 @@
       "target_document_ids": [
         "R80701"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -4921,6 +5128,7 @@
       "target_document_ids": [
         "R80701"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -4942,6 +5150,7 @@
       "target_document_ids": [
         "R80701"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -4963,6 +5172,7 @@
       "target_document_ids": [
         "R80701"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -4984,6 +5194,7 @@
       "target_document_ids": [
         "R80701"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -5005,6 +5216,7 @@
       "target_document_ids": [
         "R80601"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5026,6 +5238,7 @@
       "target_document_ids": [
         "R80601"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -5047,6 +5260,7 @@
       "target_document_ids": [
         "R80601"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -5068,6 +5282,7 @@
       "target_document_ids": [
         "R80601"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5089,6 +5304,7 @@
       "target_document_ids": [
         "R80901"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5110,6 +5326,7 @@
       "target_document_ids": [
         "R80901"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5131,6 +5348,7 @@
       "target_document_ids": [
         "R80901"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5152,6 +5370,7 @@
       "target_document_ids": [
         "R80901"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5173,6 +5392,7 @@
       "target_document_ids": [
         "R80901"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5194,6 +5414,7 @@
       "target_document_ids": [
         "R80901"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5215,6 +5436,7 @@
       "target_document_ids": [
         "R80901"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5236,6 +5458,7 @@
       "target_document_ids": [
         "R80901"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5257,6 +5480,7 @@
       "target_document_ids": [
         "R80901"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5278,6 +5502,7 @@
       "target_document_ids": [
         "R80901"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5299,6 +5524,7 @@
       "target_document_ids": [
         "R80901"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -5320,6 +5546,7 @@
       "target_document_ids": [
         "R80901"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -5341,6 +5568,7 @@
       "target_document_ids": [
         "R81101"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5362,6 +5590,7 @@
       "target_document_ids": [
         "R81101"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5383,6 +5612,7 @@
       "target_document_ids": [
         "R81101"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -5404,6 +5634,7 @@
       "target_document_ids": [
         "R81101"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5425,6 +5656,7 @@
       "target_document_ids": [
         "R81101"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5446,6 +5678,7 @@
       "target_document_ids": [
         "R81101"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5467,6 +5700,7 @@
       "target_document_ids": [
         "R81101"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5488,6 +5722,7 @@
       "target_document_ids": [
         "R81101"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5509,6 +5744,7 @@
       "target_document_ids": [
         "R81101"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5530,6 +5766,7 @@
       "target_document_ids": [
         "R81101"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5551,6 +5788,7 @@
       "target_document_ids": [
         "R81101"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5572,6 +5810,7 @@
       "target_document_ids": [
         "R81101"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -5593,6 +5832,7 @@
       "target_document_ids": [
         "R81401"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5614,6 +5854,7 @@
       "target_document_ids": [
         "R81401"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5635,6 +5876,7 @@
       "target_document_ids": [
         "R81401"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5656,6 +5898,7 @@
       "target_document_ids": [
         "R81401"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5677,6 +5920,7 @@
       "target_document_ids": [
         "R81401"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5698,6 +5942,7 @@
       "target_document_ids": [
         "R81401"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5719,6 +5964,7 @@
       "target_document_ids": [
         "R81401"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5740,6 +5986,7 @@
       "target_document_ids": [
         "R81401"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -5761,6 +6008,7 @@
       "target_document_ids": [
         "R81401"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5782,6 +6030,7 @@
       "target_document_ids": [
         "R81401"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -5803,6 +6052,7 @@
       "target_document_ids": [
         "R81401"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5824,6 +6074,7 @@
       "target_document_ids": [
         "R81401"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -5845,6 +6096,7 @@
       "target_document_ids": [
         "R81701"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5866,6 +6118,7 @@
       "target_document_ids": [
         "R81701"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5887,6 +6140,7 @@
       "target_document_ids": [
         "R81701"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -5908,6 +6162,7 @@
       "target_document_ids": [
         "R81701"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -5929,6 +6184,7 @@
       "target_document_ids": [
         "R81701"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5950,6 +6206,7 @@
       "target_document_ids": [
         "R81701"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5972,6 +6229,7 @@
       "target_document_ids": [
         "R81702"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -5993,6 +6251,7 @@
       "target_document_ids": [
         "R81702"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6014,6 +6273,7 @@
       "target_document_ids": [
         "R81702"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6035,6 +6295,7 @@
       "target_document_ids": [
         "R81702"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -6056,6 +6317,7 @@
       "target_document_ids": [
         "R81702"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -6077,6 +6339,7 @@
       "target_document_ids": [
         "R81702"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6098,6 +6361,7 @@
       "target_document_ids": [
         "R81703"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6119,6 +6383,7 @@
       "target_document_ids": [
         "R81703"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -6140,6 +6405,7 @@
       "target_document_ids": [
         "R81703"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6161,6 +6427,7 @@
       "target_document_ids": [
         "R81703"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -6182,6 +6449,7 @@
       "target_document_ids": [
         "R81703"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6203,6 +6471,7 @@
       "target_document_ids": [
         "R81703"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -6224,6 +6493,7 @@
       "target_document_ids": [
         "R81704"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6245,6 +6515,7 @@
       "target_document_ids": [
         "R81704"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6266,6 +6537,7 @@
       "target_document_ids": [
         "R81704"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6287,6 +6559,7 @@
       "target_document_ids": [
         "R81704"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -6308,6 +6581,7 @@
       "target_document_ids": [
         "R81704"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -6329,6 +6603,7 @@
       "target_document_ids": [
         "R81704"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6350,6 +6625,7 @@
       "target_document_ids": [
         "R81705"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6371,6 +6647,7 @@
       "target_document_ids": [
         "R81705"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6392,6 +6669,7 @@
       "target_document_ids": [
         "R81705"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6413,6 +6691,7 @@
       "target_document_ids": [
         "R81705"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -6434,6 +6713,7 @@
       "target_document_ids": [
         "R81705"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -6455,6 +6735,7 @@
       "target_document_ids": [
         "R81705"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6476,6 +6757,7 @@
       "target_document_ids": [
         "R81706"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6497,6 +6779,7 @@
       "target_document_ids": [
         "R81706"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6518,6 +6801,7 @@
       "target_document_ids": [
         "R81706"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6539,6 +6823,7 @@
       "target_document_ids": [
         "R81706"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6560,6 +6845,7 @@
       "target_document_ids": [
         "R81706"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6581,6 +6867,7 @@
       "target_document_ids": [
         "R81706"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6602,6 +6889,7 @@
       "target_document_ids": [
         "R81707"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6623,6 +6911,7 @@
       "target_document_ids": [
         "R81707"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -6644,6 +6933,7 @@
       "target_document_ids": [
         "R81707"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6665,6 +6955,7 @@
       "target_document_ids": [
         "R81707"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6686,6 +6977,7 @@
       "target_document_ids": [
         "R81707"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6707,6 +6999,7 @@
       "target_document_ids": [
         "R81707"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -6728,6 +7021,7 @@
       "target_document_ids": [
         "R81801"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6749,6 +7043,7 @@
       "target_document_ids": [
         "R81801"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6770,6 +7065,7 @@
       "target_document_ids": [
         "R81801"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -6791,6 +7087,7 @@
       "target_document_ids": [
         "R81801"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -6812,6 +7109,7 @@
       "target_document_ids": [
         "R81801"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -6833,6 +7131,7 @@
       "target_document_ids": [
         "R81801"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6854,6 +7153,7 @@
       "target_document_ids": [
         "R81802"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6875,6 +7175,7 @@
       "target_document_ids": [
         "R81802"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6896,6 +7197,7 @@
       "target_document_ids": [
         "R81802"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -6917,6 +7219,7 @@
       "target_document_ids": [
         "R81802"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -6938,6 +7241,7 @@
       "target_document_ids": [
         "R81802"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -6959,6 +7263,7 @@
       "target_document_ids": [
         "R81802"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -6980,6 +7285,7 @@
       "target_document_ids": [
         "R81803"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -7001,6 +7307,7 @@
       "target_document_ids": [
         "R81803"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -7022,6 +7329,7 @@
       "target_document_ids": [
         "R81803"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -7043,6 +7351,7 @@
       "target_document_ids": [
         "R81803"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -7064,6 +7373,7 @@
       "target_document_ids": [
         "R81803"
       ],
+      "answer_basis": "fact_unknown",
       "gold": {
         "acceptable_statuses": [
           "insufficient_information"
@@ -7085,6 +7395,7 @@
       "target_document_ids": [
         "R81803"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -7106,6 +7417,7 @@
       "target_document_ids": [
         "R81801"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -7128,6 +7440,7 @@
       "target_document_ids": [
         "R81802"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"
@@ -7150,6 +7463,7 @@
       "target_document_ids": [
         "R81801"
       ],
+      "answer_basis": "fact_supported",
       "gold": {
         "acceptable_statuses": [
           "answered"

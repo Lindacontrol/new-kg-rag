@@ -42,6 +42,9 @@ if str(ROOT / "backend") not in sys.path:
 
 from app.domain.qa_baseline import (  # noqa: E402
     ANSWERABLE,
+    ANSWER_BASIS_FACT_SUPPORTED,
+    ANSWER_BASIS_FACT_UNKNOWN,
+    ANSWER_BASIS_MATERIAL_ABSENT,
     INSUFFICIENT,
     QA_DATASET_VERSION,
 )
@@ -77,13 +80,86 @@ def load_evidence_bindings(evidence_path: Path) -> dict[str, set[str]]:
     return bindings
 
 
+def load_evidence_references(evidence_path: Path | None) -> dict:
+    """读证据集的逐题完整记录（含 ``answerability`` 与 ``facts[].fact_state``）。"""
+
+    if not evidence_path or not evidence_path.is_file():
+        return {}
+    data = json.loads(evidence_path.read_text(encoding="utf-8"))
+    references = data.get("references") or {}
+    return {qid: ref for qid, ref in references.items() if isinstance(ref, dict)}
+
+
+def classify_answer_basis(
+    *,
+    query_id: str,
+    statuses: list[str],
+    group_docs: list[str],
+    evidence_docs: list[str],
+    legacy_unit_ids: list[str],
+    evidence: dict | None,
+) -> str:
+    """判定这道题的「回答依据」情形。
+
+    三种情形（含义见 ``app.domain.qa_baseline.ANSWER_BASIS_*``）：
+
+    - ``fact_supported``   材料在库且该事实有值 → 命中就该答上来；
+    - ``fact_unknown``     材料在库但该事实未知 → **命中也必须拒答**；
+    - ``material_absent``  材料压根不在库里 → 检索落空才是正确行为。
+
+    判定依据按可信度依次取：
+
+    1. **旧证据集**（``answerability`` + ``facts[].fact_state``）：
+       旧项目逐题人工核过的，权威性最高。证据集里
+       ``answerability=insufficient_information`` 且 ``fact_state``
+       为 ``unknown`` / ``not_observed`` 的，就是「材料在库但事实未知」。
+    2. **旧检索金标**（``retrieval_gold.relevant_unit_ids``）：
+       为空说明材料不在库（旧项目根本没匹配到单元）。
+    3. **事件组文档**：仅作兜底。
+
+    凡是「期望拒答」但材料**确实在库**的，一律判为 ``fact_unknown``——
+    这是最要紧的一条：把它误判成 ``material_absent`` 会让
+    「命中了材料却答错了」这一情形在回归时**无法被发现**。
+    """
+
+    if ANSWERABLE in statuses:
+        # 期望答上来 → 材料与事实都该有。
+        return ANSWER_BASIS_FACT_SUPPORTED
+
+    # ---- 期望拒答 ----
+    if evidence:
+        answerability = evidence.get("answerability")
+        if answerability == "insufficient_information":
+            fact_states = {
+                fact.get("fact_state")
+                for fact in evidence.get("facts", [])
+                if isinstance(fact, dict)
+            }
+            # 事实状态是 unknown / not_observed / conflict → 材料在库但事实不可用。
+            if fact_states & {"unknown", "not_observed", "conflict"}:
+                return ANSWER_BASIS_FACT_UNKNOWN
+            # 有 present 事实却仍期望拒答 → 材料在库，事实也有，
+            # 但这题问的是别的东西（对比、限定条件）。仍按「事实未知」处理，
+            # 因为拒答是对的。
+            return ANSWER_BASIS_FACT_UNKNOWN
+
+    # 无证据集可依：看旧检索金标。
+    if not legacy_unit_ids:
+        return ANSWER_BASIS_MATERIAL_ABSENT
+
+    # 有旧单元 ID → 材料在库，但那题问的事仍然答不出来 → 事实未知。
+    return ANSWER_BASIS_FACT_UNKNOWN
+
+
 def migrate(source: Path, evidence_path: Path | None = None) -> dict:
     raw = json.loads(source.read_text(encoding="utf-8"))
     groups = {group["event_group_id"]: group for group in raw["groups"]}
     evidence = load_evidence_bindings(evidence_path) if evidence_path else {}
+    evidence_full = load_evidence_references(evidence_path) if evidence_path else {}
 
     examples = []
     status_counts: dict[str, int] = {}
+    basis_counts: dict[str, int] = {}
     legacy_units: set[str] = set()
     binding_notes: list[dict] = []
 
@@ -112,6 +188,16 @@ def migrate(source: Path, evidence_path: Path | None = None) -> dict:
                 }
             )
 
+        basis = classify_answer_basis(
+            query_id=item["query_id"],
+            statuses=statuses,
+            group_docs=group_docs,
+            evidence_docs=evidence_docs,
+            legacy_unit_ids=unit_ids,
+            evidence=evidence_full.get(item["query_id"]),
+        )
+        basis_counts[basis] = basis_counts.get(basis, 0) + 1
+
         examples.append(
             {
                 "query_id": item["query_id"],
@@ -119,6 +205,8 @@ def migrate(source: Path, evidence_path: Path | None = None) -> dict:
                 "event_group_id": item["event_group_id"],
                 # 检索目标改绑为文档：与知识代编号无关，换代仍成立。
                 "target_document_ids": target_docs,
+                # **回答依据情形**：材料在库但事实未知 的题，命中了也必须拒答。
+                "answer_basis": basis,
                 "gold": {
                     "acceptable_statuses": statuses,
                     "primary_cause": item["gold"].get("primary_cause", "UNKNOWN"),
@@ -142,6 +230,9 @@ def migrate(source: Path, evidence_path: Path | None = None) -> dict:
             "改绑为文档 ID，因此与知识代编号无关。"
             "target_document_ids 取「事件组文档 ∪ 证据集事实所属案例」，"
             "覆盖跨案例对比题所需的全部文档。"
+            "answer_basis 记录「回答依据情形」：material_absent=材料不在库、"
+            "fact_unknown=材料在库但该事实未知（命中也必须拒答）、"
+            "fact_supported=材料在库且事实有值。"
             "本集只判定「该答的答上来 / 不该答的如实说材料不足」，"
             "不含专家金标，不构成独立评测集。"
         ),
@@ -166,6 +257,10 @@ def migrate(source: Path, evidence_path: Path | None = None) -> dict:
             "insufficient_information": status_counts.get(INSUFFICIENT, 0),
             "legacy_unit_ids": len(legacy_units),
             "binding_notes": len(binding_notes),
+            **{
+                f"answer_basis_{key}": value
+                for key, value in sorted(basis_counts.items())
+            },
         },
         "binding_notes": binding_notes,
         "groups": [

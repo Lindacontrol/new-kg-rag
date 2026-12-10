@@ -7,7 +7,9 @@
       "language": "zh",
       "material_type": "safety_notice",
       "document_kind": "html",
-      "allowed_hosts": ["www.nea.gov.cn"],
+      "allowed_hosts": [
+        "www.nea.gov.cn"
+      ],
       "upgrade_same_host_http": true,
       "directory_urls": [
         "https://www.nea.gov.cn/policy/qt_2.htm",
@@ -22,8 +24,25 @@
         "https://www.nea.gov.cn/policy/qt_11.htm"
       ],
       "path_prefix": "/",
-      "path_patterns": ["/(?:[^/]+/){0,2}c_[0-9]+\\.htm"],
-      "title_keywords": ["事故通报", "事故分析报告", "电力安全生产情况", "电力安全监管情况", "电力事故情况"]
+      "path_patterns": [
+        "/(?:[^/]+/){0,2}c_[0-9]+\\.htm"
+      ],
+      "title_keywords": [
+        "事故通报",
+        "事故分析报告",
+        "电力安全生产情况",
+        "电力安全监管情况",
+        "电力事故情况"
+      ],
+      "coverage": {
+        "verified_at": "2026-12-08",
+        "reachable": true,
+        "candidates": 71,
+        "downloaded": 10,
+        "shared_candidates": 67,
+        "eligible_as_event": 0,
+        "event_groups": 8
+      }
     },
     {
       "source_id": "nz-ea-ufe-reports",
@@ -31,7 +50,9 @@
       "language": "en",
       "material_type": "fault_report_candidate",
       "document_kind": "pdf",
-      "allowed_hosts": ["www.ea.govt.nz"],
+      "allowed_hosts": [
+        "www.ea.govt.nz"
+      ],
       "directory_urls": [
         "https://www.ea.govt.nz/news/general-news/decision-on-4-february-2026-under-frequency-event/",
         "https://www.ea.govt.nz/news/general-news/decision-on-21-december-2025-under-frequency-event/",
@@ -44,9 +65,27 @@
         "https://www.ea.govt.nz/projects/all/under-frequency-event-determinations/consultation/2-march-2017-under-frequency-events/"
       ],
       "path_prefix": "/documents/",
-      "path_patterns": ["(?i)/documents/[0-9]+/[^/]+\\.pdf"],
-      "title_keywords": ["report", "determination"],
-      "title_exclude_keywords": ["submission", "terms of reference", "response to submissions"]
+      "path_patterns": [
+        "(?i)/documents/[0-9]+/[^/]+\\.pdf"
+      ],
+      "title_keywords": [
+        "report",
+        "determination"
+      ],
+      "title_exclude_keywords": [
+        "submission",
+        "terms of reference",
+        "response to submissions"
+      ],
+      "coverage": {
+        "verified_at": "2026-12-08",
+        "reachable": true,
+        "candidates": 11,
+        "downloaded": 0,
+        "shared_candidates": 0,
+        "eligible_as_event": 0,
+        "event_groups": 0
+      }
     },
     {
       "source_id": "nz-ea-ufe-timeline",
@@ -54,8 +93,12 @@
       "language": "en",
       "material_type": "fault_report_candidate",
       "document_kind": "pdf",
-      "allowed_hosts": ["www.ea.govt.nz"],
-      "directory_urls": ["https://www.ea.govt.nz/projects/all/under-frequency-event-determinations/"],
+      "allowed_hosts": [
+        "www.ea.govt.nz"
+      ],
+      "directory_urls": [
+        "https://www.ea.govt.nz/projects/all/under-frequency-event-determinations/"
+      ],
       "path_prefix": "/",
       "path_patterns": [
         "/news/general-news/decision-on-[^/]*under-frequency[^/]*/",
@@ -65,9 +108,27 @@
       "max_detail_pages": 40,
       "attachment_filter": {
         "path_prefix": "/documents/",
-        "path_patterns": ["(?i)/documents/[0-9]+/[^/]+\\.pdf"],
-        "title_keywords": ["report", "determination"],
-        "title_exclude_keywords": ["submission", "terms of reference", "response to submissions"]
+        "path_patterns": [
+          "(?i)/documents/[0-9]+/[^/]+\\.pdf"
+        ],
+        "title_keywords": [
+          "report",
+          "determination"
+        ],
+        "title_exclude_keywords": [
+          "submission",
+          "terms of reference",
+          "response to submissions"
+        ]
+      },
+      "coverage": {
+        "verified_at": "2026-12-08",
+        "reachable": true,
+        "candidates": 32,
+        "downloaded": 0,
+        "shared_candidates": 0,
+        "eligible_as_event": 0,
+        "event_groups": 0
       }
     },
     {
@@ -77,11 +138,30 @@
       "material_type": "accident_investigation",
       "document_kind": "pdf",
       "max_content_mib": 24,
-      "allowed_hosts": ["www.ea.govt.nz"],
-      "directory_urls": ["https://www.ea.govt.nz/projects/all/authority-review-into-northland-outage/"],
+      "allowed_hosts": [
+        "www.ea.govt.nz"
+      ],
+      "directory_urls": [
+        "https://www.ea.govt.nz/projects/all/authority-review-into-northland-outage/"
+      ],
       "path_prefix": "/documents/",
-      "path_patterns": ["(?i)/documents/[0-9]+/[^/]+\\.pdf"],
-      "title_keywords": ["investigation report", "review report", "appendices"]
+      "path_patterns": [
+        "(?i)/documents/[0-9]+/[^/]+\\.pdf"
+      ],
+      "title_keywords": [
+        "investigation report",
+        "review report",
+        "appendices"
+      ],
+      "coverage": {
+        "verified_at": "2026-12-08",
+        "reachable": true,
+        "candidates": 2,
+        "downloaded": 2,
+        "shared_candidates": 0,
+        "eligible_as_event": 2,
+        "event_groups": 1
+      }
     },
     {
       "source_id": "fujian-nea-safety-archive",
@@ -89,7 +169,9 @@
       "language": "zh",
       "material_type": "safety_notice",
       "document_kind": "html",
-      "allowed_hosts": ["fjb.nea.gov.cn"],
+      "allowed_hosts": [
+        "fjb.nea.gov.cn"
+      ],
       "directory_urls": [
         "https://fjb.nea.gov.cn/dtyw/jgdt/index_200.html",
         "https://fjb.nea.gov.cn/dtyw/jgdt/index_201.html",
@@ -100,8 +182,25 @@
         "https://fjb.nea.gov.cn/dtyw/jgdt/index_206.html"
       ],
       "path_prefix": "/dtyw/",
-      "path_patterns": ["/dtyw/(?:jgdt|tzgg)/[0-9]{6}/t[0-9]{8}_[0-9]+\\.html"],
-      "title_keywords": ["事故通报", "事故分析报告", "电力安全生产情况", "电力安全监管情况", "电力安全情况"]
+      "path_patterns": [
+        "/dtyw/(?:jgdt|tzgg)/[0-9]{6}/t[0-9]{8}_[0-9]+\\.html"
+      ],
+      "title_keywords": [
+        "事故通报",
+        "事故分析报告",
+        "电力安全生产情况",
+        "电力安全监管情况",
+        "电力安全情况"
+      ],
+      "coverage": {
+        "verified_at": "2026-12-08",
+        "reachable": true,
+        "candidates": 1,
+        "downloaded": 0,
+        "shared_candidates": 0,
+        "eligible_as_event": 0,
+        "event_groups": 0
+      }
     },
     {
       "source_id": "nea-reliability-annual-reports",
@@ -110,16 +209,38 @@
       "material_type": "background",
       "document_kind": "pdf",
       "max_content_mib": 32,
-      "allowed_hosts": ["prpq.nea.gov.cn"],
-      "directory_urls": ["https://prpq.nea.gov.cn/kekaoxingguanli/p/1.html", "https://prpq.nea.gov.cn/ndbg"],
+      "allowed_hosts": [
+        "prpq.nea.gov.cn"
+      ],
+      "directory_urls": [
+        "https://prpq.nea.gov.cn/kekaoxingguanli/p/1.html",
+        "https://prpq.nea.gov.cn/ndbg"
+      ],
       "path_prefix": "/",
-      "path_patterns": ["/(?:kekaoxingguanli|ndbg)/[0-9]+\\.html"],
-      "title_keywords": ["年全国电力可靠性年度报告"],
+      "path_patterns": [
+        "/(?:kekaoxingguanli|ndbg)/[0-9]+\\.html"
+      ],
+      "title_keywords": [
+        "年全国电力可靠性年度报告"
+      ],
       "max_detail_pages": 12,
       "attachment_filter": {
         "path_prefix": "/uploads/",
-        "path_patterns": ["(?i)/uploads/file1/[0-9]{8}/[a-f0-9]+\\.pdf"],
-        "title_keywords": ["全国电力可靠性年度报告"]
+        "path_patterns": [
+          "(?i)/uploads/file1/[0-9]{8}/[a-f0-9]+\\.pdf"
+        ],
+        "title_keywords": [
+          "全国电力可靠性年度报告"
+        ]
+      },
+      "coverage": {
+        "verified_at": "2026-12-08",
+        "reachable": true,
+        "candidates": 8,
+        "downloaded": 0,
+        "shared_candidates": 0,
+        "eligible_as_event": 0,
+        "event_groups": 0
       }
     },
     {
@@ -128,12 +249,31 @@
       "language": "zh",
       "material_type": "safety_notice",
       "document_kind": "html",
-      "allowed_hosts": ["www.nea.gov.cn"],
+      "allowed_hosts": [
+        "www.nea.gov.cn"
+      ],
       "upgrade_same_host_http": true,
-      "directory_urls": ["https://www.nea.gov.cn/sjzz/aqs/"],
+      "directory_urls": [
+        "https://www.nea.gov.cn/sjzz/aqs/"
+      ],
       "path_prefix": "/",
-      "path_patterns": ["/(?:[^/]+/){0,2}c_[0-9]+\\.htm"],
-      "title_keywords": ["事故通报", "事故分析报告", "电力安全生产情况"]
+      "path_patterns": [
+        "/(?:[^/]+/){0,2}c_[0-9]+\\.htm"
+      ],
+      "title_keywords": [
+        "事故通报",
+        "事故分析报告",
+        "电力安全生产情况"
+      ],
+      "coverage": {
+        "verified_at": "2026-12-08",
+        "reachable": true,
+        "candidates": 128,
+        "downloaded": 0,
+        "shared_candidates": 67,
+        "eligible_as_event": 0,
+        "event_groups": 0
+      }
     },
     {
       "source_id": "cn-jiangsu-safety-bulletins",
@@ -141,7 +281,9 @@
       "language": "zh",
       "material_type": "safety_notice",
       "document_kind": "html",
-      "allowed_hosts": ["jsb.nea.gov.cn"],
+      "allowed_hosts": [
+        "jsb.nea.gov.cn"
+      ],
       "directory_urls": [
         "https://jsb.nea.gov.cn/ztzl/aqjg/aqwj/index.html",
         "https://jsb.nea.gov.cn/ztzl/aqjg/aqwj/index_1.html",
@@ -152,7 +294,18 @@
       ],
       "path_prefix": "/ztzl/aqjg/aqwj/",
       "path_pattern": "/ztzl/aqjg/aqwj/[0-9]{6}/t[0-9]{8}_[0-9]+\\.html",
-      "title_keywords": ["电力安全监管信息"]
+      "title_keywords": [
+        "电力安全监管信息"
+      ],
+      "coverage": {
+        "verified_at": "2026-12-08",
+        "reachable": true,
+        "candidates": 62,
+        "downloaded": 0,
+        "shared_candidates": 62,
+        "eligible_as_event": 0,
+        "event_groups": 0
+      }
     },
     {
       "source_id": "cn-jiangsu-safety-attachments",
@@ -160,7 +313,9 @@
       "language": "zh",
       "material_type": "safety_notice",
       "document_kind": "pdf",
-      "allowed_hosts": ["jsb.nea.gov.cn"],
+      "allowed_hosts": [
+        "jsb.nea.gov.cn"
+      ],
       "directory_urls": [
         "https://jsb.nea.gov.cn/ztzl/aqjg/aqwj/index.html",
         "https://jsb.nea.gov.cn/ztzl/aqjg/aqwj/index_1.html",
@@ -171,12 +326,25 @@
       ],
       "path_prefix": "/ztzl/aqjg/aqwj/",
       "path_pattern": "/ztzl/aqjg/aqwj/[0-9]{6}/t[0-9]{8}_[0-9]+\\.html",
-      "title_keywords": ["电力安全监管信息"],
+      "title_keywords": [
+        "电力安全监管信息"
+      ],
       "max_detail_pages": 64,
       "attachment_filter": {
         "path_prefix": "/",
         "path_pattern": "(?i)/ewebeditor/webpic/[0-9]+\\.pdf",
-        "title_keywords": ["电力安全监管信息"]
+        "title_keywords": [
+          "电力安全监管信息"
+        ]
+      },
+      "coverage": {
+        "verified_at": "2026-12-08",
+        "reachable": true,
+        "candidates": 62,
+        "downloaded": 0,
+        "shared_candidates": 62,
+        "eligible_as_event": 0,
+        "event_groups": 0
       }
     },
     {
@@ -185,16 +353,33 @@
       "language": "en",
       "material_type": "background",
       "document_kind": "pdf",
-      "allowed_hosts": ["www.ipart.nsw.gov.au"],
-      "directory_urls": ["https://www.ipart.nsw.gov.au/broken-hill-tower-failures-and-power-outages"],
+      "allowed_hosts": [
+        "www.ipart.nsw.gov.au"
+      ],
+      "directory_urls": [
+        "https://www.ipart.nsw.gov.au/broken-hill-tower-failures-and-power-outages"
+      ],
       "path_prefix": "/documents/information-paper/",
       "path_pattern": "/documents/information-paper/information-paper-broken-hill-investigation-december-2024",
-      "title_keywords": ["broken hill investigation"],
+      "title_keywords": [
+        "broken hill investigation"
+      ],
       "max_detail_pages": 2,
       "attachment_filter": {
         "path_prefix": "/sites/default/files/cm9_documents/",
         "path_pattern": "(?i)/sites/default/files/cm9_documents/Information-Paper-Broken-Hill-Investigation-December-2024\\.pdf",
-        "title_keywords": ["broken hill investigation"]
+        "title_keywords": [
+          "broken hill investigation"
+        ]
+      },
+      "coverage": {
+        "verified_at": "2026-12-08",
+        "reachable": true,
+        "candidates": 1,
+        "downloaded": 2,
+        "shared_candidates": 0,
+        "eligible_as_event": 0,
+        "event_groups": 0
       }
     },
     {
@@ -203,11 +388,71 @@
       "language": "en",
       "material_type": "background",
       "document_kind": "pdf",
-      "allowed_hosts": ["www.energy.nsw.gov.au"],
-      "directory_urls": ["https://www.energy.nsw.gov.au/nsw-plans-and-progress/regulation-and-policy/far-west-energy-security/far-west-nsw-power-outage"],
+      "allowed_hosts": [
+        "www.energy.nsw.gov.au"
+      ],
+      "directory_urls": [
+        "https://www.energy.nsw.gov.au/nsw-plans-and-progress/regulation-and-policy/far-west-energy-security/far-west-nsw-power-outage"
+      ],
       "path_prefix": "/sites/default/files/",
       "path_pattern": "(?i)/sites/default/files/[0-9]{4}-[0-9]{2}/NSW-Far-West-Power-Outage-Review-Report\\.pdf",
-      "title_keywords": ["review report"]
+      "title_keywords": [
+        "review report"
+      ],
+      "coverage": {
+        "verified_at": "2026-12-08",
+        "reachable": true,
+        "candidates": 1,
+        "downloaded": 1,
+        "shared_candidates": 0,
+        "eligible_as_event": 0,
+        "event_groups": 0
+      }
+    },
+    {
+      "source_id": "nea-procedure-documents",
+      "heading": "国家能源局政策文件（规程、办法、标准类文本）",
+      "language": "zh",
+      "material_type": "procedure",
+      "document_kind": "html",
+      "allowed_hosts": [
+        "www.nea.gov.cn",
+        "zfxxgk.nea.gov.cn"
+      ],
+      "upgrade_same_host_http": true,
+      "directory_urls": [
+        "https://www.nea.gov.cn/policy/qt_2.htm",
+        "https://www.nea.gov.cn/policy/qt_3.htm",
+        "https://www.nea.gov.cn/policy/qt_4.htm",
+        "https://www.nea.gov.cn/policy/qt_5.htm",
+        "https://www.nea.gov.cn/policy/qt_6.htm",
+        "https://www.nea.gov.cn/policy/qt_7.htm",
+        "https://www.nea.gov.cn/policy/qt_8.htm"
+      ],
+      "path_prefix": "/",
+      "path_patterns": [
+        "/(?:[^/]+/){0,2}c_[0-9]+\\.htm"
+      ],
+      "title_keywords": [
+        "规程",
+        "导则",
+        "细则",
+        "办法",
+        "规范",
+        "标准",
+        "手册",
+        "规定"
+      ],
+      "coverage": {
+        "verified_at": "2026-12-08",
+        "reachable": true,
+        "candidates": 8,
+        "downloaded": 0,
+        "shared_candidates": 0,
+        "eligible_as_event": 0,
+        "event_groups": 0
+      }
     }
-  ]
+  ],
+  "coverage_note": "coverage 字段是 P1 实测结论的写回结果（2026-12-08），记录该来源的可达性、候选数、下载数、可作独立事件来源数与事件组数。candidates 为目录发现阶段的详情页候选数（不含附件）；downloaded 按筛选记录的 source_id 归属，含附件；shared_candidates 是被多个来源共享的候选数（同一批 c_*.htm 挂两个栏目）；event_groups 与 eligible_as_event 的差额即需要拆分归并的汇总通报份数。清单随材料增减更新，不是覆盖承诺（BASE-19）。"
 }

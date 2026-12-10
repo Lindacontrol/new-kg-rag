@@ -5,6 +5,7 @@
 - ``check-db``   只读体检：连接、版本、表清单、schema 字典灌入情况。
 - ``seed-admin`` 创建一个管理员账号（口令从交互输入或参数读取，不进日志）。
 - ``validate-schema`` 校验 ``data/schema/*.json`` 与来源注册表配置。
+- ``sync-schema``  把 schema 配置同步进 MySQL 字典表（新增类型即生效）。
 
 设计原则（沿用旧项目「不创建/删除数据库、不覆盖数据」的守卫语义）：
 **命令只在明确的操作者授权范围内动作，越界一律拒绝并说明原因。**
@@ -30,6 +31,8 @@ from app.core.db import (
 )
 from app.core.security import hash_password
 from app.domain.schema import get_schema
+from app.domain.schema_runtime import SchemaRuntime
+from app.domain.schema_sync import sync_schema_dictionary
 
 
 def _print(message: str) -> None:
@@ -89,6 +92,23 @@ def cmd_init_db(args: argparse.Namespace) -> int:
         return _fail(f"建表过程异常中断（{type(exc).__name__}），已执行 {applied} 条语句。")
 
     _print(f"建表完成：{applied} 条语句。")
+
+    # 运行时指针的单例行：必须存在，否则「切换活动代」会静默无效。
+    try:
+        with engine.begin() as connection:
+            row = connection.execute(
+                text("SELECT COUNT(*) AS c FROM runtime_state WHERE singleton_id = 1")
+            ).scalar_one()
+            if not row:
+                connection.execute(
+                    text(
+                        "INSERT INTO runtime_state (singleton_id, active_release_id,"
+                        " updated_at) VALUES (1, NULL, UTC_TIMESTAMP(6))"
+                    )
+                )
+                _print("已补齐 runtime_state 单例行。")
+    except Exception as exc:
+        return _fail(f"runtime_state 单例行初始化失败（{type(exc).__name__}）。")
 
     # schema 字典灌入：节点/关系类型来自配置，不在代码里硬编码。
     try:
@@ -224,6 +244,7 @@ def cmd_seed_admin(args: argparse.Namespace) -> int:
 def cmd_validate_schema(args: argparse.Namespace) -> int:
     try:
         schema = get_schema(PROJECT_ROOT)
+        runtime = SchemaRuntime(schema)
     except Exception as exc:
         return _fail(f"schema 校验失败：{exc}")
 
@@ -236,9 +257,51 @@ def cmd_validate_schema(args: argparse.Namespace) -> int:
         "node_types": len(schema.node_types()),
         "relation_types": len(schema.relation_types()),
         "asset_classes": len(schema.asset_class_tree),
+        "features": len(runtime.features()),
+        "feature_layers": runtime.feature_layers(),
         "enabled_by_default": schema.enabled_layers(),
     }
+    if args.material_backed:
+        report["material_backed"] = list(args.material_backed)
+        report["enabled_with_material"] = runtime.enabled_layers(args.material_backed)
     _print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 0
+
+
+# --------------------------------------------------------------------------
+# sync-schema
+# --------------------------------------------------------------------------
+
+
+def cmd_sync_schema(args: argparse.Namespace) -> int:
+    """把 schema 配置同步进 MySQL 字典表。
+
+    这是 BASE-17 的**可执行证据**：改 JSON → 跑这条命令 → 新类型进库。
+    同步是幂等的；配置里删掉的类型被**停用**而非物理删除。
+    """
+
+    settings = get_settings()
+    try:
+        schema = get_schema(PROJECT_ROOT)
+        runtime = SchemaRuntime(schema)
+    except Exception as exc:
+        return _fail(f"schema 校验失败：{exc}")
+
+    material_backed = list(args.material_backed or [])
+    try:
+        engine = build_engine(settings)
+    except RuntimeError as exc:
+        return _fail(str(exc))
+
+    try:
+        with engine.begin() as connection:
+            report = sync_schema_dictionary(
+                connection, runtime, material_backed=material_backed
+            )
+    except Exception as exc:
+        return _fail(f"schema 字典同步失败（{type(exc).__name__}）：{exc}")
+
+    _print(json.dumps(report.as_dict(), ensure_ascii=False, indent=2))
     return 0
 
 
@@ -264,14 +327,44 @@ def build_parser() -> argparse.ArgumentParser:
     seed.set_defaults(func=cmd_seed_admin)
 
     validate = sub.add_parser("validate-schema", help="校验分层图谱 schema 配置")
+    validate.add_argument(
+        "--material-backed",
+        action="append",
+        default=[],
+        help="声明某子域已有材料（可重复），用于查看该情况下的启用层",
+    )
     validate.set_defaults(func=cmd_validate_schema)
+
+    sync = sub.add_parser(
+        "sync-schema", help="把 schema 配置同步进 MySQL 字典表（新增类型即生效）"
+    )
+    sync.add_argument(
+        "--material-backed",
+        action="append",
+        default=[],
+        help="声明某子域已有材料（可重复），决定可选层是否启用（BASE-19）",
+    )
+    sync.set_defaults(func=cmd_sync_schema)
 
     return parser
 
 
+def _run_collection(argv: list[str]) -> int:
+    """把 ``collection`` 的子命令转交给采集管线自己的 CLI。"""
+
+    from app.domain.collection.cli import main_collection
+
+    return main_collection(argv)
+
+
 def main(argv: list[str] | None = None) -> int:
+    raw = list(sys.argv[1:] if argv is None else argv)
+    # 采集管线有自己的一层子命令（discover / crawl / ...），单独派发，
+    # 避免与本 CLI 的其余命令混在一棵解析树里。
+    if raw and raw[0] == "collection":
+        return _run_collection(raw[1:])
     parser = build_parser()
-    args = parser.parse_args(argv)
+    args = parser.parse_args(raw)
     return int(args.func(args))
 
 
