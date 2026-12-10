@@ -1,5 +1,6 @@
 <template>
-  <section class="graph-view">
+  <section class="graph-view view">
+    <div class="page-heading"><div><p class="eyebrow">知识网络</p><h1>知识图谱<span class="title-period">.</span></h1><p>当前活动知识代的节点与关系，点击节点查看详情。</p></div><span class="muted" v-if="overview.node_count">{{ overview.node_count }} 个节点 · {{ overview.relation_count }} 条关系</span></div>
     <header class="graph-toolbar">
       <input v-model="query" placeholder="按名称、别名或业务键搜索" @keyup.enter="search" />
       <select v-model="typeFilter" @change="search">

@@ -382,6 +382,68 @@ class AccountRepository:
         )
         return int(result.rowcount or 0) == 1
 
+    # ------------------------------------------------------------------
+    # 注册申请
+    # ------------------------------------------------------------------
+
+    def registration_username_exists(self, username: str) -> bool:
+        return bool(self.connection.execute(
+            text("SELECT user_id FROM users WHERE username = :u"), {"u": username}).first())
+
+    def pending_registration(self, username: str) -> bool:
+        return bool(self.connection.execute(
+            text("SELECT request_id FROM registration_requests WHERE username = :u AND status = 'PENDING'"),
+            {"u": username}).first())
+
+    def insert_registration(self, *, request_id: str, username: str, email: str,
+                            requested_role: str, password_hash: str, created_at: datetime) -> None:
+        self.connection.execute(
+            text(
+                "INSERT INTO registration_requests"
+                " (request_id, username, email, requested_role, password_hash, status, created_at)"
+                " VALUES (:id, :u, :e, :r, :h, 'PENDING', :now)"
+            ),
+            {"id": request_id, "u": username, "e": email, "r": requested_role,
+             "h": password_hash, "now": created_at},
+        )
+
+    def list_registrations(self, *, limit: int = 200) -> list[dict[str, Any]]:
+        rows = self.connection.execute(
+            text(
+                "SELECT request_id, username, email, requested_role, status, review_note,"
+                " reviewed_by, created_user_id, created_at, reviewed_at"
+                " FROM registration_requests ORDER BY created_at DESC LIMIT :n"
+            ),
+            {"n": limit},
+        ).mappings().all()
+        out = []
+        for row in rows:
+            item = dict(row)
+            for field in ("created_at", "reviewed_at"):
+                value = item.get(field)
+                item[field] = value.isoformat() if isinstance(value, datetime) else value
+            out.append(item)
+        return out
+
+    def get_registration(self, request_id: str, *, for_update: bool = False) -> dict[str, Any] | None:
+        sql = ("SELECT * FROM registration_requests WHERE request_id = :id"
+               + (" FOR UPDATE" if for_update and self.connection.dialect.name == "mysql" else ""))
+        row = self.connection.execute(text(sql), {"id": request_id}).mappings().first()
+        return dict(row) if row else None
+
+    def finish_registration_review(self, *, request_id: str, status: str, reviewed_by: str,
+                                   review_note: str, created_user_id: str | None,
+                                   reviewed_at: datetime) -> None:
+        self.connection.execute(
+            text(
+                "UPDATE registration_requests SET status = :s, reviewed_by = :by,"
+                " review_note = :note, created_user_id = :uid, reviewed_at = :now,"
+                " password_hash = '' WHERE request_id = :id"
+            ),
+            {"s": status, "by": reviewed_by, "note": review_note,
+             "uid": created_user_id, "now": reviewed_at, "id": request_id},
+        )
+
     def purge_expired_recovery_tokens(self, now: datetime) -> int:
         result = self.connection.execute(
             text("DELETE FROM recovery_tokens WHERE expires_at < :now"),

@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="500" y1="0" x2="500" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAF5FF" stop-opacity="0"/>
+      <stop offset=".36" stop-color="#E6F6FF" stop-opacity=".65"/>
+      <stop offset=".78" stop-color="#F6FBF5"/>
+      <stop offset="1" stop-color="#F7FBFF"/>
+    </linearGradient>
+    <linearGradient id="backHill" x1="500" y1="350" x2="500" y2="625" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C3E5E8"/>
+      <stop offset="1" stop-color="#E9F5E6"/>
+    </linearGradient>
+    <linearGradient id="midHill" x1="500" y1="440" x2="500" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A4D9BB"/>
+      <stop offset="1" stop-color="#D6EAC6"/>
+    </linearGradient>
+    <linearGradient id="frontHill" x1="140" y1="435" x2="650" y2="660" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#81C98E"/>
+      <stop offset=".48" stop-color="#A9D5A0"/>
+      <stop offset="1" stop-color="#C5E2BF"/>
+    </linearGradient>
+    <linearGradient id="nearHill" x1="800" y1="490" x2="650" y2="660" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#91CDB9"/>
+      <stop offset="1" stop-color="#D2E9CC"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="500" y1="530" x2="500" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4F9FF" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#F4F9FF" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#F4F9FF"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0" cy="0" r="1" gradientTransform="translate(825 273) rotate(90) scale(220 300)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF7D8" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FFF8DF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="cloudBlur" x="-15%" y="-50%" width="130%" height="200%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <symbol id="pylon" viewBox="0 0 160 350">
+      <g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M80 8 67 70 60 130 54 190 28 340M80 8 93 70 100 130 106 190 132 340" stroke-width="3.4"/>
+        <path d="M40 70 58 60H102L120 70H40ZM19 130 48 113H112L141 130H19ZM8 190 41 171H119L152 190H8Z" stroke-width="3.2"/>
+        <path d="M67 70 100 130M93 70 60 130M60 130 106 190M100 130 54 190M54 190 118 265M106 190 42 265M42 265 132 340M118 265 28 340M42 265H118M28 340H132M76 27 91 61M84 27 69 61" stroke-width="2.25"/>
+        <path d="M58 60 80 43 102 60M48 113 80 96 112 113M41 171 80 154 119 171M55 190H105M40 70V83M120 70V83M19 130V143M141 130V143M8 190V203M152 190V203" stroke-width="2.1"/>
+        <path d="M36 77H44M36 81H44M116 77H124M116 81H124M15 137H23M15 141H23M137 137H145M137 141H145M4 197H12M4 201H12M148 197H156M148 201H156" stroke-width="1.6"/>
+        <path d="M20 343H38M122 343H140" stroke-width="4.4"/>
+      </g>
+    </symbol>
+    <symbol id="tree" viewBox="0 0 24 42">
+      <path d="M12 22V41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M7 29C-1 28 0 17 5 16 1 8 9 2 13 7 21 2 26 14 20 18 28 24 21 34 14 29 10 33 6 32 7 29Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="flower" viewBox="-25 -25 50 50">
+      <g fill="currentColor">
+        <ellipse cy="-10" rx="7" ry="12"/>
+        <ellipse cy="-10" rx="7" ry="12" transform="rotate(72)"/>
+        <ellipse cy="-10" rx="7" ry="12" transform="rotate(144)"/>
+        <ellipse cy="-10" rx="7" ry="12" transform="rotate(216)"/>
+        <ellipse cy="-10" rx="7" ry="12" transform="rotate(288)"/>
+      </g>
+      <circle r="5.5" fill="#F5C96C"/>
+      <circle cx="-1.5" cy="-1.6" r="2" fill="#FFE7A5"/>
+    </symbol>
+  </defs>
+
+  <path fill="url(#sky)" d="M0 0H1000V650H0z"/>
+  <path fill="url(#sunGlow)" d="M0 80H1000V650H0z"/>
+
+  <g fill="#FFF" opacity=".78" filter="url(#cloudBlur)">
+    <path d="M699 123C711 112 729 115 734 115 733 98 747 85 763 91 770 72 796 75 801 94 820 88 838 100 838 114 851 110 868 115 876 123H699Z"/>
+    <path d="M119 243C131 232 146 235 154 234 150 220 161 208 174 211 179 191 204 190 212 212 230 209 240 220 241 232 253 230 262 235 270 243H119Z" opacity=".65"/>
+    <path d="M430 323C442 314 452 314 465 315 466 302 478 293 490 298 501 287 519 293 523 306 539 300 554 309 559 321L430 323Z" opacity=".6"/>
+  </g>
+
+  <path d="M0 421C75 389 120 406 173 429 249 462 309 440 377 417 459 390 499 404 564 428 642 459 715 427 793 420 874 411 928 433 1000 400V650H0V421Z" fill="#DBEEF0"/>
+  <path d="M0 454C84 442 126 411 198 432 276 454 285 485 373 459 449 436 506 420 578 448 668 486 748 442 822 449 885 455 945 480 1000 451V650H0V454Z" fill="url(#backHill)"/>
+
+  <g color="#A1CFCA" opacity=".68">
+    <use href="#tree" x="60" y="420" width="16" height="28"/>
+    <use href="#tree" x="77" y="423" width="13" height="23"/>
+    <use href="#tree" x="295" y="436" width="12" height="21"/>
+    <use href="#tree" x="310" y="431" width="15" height="26"/>
+    <use href="#tree" x="454" y="422" width="13" height="23"/>
+    <use href="#tree" x="469" y="422" width="12" height="21"/>
+    <use href="#tree" x="802" y="429" width="12" height="21"/>
+    <use href="#tree" x="816" y="425" width="15" height="26"/>
+  </g>
+
+  <g stroke="#90CCE6" stroke-width="1.45" stroke-linecap="round" opacity=".65">
+    <path d="M-20 354C64 420 119 417 165 382M-20 392C59 448 115 448 154 412M-20 429C56 478 106 478 149 442"/>
+    <path d="M205 382C346 456 482 427 626 250M215 412C361 482 490 456 604 314M221 442C370 508 497 482 592 378"/>
+    <path d="M711 250C771 362 822 425 865 411M733 314C789 414 834 463 852 449M745 378C799 469 843 500 845 487"/>
+    <path d="M940 412C961 430 982 430 1020 408M953 450C978 465 997 465 1020 449M960 488C980 498 1000 498 1020 486"/>
+  </g>
+  <g color="#7CB7D3" opacity=".35">
+    <use href="#pylon" x="340" y="374" width="62" height="136"/>
+    <use href="#pylon" x="445" y="405" width="39" height="85"/>
+    <use href="#pylon" x="781" y="392" width="48" height="105"/>
+  </g>
+  <use href="#pylon" x="145" y="342" width="80" height="175" color="#71A9D6" opacity=".71"/>
+  <use href="#pylon" x="840" y="369" width="110" height="241" color="#79B2D8" opacity=".62"/>
+
+  <path d="M0 482C104 465 163 486 253 506 355 529 442 482 530 475 638 468 696 519 784 505 872 491 930 476 1000 487V650H0V482Z" fill="url(#midHill)"/>
+  <g color="#7CBFA4" opacity=".7">
+    <use href="#tree" x="13" y="451" width="18" height="32"/>
+    <use href="#tree" x="31" y="454" width="16" height="28"/>
+    <use href="#tree" x="48" y="455" width="18" height="32"/>
+    <use href="#tree" x="404" y="475" width="16" height="28"/>
+    <use href="#tree" x="420" y="470" width="17" height="30"/>
+    <use href="#tree" x="435" y="476" width="14" height="25"/>
+    <use href="#tree" x="744" y="476" width="16" height="28"/>
+    <use href="#tree" x="760" y="472" width="18" height="32"/>
+    <use href="#tree" x="779" y="480" width="13" height="23"/>
+  </g>
+
+  <ellipse cx="670" cy="541" rx="63" ry="7" fill="#8CBCAE" opacity=".2"/>
+  <use href="#pylon" x="584" y="170" width="170" height="372" color="#4E86CE"/>
+  <path d="M0 474C91 477 168 520 263 539 400 567 482 554 584 568 706 584 862 626 1000 612V650H0V474Z" fill="url(#frontHill)"/>
+  <path d="M1000 510C928 501 874 520 813 539 727 566 660 576 571 584 470 593 414 611 327 640L1000 650V510Z" fill="url(#nearHill)"/>
+  <path d="M-30 543C137 530 211 604 368 599 444 597 503 581 552 585" stroke="#D5E8AE" stroke-width="10" opacity=".34"/>
+  <path d="M763 582C847 551 914 543 1008 551" stroke="#D3E9C7" stroke-width="7" opacity=".44"/>
+
+  <g stroke="#78B580" stroke-width="2.8" stroke-linecap="round">
+    <path d="M61 616C62 587 64 553 76 518M139 636C139 603 147 577 152 558M217 642C217 617 225 603 232 587M22 607C22 584 28 568 29 553"/>
+    <path d="M62 584C47 583 43 573 44 565 58 567 63 575 62 584ZM67 555C77 541 85 539 93 541 92 552 82 560 67 555ZM142 605C129 601 124 591 127 585 139 588 144 597 142 605ZM145 584C156 576 163 575 170 578 168 588 157 592 145 584ZM222 620C235 609 244 611 248 614 244 625 231 627 222 620Z" fill="#81BE83" stroke="none"/>
+  </g>
+  <use href="#flower" x="53" y="493" width="49" height="49" color="#FFD5B4" opacity=".95"/>
+  <use href="#flower" x="134" y="539" width="37" height="37" color="#FFE4CC"/>
+  <use href="#flower" x="219" y="573" width="29" height="29" color="#FFD7C5"/>
+  <use href="#flower" x="18" y="540" width="24" height="24" color="#FFE6AB"/>
+  <g fill="#E7F0BA" opacity=".85">
+    <circle cx="107" cy="590" r="3"/><circle cx="181" cy="616" r="3"/><circle cx="287" cy="611" r="2.5"/>
+    <circle cx="333" cy="625" r="2"/><circle cx="34" cy="584" r="2.2"/><circle cx="245" cy="628" r="2"/>
+  </g>
+  <path fill="url(#mist)" d="M0 530H1000V650H0z"/>
+</svg>

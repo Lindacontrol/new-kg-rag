@@ -1,5 +1,6 @@
 <template>
-  <section class="diagnosis-view">
+  <section class="diagnosis-view view">
+    <div class="page-heading"><div><p class="eyebrow">智能诊断</p><h1>诊断工作台<span class="title-period">.</span></h1><p>描述现场现象，系统将按步骤检索证据、形成假设并核验。</p></div></div>
     <header class="graph-toolbar">
       <select v-model="mode">
         <option value="FAULT">故障诊断</option>

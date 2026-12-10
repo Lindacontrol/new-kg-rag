@@ -25,6 +25,7 @@ PROJECT_TABLES: tuple[str, ...] = (
     "users",
     "login_attempts",
     "recovery_tokens",
+    "registration_requests",
     "sessions",
     "audit_log",
     "documents",

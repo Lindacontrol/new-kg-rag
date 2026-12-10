@@ -1,5 +1,6 @@
 <template>
-  <section class="reports-view">
+  <section class="reports-view view">
+    <div class="page-heading"><div><p class="eyebrow">诊断档案</p><h1>报告中心<span class="title-period">.</span></h1><p>历史诊断报告、结论与执行轨迹，可导出 Markdown / PDF。</p></div></div>
     <header class="graph-toolbar">
       <input v-model="keyword" placeholder="按故障对象筛选（标题或输入摘要）" @keyup.enter="reload(0)" />
       <select v-model="status" @change="reload(0)">
