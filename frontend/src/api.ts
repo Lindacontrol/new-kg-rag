@@ -69,12 +69,17 @@ export const docsApi = {
   publish: (j:string,data:unknown) => json(`/documents/jobs/${id(j)}/publish`,{method:'POST',body:body(data)}),
 };
 export interface GraphNode { node_id: string; node_type: string; business_key: string; name: string; aliases?: string[]; properties?: Record<string, unknown>; entity_revision?: number }
-export interface GraphEdge { relation_id: string; relation_type: string; from_id: string; to_id: string }
-export interface GraphOverview { release_id: string; node_count: number; relation_count: number; node_types: Record<string, number>; relation_types: Record<string, number>; nodes: GraphNode[]; truncated: boolean }
+export interface GraphAssertion { statement_kind?: string; fact_state?: string; certainty?: string; available_stage?: string; available_step?: number; availability_basis?: string; review_status?: string }
+export interface GraphEdge { relation_id: string; relation_type: string; from_id: string; to_id: string; properties?: Record<string, unknown>; assertion?: GraphAssertion }
+export interface GraphOverview { release_id: string; node_count: number; relation_count: number; node_types: Record<string, number>; relation_types: Record<string, number>; nodes: GraphNode[]; edges?: GraphEdge[]; truncated: boolean; next_cursor?: string | null; offset?: number }
+export interface GraphSubgraph { nodes: GraphNode[]; edges: GraphEdge[]; center: string; truncated: boolean; total_nodes: number }
+export interface GraphMeta { release_id: string; node_count: number; relation_count: number; node_types: Record<string, number>; relation_types: Record<string, number> }
 export interface GraphDetail { release_id: string; node: GraphNode; guard?: { decision: string } | null; neighbors: { nodes: GraphNode[]; edges: GraphEdge[]; truncated: boolean; total_nodes: number }; blocking?: { blocking: string[]; relations: string[]; memberships: string[]; units: string[] }; can_edit: boolean }
 export const graphApi = {
-  overview: (limit = 200) => json<GraphOverview>(`/graph/overview?limit=${limit}`),
-  search: (q: string, nodeType?: string, limit = 50, offset = 0) => json<{ release_id: string; nodes: GraphNode[]; truncated: boolean }>(`/graph/search?q=${id(q)}&limit=${limit}&offset=${offset}${nodeType ? `&node_type=${id(nodeType)}` : ''}`),
+  overview: (limit = 200, cursor?: string | null, offset = 0) => json<GraphOverview>(`/graph/overview?limit=${limit}&offset=${offset}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`),
+  meta: () => json<GraphMeta>('/graph/meta'),
+  subgraph: (nodeId: string, depth = 1, limit = 120) => json<GraphSubgraph>(`/graph/subgraph/${id(nodeId)}?depth=${depth}&limit=${limit}`),
+  search: (q: string, nodeType?: string, limit = 50, offset = 0, cursor?: string | null) => json<{ release_id: string; nodes: GraphNode[]; edges?: GraphEdge[]; truncated: boolean; next_cursor?: string | null; offset?: number }>(`/graph/search?q=${id(q)}&limit=${limit}&offset=${offset}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}${nodeType ? `&node_type=${id(nodeType)}` : ''}`),
   node: (nodeId: string, depth = 1) => json<GraphDetail>(`/graph/node/${id(nodeId)}?depth=${depth}`),
   create: (data: unknown) => json('/graph/nodes', { method: 'POST', body: body(data) }),
   update: (nodeId: string, data: unknown) => json(`/graph/nodes/${id(nodeId)}`, { method: 'PUT', body: body(data) }),
