@@ -42,3 +42,5 @@ Thumbs.db
 # 证据与运行产物
 evidence/
 *.log
+
+docker-compose.override.yml
