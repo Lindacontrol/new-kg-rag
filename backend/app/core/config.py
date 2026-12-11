@@ -54,6 +54,9 @@ class Settings(BaseSettings):
         default="grid_session", min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_-]+$"
     )
     cookie_secure: bool = False
+    # 显式的临时开关：允许“明文 HTTP + 非回环来源”（如直接用公网 IP:端口访问）。
+    # 默认关闭；仅用于临时验收，生产环境不得开启。
+    allow_insecure_remote_origins: bool = False
     graph_cursor_secret: SecretStr = Field(default_factory=lambda: SecretStr(""))
     allowed_origins: list[str] = Field(
         default_factory=lambda: ["http://localhost:5173", "http://127.0.0.1:5173"]
@@ -217,15 +220,18 @@ class Settings(BaseSettings):
         if self.environment == "production":
             if not self.cookie_secure:
                 raise ValueError("production requires secure cookies")
+            if self.allow_insecure_remote_origins:
+                raise ValueError("production does not allow insecure remote origins")
             if any(urlsplit(origin).scheme != "https" for origin in self.allowed_origins):
                 raise ValueError("production requires HTTPS origins")
         elif not self.cookie_secure:
             if any(
                 urlsplit(origin).hostname not in {"localhost", "127.0.0.1", "::1"}
                 for origin in self.allowed_origins
-            ):
+            ) and not self.allow_insecure_remote_origins:
                 raise ValueError(
                     "insecure development cookies are allowed only for loopback origins"
+                    " (set ALLOW_INSECURE_REMOTE_ORIGINS=true for a temporary plain-HTTP deployment)"
                 )
         if self.docs_enabled is None:
             self.docs_enabled = self.environment == "development"
