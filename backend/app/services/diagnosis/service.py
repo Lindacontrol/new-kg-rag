@@ -119,8 +119,10 @@ class DiagnosisService:
             )
         except Exception:
             return "", "视觉服务调用失败，已降级为纯文本诊断。"
+        from app.services.qa.output_parse import output_text
+
         content = result.get("content") if isinstance(result, dict) else result
-        text = str(content or "").strip()
+        text = output_text(content).strip()
         return text, ""
 
     # ---------- 任务 ----------

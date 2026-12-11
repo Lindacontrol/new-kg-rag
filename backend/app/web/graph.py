@@ -63,18 +63,20 @@ def create_graph_router(get_connection, current_user, require_csrf, *, runtime_f
     # ---------- 只读 ----------
 
     @router.get("/overview")
-    def overview(limit: int = 200, actor=Depends(current_user), connection=Depends(get_connection)):
+    def overview(limit: int = 200, offset: int = 0, cursor: str | None = None,
+                 actor=Depends(current_user), connection=Depends(get_connection)):
         try:
-            return service(connection).overview(actor, limit=limit)
+            return service(connection).overview(actor, limit=limit, offset=offset, cursor=cursor)
         except NodeAdminError as exc:
             raise _http(exc) from exc
 
     @router.get("/search")
     def search(q: str = "", node_type: str | None = None, limit: int = 50, offset: int = 0,
+               cursor: str | None = None,
                actor=Depends(current_user), connection=Depends(get_connection)):
         try:
             return service(connection).search(actor, q, node_type=node_type,
-                                              limit=limit, offset=offset)
+                                              limit=limit, offset=offset, cursor=cursor)
         except NodeAdminError as exc:
             raise _http(exc) from exc
 
@@ -83,6 +85,20 @@ def create_graph_router(get_connection, current_user, require_csrf, *, runtime_f
                     connection=Depends(get_connection)):
         try:
             return service(connection).node_detail(actor, node_id, depth=depth)
+        except NodeAdminError as exc:
+            raise _http(exc) from exc
+
+    @router.get("/meta")
+    def graph_meta(actor=Depends(current_user), connection=Depends(get_connection)):
+        try:
+            return service(connection).graph_meta(actor)
+        except NodeAdminError as exc:
+            raise _http(exc) from exc
+
+    @router.get("/subgraph/{node_id}")
+    def subgraph(node_id: str, depth: int = 1, limit: int = 100, actor=Depends(current_user), connection=Depends(get_connection)):
+        try:
+            return service(connection).subgraph(actor, node_id, depth=depth, limit=limit)
         except NodeAdminError as exc:
             raise _http(exc) from exc
 

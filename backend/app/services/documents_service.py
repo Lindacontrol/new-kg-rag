@@ -51,6 +51,29 @@ def schema_hint(runtime: SchemaRuntime) -> str:
         "- 每条 fact 必须带 fact_state 与 certainty；无法确定取值时 value 为 null、"
         "fact_state 为 unknown、certainty 为 unresolved。"
     )
+    # 概念目录（旧项目 catalogs 口径）：Cause/TriggerObject/Mechanism/FaultType
+    # 的 code 必须出自目录，name 必须逐字等于目录中文名，不得自造代码或名称；
+    # 无法保证一致时省略该概念节点，保留有来源范围的 HISTORICAL_REVIEW 观测。
+    catalogs = getattr(runtime.schema, "catalogs", {}) or {}
+    for cat_name, cat_node in (("primary_cause", "Cause"), ("trigger_object", "TriggerObject"),
+                               ("mechanism", "Mechanism"), ("electrical_type", "FaultType")):
+        table = catalogs.get(cat_name)
+        if table:
+            entries = "、".join(f"{code}={name}" for code, name in table.items())
+            lines.append(f"- {cat_node} catalog {cat_name}: {entries}")
+    # 断言阶段（旧项目口径）：资产上下文 S0/step0；现场观测 S1；分析/复巡 S2/step>=30；
+    # 事后倒查至少 S2。归因边 HAS_CAUSE/HAS_TRIGGER/HAS_MECHANISM/HAS_FAULT_TYPE 用
+    # reported_conclusion 或 normalized_annotation。阶段/step 必须落在 stage_ranges 内。
+    lines.append(
+        "- assertion 阶段：资产背景用 S0/available_step 0；现场观测用 S1；"
+        "分析结论与 HISTORICAL_REVIEW 用 S2 且 available_step>=30；推测原因保留 certainty tentative。"
+    )
+    # FAULT_TIME 保真：原文未给时区时不得补 Z/UTC/+08:00，钟表时刻放 qualifiers.observation_time。
+    lines.append(
+        "- FAULT_TIME/RECOVERY_TIME：确定值才带偏移 ISO8601 且偏移须原文明确给出；"
+        "原文无偏移时 value=null、fact_state=unknown、certainty=unresolved，"
+        "钟表时刻写 qualifiers.observation_time，不得补 +08:00。"
+    )
     return "\n".join(lines)
 
 

@@ -45,13 +45,13 @@ def _bytes(attachments: list[str]) -> list[bytes]:
 
 
 def create_qa_router(get_connection, current_user, require_csrf, settings, *,
-                     repository_factory=None, provider=None, embedder=None, vision_provider=None):
+                     repository_factory=None, provider=None, embedder=None, vision_provider=None, multimodal=None):
     router = APIRouter(prefix="/qa", tags=["qa"])
 
     def service(connection):
         repository = repository_factory(connection) if repository_factory else None
         return ConversationService(connection, settings=settings, repository=repository,
-                                   provider=provider, embedder=embedder, vision_provider=vision_provider)
+                                   provider=provider, embedder=embedder, vision_provider=vision_provider, multimodal=multimodal)
 
     @router.post("/conversations")
     def create(body: ConversationBody, actor=Depends(require_csrf), connection=Depends(get_connection)):
@@ -109,9 +109,9 @@ def create_qa_router(get_connection, current_user, require_csrf, settings, *,
             raise _http(exc) from exc
 
         def events():
-            payload = json.dumps(result, ensure_ascii=False)
-            for index in range(0, len(payload), 512):
-                yield f"data: {payload[index:index + 512]}\n\n"
+            # 单个完整 JSON 事件：不得把序列化结果切片当增量文本发送，
+            # 否则前端逐片拼接会把 {"answer":...} 原文渲染给用户。
+            yield f"event: result\ndata: {json.dumps(result, ensure_ascii=False)}\n\n"
             yield "event: done\ndata: [DONE]\n\n"
         return StreamingResponse(events(), media_type="text/event-stream")
 

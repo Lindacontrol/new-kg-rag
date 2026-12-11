@@ -213,6 +213,12 @@ class ReleaseService:
         if existing is not None:
             return existing
 
+        from app.services.graph_audit import GraphAuditError, audit_bundle
+        try:
+            audit_bundle(bundle)
+        except GraphAuditError as exc:
+            raise ReleaseError(f"图谱审计未通过：{exc}") from exc
+
         repository = KnowledgeRepository(connection)
         base_release_id = repository.active_release_id()
 

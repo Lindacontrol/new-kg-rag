@@ -465,7 +465,7 @@ class KnowledgeRepository:
     def relations_of(self, release_id: str, node_id: str) -> list[dict[str, Any]]:
         rows = self.connection.execute(
             text(
-                "SELECT relation_id, relation_type, from_id, to_id, properties_json"
+                "SELECT relation_id, relation_type, from_id, to_id, properties_json, assertion_json"
                 " FROM release_relations WHERE release_id = :rid"
                 " AND (from_id = :nid OR to_id = :nid) ORDER BY relation_type, relation_id"
             ),
@@ -473,7 +473,8 @@ class KnowledgeRepository:
         ).mappings()
         return [{"relation_id": str(r["relation_id"]), "relation_type": str(r["relation_type"]),
                  "from_id": str(r["from_id"]), "to_id": str(r["to_id"]),
-                 "properties": loads(r["properties_json"], {})} for r in rows]
+                 "properties": loads(r["properties_json"], {}),
+                 "assertion": loads(r["assertion_json"], {})} for r in rows]
 
     def neighbors(self, release_id: str, node_id: str, *, depth: int = 1,
                   limit: int = 100) -> dict[str, Any]:
@@ -506,8 +507,12 @@ class KnowledgeRepository:
         return {"nodes": nodes, "edges": edge_list,
                 "truncated": truncated, "total_nodes": len(seen_nodes) - 1}
 
-    def overview(self, release_id: str, *, limit: int = 200) -> dict[str, Any]:
-        """图谱概览：按类型计数 + 抽样节点（带上限与截断提示）。"""
+    def overview(self, release_id: str, *, limit: int = 200, offset: int = 0) -> dict[str, Any]:
+        """图谱概览：按类型计数 + 抽样节点（带上限与截断提示）。
+
+        offset 用于超大图增量分页加载：调用方按页累积节点后合并渲染，
+        edges 只取本页节点集合内的边，避免一次拉全图。
+        """
 
         counts = self.connection.execute(
             text("SELECT node_type, COUNT(*) AS n FROM release_nodes"
@@ -519,7 +524,15 @@ class KnowledgeRepository:
                  " WHERE release_id = :rid GROUP BY relation_type ORDER BY relation_type"),
             {"rid": release_id},
         ).mappings().all()
-        nodes = self.search_nodes(release_id, "", limit=limit)
+        nodes = self.search_nodes(release_id, "", limit=limit, offset=offset)
+        node_ids = {n["node_id"] for n in nodes}
+        edges: list[dict[str, Any]] = []
+        seen_edges: set[str] = set()
+        for node in nodes:
+            for rel in self.relations_of(release_id, node["node_id"]):
+                if rel["from_id"] in node_ids and rel["to_id"] in node_ids and rel["relation_id"] not in seen_edges:
+                    seen_edges.add(rel["relation_id"])
+                    edges.append(rel)
         total = sum(int(row["n"]) for row in counts)
         return {
             "release_id": release_id,
@@ -528,8 +541,27 @@ class KnowledgeRepository:
             "node_types": {str(row["node_type"]): int(row["n"]) for row in counts},
             "relation_types": {str(row["relation_type"]): int(row["n"]) for row in relation_counts},
             "nodes": nodes,
-            "truncated": total > limit,
+            "edges": edges,
+            "truncated": (offset + len(nodes)) < total,
+            "offset": offset,
         }
+
+    def subgraph(self, release_id: str, node_id: str, *, depth: int = 1, limit: int = 100) -> dict[str, Any]:
+        """以节点为中心展开子图（节点 + depth 内邻居 + 其间边）。"""
+        depth = max(1, min(int(depth), 3))
+        center = self.get_node(release_id, node_id)
+        if center is None:
+            return {"nodes": [], "edges": [], "center": node_id, "truncated": False, "total_nodes": 0}
+        nb = self.neighbors(release_id, node_id, depth=depth, limit=limit)
+        nodes = [center] + [n for n in nb["nodes"] if n["node_id"] != node_id]
+        return {"nodes": nodes, "edges": nb["edges"], "center": node_id,
+                "truncated": nb["truncated"], "total_nodes": nb["total_nodes"]}
+
+    def graph_meta(self, release_id: str) -> dict[str, Any]:
+        ov = self.overview(release_id, limit=1)
+        return {"release_id": release_id, "node_count": ov["node_count"],
+                "relation_count": ov["relation_count"],
+                "node_types": ov["node_types"], "relation_types": ov["relation_types"]}
 
     def update_node(
         self, release_id: str, node_id: str, *, expected_revision: int,

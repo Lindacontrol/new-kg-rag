@@ -212,6 +212,7 @@ def create_app(*, engine: Engine | None = None, settings: Settings | None = None
     from app.services.documents_service import build_document_workflow
     from app.services.qa.providers import (
         EmbeddingProvider,
+        MultimodalEmbeddingProvider,
         TextProvider,
         VisionProvider,
     )
@@ -220,6 +221,7 @@ def create_app(*, engine: Engine | None = None, settings: Settings | None = None
     provider = TextProvider(settings=config) if config.llm_configured else None
     embedder = EmbeddingProvider(settings=config) if config.embedding_configured else None
     vision_provider = VisionProvider(settings=config) if config.vision_configured else None
+    multimodal = MultimodalEmbeddingProvider(settings=config) if getattr(config, "multimodal_configured", False) else None
 
     app.include_router(
         create_qa_router(
@@ -230,6 +232,7 @@ def create_app(*, engine: Engine | None = None, settings: Settings | None = None
             provider=provider,
             embedder=embedder,
             vision_provider=vision_provider,
+            multimodal=multimodal,
         )
     )
 

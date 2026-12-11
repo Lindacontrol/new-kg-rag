@@ -30,6 +30,7 @@ from app.domain.knowledge_bundle import (
 )
 from app.repositories.knowledge import KnowledgeRepository, RepositoryError
 from app.services.audit import AuditRepository
+from app.services.graph_cursor import CursorError, CursorStaleError, GraphCursor, derive_cursor_secret
 from app.services.release_service import ReleaseError, ReleaseService, WorkerLease
 
 
@@ -60,12 +61,13 @@ class NodeAdminService:
     """
 
     def __init__(self, connection, runtime, *, release_factory=None,
-                 graph=None, lexical=None, vector=None) -> None:
+                 graph=None, lexical=None, vector=None, cursor=None) -> None:
         self.connection = connection
         self.runtime = runtime
         self.knowledge = KnowledgeRepository(connection)
         self._release_factory = release_factory
         self._projections = {"graph": graph, "lexical": lexical, "vector": vector}
+        self.cursor = cursor if cursor is not None else GraphCursor(derive_cursor_secret(runtime))
 
     # ---------- 权限与基础 ----------
 
@@ -121,18 +123,73 @@ class NodeAdminService:
 
     # ---------- 查询 ----------
 
-    def overview(self, actor, *, limit: int = 200) -> dict[str, Any]:
-        self._user(actor)
-        return self.knowledge.overview(self._active(), limit=limit)
+    def _page_offset(self, release_id: str, cursor: str | None, parameters: dict, offset: int) -> int:
+        if not cursor:
+            return int(offset or 0)
+        try:
+            return self.cursor.decode(cursor, release_id=release_id, parameters=parameters)
+        except CursorStaleError as exc:
+            raise NodeAdminError(str(exc), 409) from exc
+        except CursorError as exc:
+            raise NodeAdminError(str(exc), 400) from exc
 
-    def search(self, actor, query: str = "", *, node_type: str | None = None,
-               limit: int = 50, offset: int = 0) -> dict[str, Any]:
+    def _next_cursor(self, release_id: str, parameters: dict, next_offset: int, has_more: bool) -> str | None:
+        if not has_more:
+            return None
+        return self.cursor.encode(release_id=release_id, offset=next_offset, parameters=parameters)
+
+    def overview(self, actor, *, limit: int = 200, offset: int = 0, cursor: str | None = None) -> dict[str, Any]:
         self._user(actor)
         release_id = self._active()
-        nodes = self.knowledge.search_nodes(release_id, query, node_type=node_type,
-                                           limit=limit, offset=offset)
-        return {"release_id": release_id, "nodes": nodes,
-                "truncated": len(nodes) == limit}
+        limit = max(1, min(int(limit or 200), 1000))
+        parameters = {"op": "overview", "limit": limit}
+        page_offset = self._page_offset(release_id, cursor, parameters, offset)
+        result = self.knowledge.overview(release_id, limit=limit, offset=page_offset)
+        next_offset = page_offset + len(result.get("nodes") or [])
+        result["next_cursor"] = self._next_cursor(release_id, parameters, next_offset, bool(result.get("truncated")))
+        return result
+
+    def subgraph(self, actor, node_id: str, *, depth: int = 1, limit: int = 100) -> dict[str, Any]:
+        self._user(actor)
+        if self.knowledge.get_node(self._active(), node_id) is None:
+            raise NodeAdminActionNotFound(node_id)
+        return self.knowledge.subgraph(self._active(), node_id, depth=depth, limit=limit)
+
+    def graph_meta(self, actor) -> dict[str, Any]:
+        self._user(actor)
+        return self.knowledge.graph_meta(self._active())
+
+    def search(self, actor, query: str = "", *, node_type: str | None = None,
+               limit: int = 50, offset: int = 0, cursor: str | None = None) -> dict[str, Any]:
+        self._user(actor)
+        release_id = self._active()
+        limit = max(1, min(int(limit or 50), 500))
+        parameters = {"op": "search", "q": hashlib.sha256((query or "").strip().casefold().encode("utf-8")).hexdigest(),
+                      "type": node_type, "limit": limit}
+        page_offset = self._page_offset(release_id, cursor, parameters, offset)
+        # 多取 1 条判断是否还有下一页，避免“恰好满页”误报 truncated。
+        fetched = self.knowledge.search_nodes(release_id, query, node_type=node_type,
+                                              limit=limit + 1, offset=page_offset)
+        has_more = len(fetched) > limit
+        nodes = fetched[:limit]
+        # 搜索结果一并返回结果节点之间的边，否则画布只有孤点（旧项目搜索即带边）。
+        ids = {n["node_id"] for n in nodes}
+        edges: list[dict[str, Any]] = []
+        for node in nodes:
+            for rel in self.knowledge.relations_of(release_id, node["node_id"]):
+                if rel["from_id"] in ids and rel["to_id"] in ids:
+                    edges.append(rel)
+        seen: set[str] = set()
+        uniq_edges = []
+        for e in edges:
+            if e["relation_id"] not in seen:
+                seen.add(e["relation_id"])
+                uniq_edges.append(e)
+        next_offset = page_offset + len(nodes)
+        return {"release_id": release_id, "nodes": nodes, "edges": uniq_edges,
+                "truncated": has_more,
+                "next_cursor": self._next_cursor(release_id, parameters, next_offset, has_more),
+                "offset": page_offset}
 
     def node_detail(self, actor, node_id: str, *, depth: int = 1) -> dict[str, Any]:
         user = self._user(actor)

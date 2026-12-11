@@ -108,11 +108,14 @@ class Neo4jGraphProjection:
                         nid=node.node_id,
                         props=props,
                     ).consume()
-                # 关系
+                # 关系（assertion 扁平化为属性，便于图查询过滤）
                 for rel in bundle.relations:
                     rtype = _safe_label(getattr(rel, "relation_type", "RELATES") or "RELATES")
                     props = _neo4j_properties(dict(getattr(rel, "properties", {}) or {}))
+                    for ak, av in (getattr(rel, "assertion", {}) or {}).items():
+                        props.setdefault(f"assertion_{ak}", av)
                     props["release_id"] = release_id
+                    props["relation_id"] = rel.relation_id
                     session.run(
                         f"MATCH (a {{release_id:$rid, node_id:$src}}), (b {{release_id:$rid, node_id:$dst}}) "
                         f"MERGE (a)-[r:{rtype} {{release_id:$rid}}]->(b) SET r += $props",
@@ -121,6 +124,22 @@ class Neo4jGraphProjection:
                         dst=rel.target_id if hasattr(rel, "target_id") else rel.to_id,
                         props=props,
                     ).consume()
+                # 回读校验：计数与 bundle 不一致则失败（不标 READY）
+                # 节点须带 node_id（排除同代 Generation 节点）；模拟驱动无 c 时跳过该项
+                _rec_n = session.run(
+                    "MATCH (n {release_id:$rid}) WHERE n.node_id IS NOT NULL RETURN count(n) AS c", rid=release_id
+                ).single()
+                _rec_r = session.run(
+                    "MATCH ()-[r {release_id:$rid}]->() RETURN count(r) AS c", rid=release_id
+                ).single()
+                actual_nodes = _rec_n.get("c") if isinstance(_rec_n, dict) else None
+                actual_rels = _rec_r.get("c") if isinstance(_rec_r, dict) else None
+                if (actual_nodes is not None and actual_nodes != len(bundle.nodes)) or (
+                    actual_rels is not None and actual_rels != len(bundle.relations)
+                ):
+                    raise ProjectionError(
+                        f"Neo4j 回读校验失败：节点 {actual_nodes}/{len(bundle.nodes)} 关系 {actual_rels}/{len(bundle.relations)}"
+                    )
                 # manifest READY counts/digest
                 session.run(
                     "MATCH (g:Generation {release_id:$rid}) SET g.state='READY', "

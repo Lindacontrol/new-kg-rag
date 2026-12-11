@@ -86,10 +86,32 @@ BASE_PROMPT = (
 )
 
 
+DOMAIN_PACKS = {
+    "transmission": (
+        "领域包[输电]: 每份报告只抽取一个主故障事件与一条主线路;前期故障/其他回路/历史比较只作背景不得挂到主事件。"
+        "跳闸时间、保护动作、重合闸结果、故障相别/测距须逐项核对原文;同一句并列多部件同现象时每个对象各建观测节点并保留相别与部件名。"
+        "杆塔号、导线型号、地线、绝缘子串、金具须按原文,缺失填 null 不得推断。关系端点须与节点属性引用一致,事件/杆塔/设备指向所属线路的关系不得遗漏。"
+    ),
+    "substation_primary": (
+        "领域包[变电一次]: 区分一次设备(变压器/断路器/隔离开关/互感器/避雷器)与二次回路;试验值须保留单位与判据出处,未给判据不得下结论。"
+        "缺陷部位、相别、油位/温升/局放等数值不得换算或补全;操作票与保护定值变更须区分已执行与拟执行。"
+    ),
+    "substation_secondary": (
+        "领域包[变电二次]: 区分保护装置、回路与信号;动作时序、定值、压板状态须按原文时刻排序,不得把后台告警当保护动作结论。"
+        "录波文件编号、通道与采样时刻须原样保留;无录波时不得编造故障电流/电压波形。"
+    ),
+    "distribution": (
+        "领域包[配电]: 台区、分支线、配变容量与负荷须区分额定与实际;停电范围以开关/熔断器分段为界,不得把全线停电扩大到台区。"
+        "用户侧故障与电网侧故障须分开归因,无证据时标 unknown。"
+    ),
+}
+
+
 class DocumentExtractor:
-    def __init__(self, provider=None, schema_hint: str = ""):
+    def __init__(self, provider=None, schema_hint: str = "", subdomain: str = ""):
         self.provider = provider
         self.schema_hint = schema_hint
+        self.subdomain = subdomain
 
     def extract(self, parsed_document) -> ExtractionResult:
         if self.provider is None:
@@ -98,10 +120,17 @@ class DocumentExtractor:
             if not get_settings().llm_configured:
                 raise ExtractionError("text extraction provider is not configured")
             self.provider = TextProvider()
-        prompt = BASE_PROMPT + (self.schema_hint + "\n" if self.schema_hint else "") + "\n" + parsed_document.cleaned_text
+        subdomain = self.subdomain or getattr(parsed_document, "subdomain", "") or ""
+        pack = DOMAIN_PACKS.get(str(subdomain).strip())
+        prompt = BASE_PROMPT + (self.schema_hint + "\n" if self.schema_hint else "") + ((pack + "\n") if pack else "") + "\n" + parsed_document.cleaned_text
         messages = [{"role": "user", "content": prompt}]
+        # 抽取用确定性参数（旧项目口径）：低温 + JSON 对象模式，避免自由发挥与散文输出。
+        _gen = {"temperature": 0.1, "max_tokens": 16000, "response_format": {"type": "json_object"}}
         if hasattr(self.provider, "generate"):
-            raw = self.provider.generate(messages)
+            try:
+                raw = self.provider.generate(messages, **_gen)
+            except TypeError:
+                raw = self.provider.generate(messages)
         else:
             raw = self.provider(prompt)
         candidate = parse_structured_json(raw)
@@ -114,7 +143,10 @@ class DocumentExtractor:
                 messages.append({"role": "assistant", "content": json.dumps(candidate, ensure_ascii=False)[:6000]})
                 messages.append({"role": "user", "content": f"上一条输出不合规：{problem}。请重新输出完整 JSON 对象，五个数组字段必须是数组。"})
                 if hasattr(self.provider, "generate"):
-                    raw = self.provider.generate(messages)
+                    try:
+                        raw = self.provider.generate(messages, **_gen)
+                    except TypeError:
+                        raw = self.provider.generate(messages)
                 else:
                     raw = self.provider(prompt)
                 candidate = parse_structured_json(raw)

@@ -54,6 +54,7 @@ class Settings(BaseSettings):
         default="grid_session", min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_-]+$"
     )
     cookie_secure: bool = False
+    graph_cursor_secret: SecretStr = Field(default_factory=lambda: SecretStr(""))
     allowed_origins: list[str] = Field(
         default_factory=lambda: ["http://localhost:5173", "http://127.0.0.1:5173"]
     )
@@ -79,6 +80,12 @@ class Settings(BaseSettings):
     vision_model: str = ""
     vision_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
     vision_timeout_seconds: float = Field(default=25, gt=0, le=120)
+    # ---- 多模态向量（图文同空间检索，未配置时回退文本向量+词面）----
+    multimodal_base_url: str = ""
+    multimodal_model: str = ""
+    multimodal_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""))
+    multimodal_timeout_seconds: float = Field(default=60, gt=0, le=300)
+    multimodal_similarity_threshold: float = Field(default=0.35, ge=-1.0, le=1.0)
 
     image_max_count: int = Field(default=4, ge=1, le=16)
     image_max_bytes: int = Field(default=10 * 1024 * 1024, ge=1024, le=50 * 1024 * 1024)
@@ -141,7 +148,7 @@ class Settings(BaseSettings):
             raise ValueError("database identifier must not contain whitespace or quote characters")
         return value
 
-    @field_validator("llm_base_url", "embedding_base_url", "vision_base_url")
+    @field_validator("llm_base_url", "embedding_base_url", "vision_base_url", "multimodal_base_url")
     @classmethod
     def _service_endpoint(cls, value: str) -> str:
         if not value:
@@ -167,7 +174,7 @@ class Settings(BaseSettings):
             )
         return value.rstrip("/")
 
-    @field_validator("llm_model", "embedding_model", "vision_model")
+    @field_validator("llm_model", "embedding_model", "vision_model", "multimodal_model")
     @classmethod
     def _model_name(cls, value: str) -> str:
         if value != value.strip() or len(value) > 256 or any(ord(c) < 32 for c in value):
@@ -244,6 +251,14 @@ class Settings(BaseSettings):
             self.embedding_base_url
             and self.embedding_model
             and self.embedding_api_key.get_secret_value()
+        )
+
+    @property
+    def multimodal_configured(self) -> bool:
+        return bool(
+            self.multimodal_base_url
+            and self.multimodal_model
+            and self.multimodal_api_key.get_secret_value()
         )
 
     @property

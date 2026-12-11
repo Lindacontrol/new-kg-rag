@@ -448,6 +448,23 @@ class SchemaRuntime:
                 raise SchemaViolation(
                     f"节点 {node_type} 的字段 {key} 不满足类型 {expected}"
                 )
+        # 概念目录节点（Cause/TriggerObject/Mechanism/FaultType）：code 必须出自目录。
+        catalog = getattr(spec, "catalog", None)
+        if catalog:
+            table = self.schema.catalogs.get(catalog) if self.schema else None
+            if table:
+                code = properties.get("code")
+                if code is not None and code not in table:
+                    raise SchemaViolation(
+                        f"节点 {node_type} 的代码 {code!r} 不在目录 {catalog} 内"
+                    )
+                # name 若填写，必须与目录中文名逐字一致，不得自造名称。
+                name = properties.get("name")
+                if name is not None and code in table and name != table[code]:
+                    raise SchemaViolation(
+                        f"节点 {node_type} 的名称 {name!r} 与目录代码 {code!r} "
+                        f"对应名称 {table[code]!r} 不一致"
+                    )
 
     def validate_relation(
         self,
@@ -519,6 +536,16 @@ class SchemaRuntime:
         if stage is not None:
             if not isinstance(stage, str) or stage not in vocab.stage_ranges:
                 raise SchemaViolation(f"断言字段 available_stage 取值 {stage!r} 不合法")
+        step = assertion.get("available_step")
+        if step is not None:
+            if type(step) is not int or step < 0:
+                raise SchemaViolation(f"断言字段 available_step 取值 {step!r} 不合法")
+            if stage is not None:
+                lo, hi = vocab.stage_ranges[stage]
+                if not lo <= step <= hi:
+                    raise SchemaViolation(
+                        f"断言字段 available_step 取值 {step!r} 不在阶段 {stage} 区间 [{lo},{hi}] 内"
+                    )
 
     def validate_observation(
         self, node_type: str, properties: dict[str, Any]

@@ -34,6 +34,7 @@ class NodeTypeSpec:
     scope: str
     required_fields: tuple[str, ...]
     fields: dict[str, str]
+    catalog: str | None = None
 
 
 @dataclass(frozen=True)
@@ -54,6 +55,7 @@ class GraphSchema:
     extensions: dict[str, dict[str, Any]]
     asset_class_tree: dict[str, Any]
     raw: dict[str, Any]
+    catalogs: dict[str, Any] = field(default_factory=dict)
     _node_types: dict[str, NodeTypeSpec] = field(default_factory=dict)
     _relation_types: dict[str, RelationTypeSpec] = field(default_factory=dict)
 
@@ -173,6 +175,7 @@ def _node_specs(
             scope=str(spec.get("scope", "")),
             required_fields=tuple(spec.get("required", ())),
             fields=dict(spec.get("fields", {})),
+            catalog=str(spec["catalog"]) if spec.get("catalog") else None,
         )
     return result
 
@@ -223,6 +226,23 @@ def load_schema(path: Path) -> GraphSchema:
         relation_specs.update(_relation_specs(layer_id, extension.get("relation_types", {})))
     schema._node_types = node_specs
     schema._relation_types = relation_specs
+
+    # 概念目录（primary_cause / trigger_object / mechanism / electrical_type）
+    # 与 schema 同目录存放；缺失时目录为空，校验层按“无目录约束”处理，
+    # 提示词层则不会注入目录行。
+    labels_path = path.parent / "fault_labels.v1.1.json"
+    if labels_path.is_file():
+        try:
+            labels = json.loads(labels_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            raise SchemaError(f"目录文件不合法：{exc}") from exc
+        schema.catalogs = {
+            key: value
+            for key, value in labels.items()
+            if isinstance(value, dict)
+            and value
+            and all(isinstance(k, str) and isinstance(v, str) for k, v in value.items())
+        }
 
     _self_check(schema)
     return schema

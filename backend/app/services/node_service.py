@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from app.services.documents_service import runtime_from_settings
 from app.services.live_projections import build_projections
+from app.services.graph_cursor import GraphCursor, derive_cursor_secret
 from app.services.node_admin import NodeAdminService
 from app.services.release_service import ReleaseService
 
@@ -32,4 +33,5 @@ def build_node_admin_service(connection, settings) -> NodeAdminService:
             vector=projections.get("vector"),
         )
 
-    return NodeAdminService(connection, runtime, release_factory=release_factory)
+    return NodeAdminService(connection, runtime, release_factory=release_factory,
+                            cursor=GraphCursor(derive_cursor_secret(settings)))

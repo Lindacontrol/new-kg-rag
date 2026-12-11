@@ -46,6 +46,7 @@ CONTROL_KEYS = frozenset(
         "availability_basis",
         "review_status",
         "available_stage",
+        "available_step",
         "confidence",
     }
 )
@@ -184,6 +185,8 @@ class CandidateBundleBuilder:
     #: 最近一次转换里被跳过的事实（未注册特征等）。frozen 只冻结字段绑定，
     #: 列表内容可以清空重填；发布流程据此把留痕写进任务结果。
     last_unmapped_facts: list[dict[str, Any]] = field(default_factory=list)
+    #: 最近一次转换的时间/身份规范化留痕（frozen 字段绑定的列表内容可增删）。
+    last_normalize_marks: list[dict[str, Any]] = field(default_factory=list)
 
     # ------------------------------------------------------------------
     # 入口
@@ -387,7 +390,8 @@ class CandidateBundleBuilder:
             "fact_state": fact.get("fact_state"),
             "certainty": fact.get("certainty"),
         }
-        for key in ("statement_kind", "availability_basis", "review_status"):
+        for key in ("statement_kind", "availability_basis", "review_status",
+                    "available_stage", "available_step"):
             if fact.get(key) is not None:
                 properties[key] = fact[key]
         return feature.node_type, properties
@@ -405,6 +409,34 @@ class CandidateBundleBuilder:
             properties["alternatives"] = []
         if properties.get("qualifiers") is None:
             properties["qualifiers"] = {}
+
+        # FAULT_TIME / RECOVERY_TIME 保真（沿用旧项目口径）：模型给出的偏移
+        # 无法与原文逐字核对时，不把钟表时刻冒充确定瞬间——值降为 unknown，
+        # 钟表时刻留在 qualifiers.observation_time，事件日期另行保留。
+        _fc = properties.get("feature_code")
+        if _fc in ("FAULT_TIME", "RECOVERY_TIME") and isinstance(properties.get("value"), str):
+            from app.services.documents.normalize import strip_offset_to_wall
+            _wall, _marks = strip_offset_to_wall(properties["value"])
+            if isinstance(_wall, str) and "T" in _wall:
+                if properties.get("qualifiers", {}).get("observation_time") in (None, properties["value"]):
+                    properties["qualifiers"]["observation_time"] = _wall
+                properties["qualifiers"].setdefault("interval_semantics", "报告记载的钟表时刻，时区未明确")
+                properties["value"] = None
+                properties["fact_state"] = "unknown"
+                properties["certainty"] = "unresolved"
+                properties["alternatives"] = []
+                for _m in _marks:
+                    self.last_normalize_marks.append({"mark": _m["mark"], "feature_code": _fc, **_m})
+        if _fc in ("FAULT_TIME", "RECOVERY_TIME") and isinstance(properties.get("qualifiers"), dict):
+            from app.services.documents.normalize import strip_offset_to_wall
+            for _qk in ("observation_time", "reference_end"):
+                _qv = properties["qualifiers"].get(_qk)
+                if isinstance(_qv, str) and ("+" in _qv[10:] or _qv.endswith("Z")):
+                    _wall, _marks = strip_offset_to_wall(_qv)
+                    if isinstance(_wall, str):
+                        properties["qualifiers"][_qk] = _wall
+                        for _m in _marks:
+                            self.last_normalize_marks.append({"mark": _m["mark"], "feature_code": _fc, "qualifier": _qk, **_m})
 
         if properties.get("unverified_value") is not None and properties.get("value") is None:
             # 规范化阶段留下的词表外原值：保持 unknown 语义。
@@ -497,12 +529,20 @@ class CandidateBundleBuilder:
         """
 
         spec = self.runtime.schema.node_type(node_type)
+        from app.services.documents.normalize import normalize_datetime, normalize_identifier
+        marks = self.last_normalize_marks
         for key, expected in spec.fields.items():
-            if expected not in ("date", "nullable_date"):
-                continue
             value = properties.get(key)
-            if isinstance(value, str) and "T" in value:
-                properties[key] = value.split("T", 1)[0]
+            if key.endswith("_id") and isinstance(value, str):
+                nv = normalize_identifier(value)
+                if nv != value:
+                    marks.append({"mark": "asset_identity_normalized", "node_type": node_type, "field": key, "from": value, "to": nv})
+                    properties[key] = nv
+            if expected in ("date", "nullable_date"):
+                if isinstance(value, str) and "T" in value:
+                    nv, dm = normalize_datetime(value)
+                    marks.extend({"mark": m["mark"], "node_type": node_type, "field": key, **m} for m in dm)
+                    properties[key] = nv if expected == "nullable_date" and "T" in str(nv) else (str(nv).split("T", 1)[0] if isinstance(nv, str) else nv)
         for key in spec.required_fields:
             properties.setdefault(key, None)
 
@@ -697,7 +737,7 @@ class CandidateBundleBuilder:
                     from_id=from_id,
                     to_id=to_id,
                     properties=dict(item.get("properties") or {}),
-                    assertion=self._assertion(item, target),
+                    assertion=self._assertion(item, target, relation_type),
                 )
             )
 
@@ -730,7 +770,7 @@ class CandidateBundleBuilder:
                 from_id=owner_id,
                 to_id=target.node_id,
                 properties={},
-                assertion=self._assertion({}, target),
+                assertion=self._assertion({}, target, relation_type),
             )
 
         for record in records.values():
@@ -753,7 +793,7 @@ class CandidateBundleBuilder:
                 from_id=record.node_id,
                 to_id=asset_id,
                 properties={},
-                assertion=self._assertion({}, by_id[asset_id]),
+                assertion=self._assertion({}, by_id[asset_id], EVENT_ASSET_RELATION),
             )
 
         return list(merged.values())
@@ -795,28 +835,60 @@ class CandidateBundleBuilder:
         return f"r:{digest[:16]}"
 
     def _assertion(
-        self, item: Mapping[str, Any], target: NodeRecord
+        self, item: Mapping[str, Any], target: NodeRecord, relation_type: str = ""
     ) -> dict[str, Any]:
         properties = target.properties
         state = properties.get("fact_state")
         certainty = properties.get("certainty")
+        # 阶段推导（旧项目口径，映射到 v2.0 stage_ranges）：资产上下文=S0/step0；
+        # 归因边（HAS_CAUSE 等）至少 S2/step30；HISTORICAL_REVIEW 事后倒查至少 S2；
+        # 其余观测保守 S1。模型在 item/target 上给了显式值时优先采用（仍受区间校验）。
+        explicit_stage = item.get("available_stage") or properties.get("available_stage")
+        explicit_step = item.get("available_step", properties.get("available_step"))
+        if explicit_stage is None:
+            if relation_type in ("HAS_CAUSE", "HAS_TRIGGER", "HAS_MECHANISM", "HAS_FAULT_TYPE"):
+                explicit_stage = "S2"
+            elif properties.get("feature_code") == "HISTORICAL_REVIEW":
+                explicit_stage = "S2"
+            elif "feature_code" in properties:
+                # 模型若在事实里给了 step 而无 stage，按区间反推
+                if type(explicit_step) is int:
+                    explicit_stage = next(
+                        (s for s, (lo, hi) in sorted(self.runtime.vocab.stage_ranges.items())
+                         if lo <= explicit_step <= hi), "S1")
+                else:
+                    explicit_stage = "S1"
+            else:
+                explicit_stage = "S0"
+        if explicit_step is None and explicit_stage in self.runtime.vocab.stage_ranges:
+            lo, _hi = self.runtime.vocab.stage_ranges[explicit_stage]
+            explicit_step = lo
+        # 候选里的控制字段（review_status 等）可能带内部标记（如 relocated_from_facts），
+        # 不是受控词表值——只采用词表内取值，词表外的回退到安全默认值（节点属性留痕不变）。
+        _voc = self.runtime.vocab
+        def _pick(*vals, allowed, default):
+            for v in vals:
+                if v in allowed:
+                    return v
+            return default
         assertion: dict[str, Any] = {
-            "statement_kind": item.get("statement_kind")
-            or (
-                "reported_observation"
-                if "feature_code" in properties
-                else "asset_context"
-            ),
+            "statement_kind": _pick(item.get("statement_kind"), properties.get("statement_kind"),
+                                     allowed=_voc.statement_kinds,
+                                     default=("reported_observation" if "feature_code" in properties else "asset_context")),
             "fact_state": state or "present",
             "certainty": certainty
             or ("asserted" if (state or "present") == "present" else "unresolved"),
-            "availability_basis": item.get("availability_basis")
-            or "recorded_timeline",
-            "review_status": item.get("review_status")
-            or "checked_against_extracted_text",
+            "availability_basis": _pick(item.get("availability_basis"), properties.get("availability_basis"),
+                                         allowed=_voc.availability_bases,
+                                         default=("asset_background" if explicit_stage == "S0" else "conservative_assignment")),
+            "review_status": _pick(item.get("review_status"), properties.get("review_status"),
+                                    allowed=_voc.review_statuses,
+                                    default="checked_against_extracted_text"),
         }
-        if item.get("available_stage") is not None:
-            assertion["available_stage"] = item["available_stage"]
+        if explicit_stage is not None:
+            assertion["available_stage"] = explicit_stage
+        if type(explicit_step) is int:
+            assertion["available_step"] = explicit_step
         return assertion
 
     # ------------------------------------------------------------------
