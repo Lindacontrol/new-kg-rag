@@ -117,6 +117,26 @@ def test_process_failure_is_persisted_and_reraised():
     assert connection.commits == 1
 
 
+def test_running_rows_always_carry_a_lease():
+    # jobs_lease_ck：status='RUNNING' 时租约令牌与过期时间必须同时存在。
+    row = {"job_id": "job:1", "document_id": "doc:1", "filename": "报告.pdf",
+           "status": "QUEUED", "phase": "PARSE", "created_at": None, "updated_at": None}
+    connection = _Connection(row)
+
+    class _Extractor:
+        def extract(self, _parsed):
+            raise RuntimeError("stop after marking RUNNING")
+
+    workflow = DocumentWorkflow(connection, extractor=_Extractor())
+    with pytest.raises(RuntimeError):
+        workflow.process("job:1", _Actor(), parsed_loader=lambda _job: object())
+    updates = [params for text, params in connection.statements if text.startswith("UPDATE jobs")]
+    running = [p for p in updates if p["status"] == "RUNNING"]
+    assert running and all(p["token"] and p["expires"] for p in running)
+    final = updates[-1]
+    assert final["status"] == "FAILED" and final["token"] is None and final["expires"] is None
+
+
 def test_process_success_moves_job_to_review():
     row = {"job_id": "job:1", "document_id": "doc:1", "filename": "报告.pdf",
            "status": "QUEUED", "phase": "PARSE", "created_at": None, "updated_at": None}

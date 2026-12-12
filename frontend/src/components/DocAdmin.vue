@@ -162,21 +162,24 @@ onMounted(async () => {
       </div>
     </div>
 
-    <div v-if="events.length" class="doc-panel">
+    <div v-if="candidate" class="doc-panel">
       <h3>候选事件核对</h3>
-      <p class="muted">勾选要发布的事件，其余将被排除且不会在重试时自动重新纳入。草稿修订：{{ revision }}</p>
-      <div class="candidate-list">
-        <label v-for="(e, i) in events" :key="e.event_id || i">
-          <input type="checkbox" :value="e.event_id" v-model="selectedEvents" :disabled="!e.event_id || busy" />
-          <span><strong>{{ eventTitle(e, i) }}</strong><small class="muted" v-if="e.event_id"> · {{ e.event_id }}</small>
-          <small class="muted" v-if="Array.isArray(e.facts)"> · {{ e.facts.length }} 条事实</small></span>
-        </label>
-      </div>
-      <div class="review-actions">
-        <button class="primary" :disabled="busy || !selectedEvents.length" @click="publish">发布选中事件（{{ selectedEvents.length }}）</button>
-        <button class="text" :disabled="busy" @click="selectedEvents = events.map(e => e.event_id).filter(Boolean)">全选</button>
-        <button class="text" :disabled="busy" @click="selectedEvents = []">清空</button>
-      </div>
+      <template v-if="events.length">
+        <p class="muted">勾选要发布的事件，其余将被排除且不会在重试时自动重新纳入。草稿修订：{{ revision }}</p>
+        <div class="candidate-list">
+          <label v-for="(e, i) in events" :key="e.event_id || i">
+            <input type="checkbox" :value="e.event_id" v-model="selectedEvents" :disabled="!e.event_id || busy" />
+            <span><strong>{{ eventTitle(e, i) }}</strong><small class="muted" v-if="e.event_id"> · {{ e.event_id }}</small>
+            <small class="muted" v-if="Array.isArray(e.facts)"> · {{ e.facts.length }} 条事实</small></span>
+          </label>
+        </div>
+        <div class="review-actions">
+          <button class="primary" :disabled="busy || !selectedEvents.length" @click="publish">发布选中事件（{{ selectedEvents.length }}）</button>
+          <button class="text" :disabled="busy" @click="selectedEvents = events.map(e => e.event_id).filter(Boolean)">全选</button>
+          <button class="text" :disabled="busy" @click="selectedEvents = []">清空</button>
+        </div>
+      </template>
+      <p v-else class="muted">抽取结果里没有可发布的事件（可能模型未返回事件，或全部被过滤）。请查看下方原始数据，确认后点「重新解析抽取」。</p>
       <details style="margin-top:14px"><summary class="muted">查看候选原始数据</summary><pre class="token-box" style="white-space:pre-wrap">{{ JSON.stringify(candidate, null, 2) }}</pre></details>
     </div>
     <p v-else-if="status && status.status === 'WAITING_REVIEW'" class="empty-state">已进入待审核，但暂无候选事件，点击上方「刷新状态」重试。</p>

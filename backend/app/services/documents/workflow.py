@@ -152,11 +152,18 @@ class DocumentWorkflow:
     # ---------- 处理 ----------
 
     def _mark(self, job_id, *, status, phase, error_message=None, attempt_delta=0):
+        # 数据库约束要求 RUNNING 的任务必须持有租约：这里同时写入令牌与过期时间；
+        # 离开 RUNNING 时清空租约，避免残留的令牌被当作活动任务。
+        now = _now()
+        running = status == "RUNNING"
         self.connection.execute(text(
             "UPDATE jobs SET status=:status,phase=:phase,error_message=:err,"
-            " attempt=attempt+:delta,updated_at=:now WHERE job_id=:job"),
+            " attempt=attempt+:delta,lease_token=:token,lease_expires_at=:expires,"
+            " updated_at=:now WHERE job_id=:job"),
             {"status": status, "phase": phase, "err": error_message,
-             "delta": attempt_delta, "now": _now(), "job": job_id})
+             "delta": attempt_delta, "now": now, "job": job_id,
+             "token": uuid.uuid4().hex if running else None,
+             "expires": now + timedelta(minutes=5) if running else None})
 
     def _save_draft(self, job_id, document_id: str, extracted: dict) -> int:
         now = _now()
