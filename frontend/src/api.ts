@@ -58,15 +58,17 @@ export const qaApi = {
   stream: (c:string, data:unknown, signal:AbortSignal, action='ask/stream') => apiFetch(`/qa/conversations/${id(c)}/${action}`, {method:'POST',headers:{'Content-Type':'application/json','Accept':'text/event-stream'},body:body(data),signal}),
   stop: (c:string,_m?:string) => json(`/qa/conversations/${id(c)}/stop`,{method:'POST'}),
 };
+export interface DocJobItem { job_id: string; document_id: string; filename: string; status: string; phase: string; status_label?: string; phase_label?: string; error_message?: string | null; byte_size?: number; page_count?: number | null; uploaded_at?: string | null; updated_at?: string | null }
 export const docsApi = {
-  upload: (file:File) => json('/documents/upload?filename='+id(file.name),{method:'POST',headers:{'Content-Type':'application/pdf'},body:file}),
-  list: () => json<any[]>('/documents/jobs'),
-  status: (j:string) => json(`/documents/jobs/${id(j)}`),
-  preview: (j:string) => json(`/documents/jobs/${id(j)}/preview`),
-  extract: (j:string) => json(`/documents/jobs/${id(j)}/extract`,{method:'POST'}),
-  retry: (j:string) => json(`/documents/jobs/${id(j)}/retry`,{method:'POST'}),
-  edit: (j:string,revision:number,candidate:unknown) => json(`/documents/jobs/${id(j)}/candidate`,{method:'PUT',body:body({revision,candidate})}),
-  publish: (j:string,data:unknown) => json(`/documents/jobs/${id(j)}/publish`,{method:'POST',body:body(data)}),
+  upload: (file:File) => json<{job_id:string;document_id:string;duplicate:boolean}>('/documents/upload?filename='+id(file.name),{method:'POST',headers:{'Content-Type':'application/pdf'},body:file}),
+  list: (limit = 20, cursor?: string | null) => json<{items:DocJobItem[];next_cursor:string | null}>(`/documents/jobs?limit=${limit}${cursor ? `&cursor=${id(cursor)}` : ''}`),
+  status: (j:string) => json<any>(`/documents/jobs/${id(j)}`),
+  preview: (j:string) => json<any>(`/documents/jobs/${id(j)}/preview`),
+  process: (j:string) => json<any>(`/documents/jobs/${id(j)}/process`,{method:'POST'}),
+  extract: (j:string) => json<any>(`/documents/jobs/${id(j)}/extract`,{method:'POST'}),
+  retry: (j:string) => json<any>(`/documents/jobs/${id(j)}/retry`,{method:'POST'}),
+  edit: (j:string,revision:number,candidate:unknown) => json<any>(`/documents/jobs/${id(j)}/candidate`,{method:'PUT',body:body({revision,candidate})}),
+  publish: (j:string,data:unknown) => json<any>(`/documents/jobs/${id(j)}/publish`,{method:'POST',body:body(data)}),
 };
 export interface GraphNode { node_id: string; node_type: string; business_key: string; name: string; aliases?: string[]; properties?: Record<string, unknown>; entity_revision?: number }
 export interface GraphAssertion { statement_kind?: string; fact_state?: string; certainty?: string; available_stage?: string; available_step?: number; availability_basis?: string; review_status?: string }

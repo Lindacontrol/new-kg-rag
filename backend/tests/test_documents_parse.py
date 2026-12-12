@@ -147,11 +147,15 @@ def test_duplicate_detection(tmp_path, settings):
     assert second.sha256 == first.sha256
 
 
-def test_storage_id_unique(receiver):
+def test_storage_path_is_content_addressed(receiver):
+    # 原文按内容寻址：同一内容重传落在同一文件，不同内容互不覆盖。
     a = receiver.receive(b"one", filename="a.txt")
+    again = receiver.receive(b"one", filename="renamed.txt")
     b = receiver.receive(b"two", filename="b.txt")
-    assert a.storage_id != b.storage_id
-    assert a.storage_path.parent == b.storage_path.parent
+    assert a.storage_path == again.storage_path
+    assert a.storage_path != b.storage_path
+    assert a.storage_path.name.startswith(a.sha256)
+    assert a.storage_path.read_bytes() == b"one"
 
 
 def test_path_traversal_filename(receiver):

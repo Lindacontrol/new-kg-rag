@@ -116,13 +116,8 @@ def build_document_workflow(connection, settings) -> DocumentWorkflow:
         settings=settings, storage_root=storage_root, seen_shas=seen_shas
     )
 
-    # 解析结果缓存：上传时文件已写入受保护目录，提取时按任务重读并解析一次，
-    # 审核期间（预览 / 编辑 / 发布）复用同一份解析结果。
-    parsed_cache: dict[str, object] = {}
-
     def parsed_loader(job_id):
-        if job_id in parsed_cache:
-            return parsed_cache[job_id]
+        # 不做跨请求缓存：每次处理都重读原文，避免连接关闭后仍持有旧对象。
         row = connection.execute(
             text(
                 "SELECT d.storage_key, d.filename, d.document_kind, d.subdomain"
@@ -145,7 +140,6 @@ def build_document_workflow(connection, settings) -> DocumentWorkflow:
             subdomain=row["subdomain"],
         )
         parsed = parse_document(received)
-        parsed_cache[job_id] = parsed
         return parsed
 
     return DocumentWorkflow(

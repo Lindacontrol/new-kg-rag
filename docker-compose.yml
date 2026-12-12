@@ -47,6 +47,9 @@ services:
       context: .
       dockerfile: backend/Dockerfile
     env_file: backend/.env
+    volumes:
+      # 原始 PDF 与运行时文件必须跨容器重建保留，否则重新部署后任务引用不到原文。
+      - backend-runtime:/app/runtime
     environment:
       MYSQL_HOST: mysql
       MYSQL_PORT: "3306"
@@ -78,5 +81,6 @@ services:
 volumes:
   mysql-data:
   neo4j-data:
+  backend-runtime:
   caddy-data:
   caddy-config:

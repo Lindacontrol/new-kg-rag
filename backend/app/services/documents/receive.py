@@ -119,6 +119,20 @@ class DocumentReceiver:
         self.storage_root.mkdir(parents=True, exist_ok=True)
         self._seen_shas = seen_shas
 
+    def store_original(self, data: bytes, filename: str, *, sha256: str | None = None):
+        """把原始文件写进受保护目录；可先校验再落盘（避免坏文件占住内容哈希）。"""
+
+        # 原文按内容寻址：<sha256>.pdf。同一内容重传/重建容器后都能找回原文。
+        ext = _extension(filename)
+        storage_path = self.storage_root / ((sha256 or uuid.uuid4().hex) + ext)
+        root_resolved = self.storage_root.resolve()
+        resolved = storage_path.resolve()
+        if resolved != root_resolved and root_resolved not in resolved.parents:
+            raise DocumentReceiveError("存储路径不安全")
+        if not storage_path.is_file():
+            storage_path.write_bytes(data)
+        return storage_path.stem, storage_path
+
     def receive(self, data, *, filename, content_type=None, document_kind="report", subdomain="transmission"):
         if not isinstance(data, (bytes, bytearray)):
             raise DocumentReceiveError("上传数据必须是字节")
@@ -151,14 +165,7 @@ class DocumentReceiver:
         else:
             page_count, pages = _read_txt(data, max_chars=self.settings.document_max_text_chars)
 
-        storage_id = uuid.uuid4().hex
-        ext = _extension(safe_name)
-        storage_path = self.storage_root / (storage_id + ext)
-        root_resolved = self.storage_root.resolve()
-        resolved = storage_path.resolve()
-        if resolved != root_resolved and root_resolved not in resolved.parents:
-            raise DocumentReceiveError("存储路径不安全")
-        storage_path.write_bytes(data)
+        storage_id, storage_path = self.store_original(data, safe_name, sha256=sha)
 
         if mime == "application/pdf":
             full_text = "\n\n".join("--- 第 %d 页 ---\n%s" % (i + 1, p) for i, p in enumerate(pages))

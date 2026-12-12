@@ -701,6 +701,15 @@ form textarea{resize:vertical;line-height:1.6}
 .doc-job-list li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid #eef1ec;border-radius:9px;margin-bottom:6px;font-size:12px;background:#fbfcfa;cursor:pointer}
 .doc-job-list li:hover{border-color:#cfe0d4}
 .doc-job-list li.active{border-color:#8fc0b2;background:#edf5ef}
+.doc-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.doc-job-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.doc-job-main strong{font-weight:650;color:#334b55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.doc-job-main small{font-size:11px}
+.doc-job-phase{font-size:11px;flex-shrink:0}
+.doc-job-sub{font-size:12px;font-weight:400}
+.doc-job-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;margin:6px 0}
+.doc-job-id{font-size:11px;margin:6px 0}
+.doc-job-id code{font-family:ui-monospace,Consolas,monospace;background:#f4f7f2;border:1px solid #e8ede4;border-radius:6px;padding:2px 7px;user-select:all;overflow-wrap:anywhere}
 .status-pill{display:inline-block;font-size:10px;font-weight:650;padding:2px 8px;border-radius:20px;background:#e6f0ec;color:#1c6861}
 .status-pill.warn{background:#fcf3df;color:#8a7434}
 .status-pill.bad{background:var(--danger-bg);color:var(--danger)}

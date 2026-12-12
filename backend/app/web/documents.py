@@ -1,7 +1,7 @@
 """Admin-only document import and review API."""
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 from app.services.documents.workflow import DocumentWorkflow
 
@@ -44,12 +44,40 @@ def create_documents_router(get_connection, settings, current_user, require_csrf
         except Exception as exc:
             raise HTTPException(422, detail=str(exc)) from exc
 
+    @router.get("/jobs")
+    def list_jobs(limit: int = Query(default=20, ge=1, le=100), cursor: str | None = None,
+                  actor=Depends(current_user), connection=Depends(get_connection)):
+        admin(actor)
+        try:
+            return workflow(connection).list_jobs(actor, limit=limit, cursor=cursor)
+        except ValueError as exc:
+            raise HTTPException(400, detail=str(exc)) from exc
+
     @router.get("/jobs/{job_id}")
     def get_job(job_id: str, actor=Depends(current_user), connection=Depends(get_connection)):
         try:
             return workflow(connection).status(job_id, actor)
         except KeyError as exc:
             raise HTTPException(404, detail=str(exc)) from exc
+
+    @router.post("/jobs/{job_id}/process", dependencies=[Depends(require_csrf)])
+    def process(job_id: str, actor=Depends(current_user), connection=Depends(get_connection)):
+        """解析并抽取一次（本部署的文档 Worker 由用户触发）。"""
+        try:
+            return workflow(connection).process(job_id, actor)
+        except KeyError as exc:
+            raise HTTPException(404, detail=str(exc)) from exc
+        except Exception as exc:
+            raise HTTPException(422, detail=str(exc)) from exc
+
+    @router.post("/jobs/{job_id}/retry", dependencies=[Depends(require_csrf)])
+    def retry(job_id: str, actor=Depends(current_user), connection=Depends(get_connection)):
+        try:
+            return workflow(connection).retry(job_id, actor)
+        except KeyError as exc:
+            raise HTTPException(404, detail=str(exc)) from exc
+        except Exception as exc:
+            raise HTTPException(422, detail=str(exc)) from exc
 
     @router.post("/jobs/{job_id}/extract", dependencies=[Depends(require_csrf)])
     def extract(job_id: str, request: Request, actor=Depends(current_user), connection=Depends(get_connection)):
